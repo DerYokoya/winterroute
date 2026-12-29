@@ -5,6 +5,7 @@ interface RouteCardProps {
     equivalent_exposed_min: number;
     unclassified_time_min: number;
     exposure_index: number;
+    explanation?: string;
   };
   highlighted?: boolean;
 }
@@ -42,6 +43,11 @@ export function RouteCard({ name, route, highlighted }: RouteCardProps) {
           <div className="font-semibold text-red-600">{route.exposure_index}</div>
         </div>
       </div>
+      {route.explanation && (
+        <div className="mt-3 text-sm text-gray-700 bg-gray-50 rounded p-3 border border-gray-100">
+          {route.explanation}
+        </div>
+      )}
       {route.unclassified_time_min > 0 && (
         <div className="mt-3 flex items-center gap-2 text-xs text-amber-600 bg-amber-50 rounded px-2 py-1 border border-amber-100">
           <span role="img" aria-label="unclassified">⚠️</span>

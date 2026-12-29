@@ -150,6 +150,14 @@ export default function App() {
                 </div>
                 <div className="text-xs text-gray-400 mt-2">{routes.weather.source}</div>
               </div>
+              {routes.weather.sample && (
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+                  <h3 className="text-xs font-semibold text-amber-800 uppercase mb-1">Weather fallback</h3>
+                  <p className="text-sm text-amber-700">
+                    Live forecast unavailable — showing sample weather. Figures are illustrative only.
+                  </p>
+                </div>
+              )}
               {routes.routes.hours_note && (
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
                   <h3 className="text-xs font-semibold text-amber-800 uppercase mb-1">Timing note</h3>

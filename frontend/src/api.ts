@@ -18,12 +18,21 @@ export interface Segment {
   shelter_confidence: "verified" | "inferred" | "unknown";
 }
 
+export interface WorstSegment {
+  coords: [number, number][];
+  length_m: number;
+  shelter_class: string;
+  contribution_m: number;
+}
+
 export interface RouteResult {
   total_time_min: number;
   equivalent_exposed_min: number;
   unclassified_time_min: number;
   exposure_index: number;
-  segments: Segment;
+  segments: Segment[];
+  explanation?: string;
+  worst_segments?: WorstSegment[];
   [key: string]: unknown;
 }
 
@@ -34,6 +43,7 @@ export interface RoutesResponse {
     apparent_c: number;
     time: string | null;
     source: string;
+    sample: boolean;
   };
   routes: {
     fastest: RouteResult & { segments: Segment[] };

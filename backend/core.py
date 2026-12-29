@@ -116,6 +116,46 @@ def _describe(G, path, alpha, cold, overrides):
     }
 
 
+def _explanation(name, route, fastest_route, fell_back=False):
+    """Human-readable 'why this route' text compared with the fastest."""
+    if name == "fastest":
+        return (f"Fastest route — {route['total_time_min']} min, "
+                f"{route['equivalent_exposed_min']:.0f} min equivalent exposed time.")
+    if fell_back:
+        return (f"Falls back to the fastest route — the {name} alternative "
+                f"exceeds the {int((MAX_DETOUR - 1) * 100)}% detour limit.")
+    delta = route["total_time_min"] - fastest_route["total_time_min"]
+    if fastest_route["exposure_index"]:
+        idx_reduction = 1 - route["exposure_index"] / fastest_route["exposure_index"]
+    else:
+        idx_reduction = 0.0
+    if name == "lower_exposure":
+        return (f"Sheltered detour — {delta:+.1f} min longer than fastest, "
+                f"{idx_reduction:.0%} lower exposure.")
+    return (f"Balanced — {delta:+.1f} min longer than fastest, "
+            f"{idx_reduction:.0%} lower exposure.")
+
+
+def _worst_segments(segments, top=3):
+    """Top segments by exposure contribution (length × shelter multiplier)."""
+    scored = []
+    for s in segments:
+        mult = MULTIPLIER.get(s["shelter_class"], 1.0)
+        if mult <= 0:
+            continue
+        scored.append((s["length_m"] * mult, s))
+    scored.sort(key=lambda t: -t[0])
+    return [
+        {
+            "coords": s["coords"],
+            "length_m": round(s["length_m"], 1),
+            "shelter_class": s["shelter_class"],
+            "contribution_m": round(c, 1),
+        }
+        for c, s in scored[:top]
+    ]
+
+
 def routes(G, origin, destination, wind_chill_c, overrides=None, at=None):
     """`at` is the naive local journey time. Curated links whose posted
     schedule doesn't cover it are dropped so the router falls back to
@@ -137,12 +177,24 @@ def routes(G, origin, destination, wind_chill_c, overrides=None, at=None):
                 Ga.remove_edge(u, v)
                 closed_links.append({"u": u, "v": v, "schedule": schedule})
 
+    ALPHA = {"fastest": 0, "balanced": 0.5, "lower_exposure": 1}
+    route_names = ("fastest", "balanced", "lower_exposure")
     result = {}
-    for name, alpha in (("fastest", 0), ("balanced", 0.5), ("lower_exposure", 1)):
-        path = nx.shortest_path(Ga, a, b, weight=_weight(alpha, overrides))
-        route = _describe(Ga, path, alpha, cold, overrides)
-        limit = result.get("fastest", route)["total_time_min"] * MAX_DETOUR
-        result[name] = route if route["total_time_min"] <= limit else result["fastest"]
+    for name in route_names:
+        path = nx.shortest_path(Ga, a, b, weight=_weight(ALPHA[name], overrides))
+        result[name] = _describe(Ga, path, ALPHA[name], cold, overrides)
+
+    fastest_route = result["fastest"]
+    for name in route_names:
+        route = result[name]
+        limit = fastest_route["total_time_min"] * MAX_DETOUR
+        kept = route if route["total_time_min"] <= limit else fastest_route
+        result[name] = kept
+        result[name]["explanation"] = _explanation(
+            name, kept, fastest_route,
+            fell_back=(kept is fastest_route and name != "fastest"),
+        )
+        result[name]["worst_segments"] = _worst_segments(kept["segments"])
     if at is not None:
         result["hours_checked_at"] = at.isoformat()
         result["closed_links"] = closed_links
