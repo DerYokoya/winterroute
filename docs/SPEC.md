@@ -46,6 +46,8 @@ Journey = path through a pedestrian graph.
 ## Demo scenario (required for submission)
 
 - **Origin:** downtown Montreal near Guy-Concorde metro
-- **Destination:** Institut de cancérologie du CUSM, Guy Street
+- **Destination:** Place-du-Canada (downtown anchor near Place Ville-Marie)
+  - Note: Institut de cancérologie du CUSM (Guy St.) remains a curated clinic POI
+    in `data/clinics.json` for alternative demo scenarios.
 - Show: fastest route, lower-exposure route, balanced route, map with
   shelter-colored segments, time/exposure breakdown, data limitations panel

@@ -17,7 +17,7 @@ whether a journey is medically safe.
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: downtown core near Guy-Concorde metro → Destination: Institut de cancérologie du CUSM (Guy St.) | Maximizes curated sheltered-route potential |
+| Demo pair | Origin: Guy-Concordia metro → Destination: Place-du-Canada | Chosen because all three routes diverge meaningfully using real OSM shelter data (partial-shelter building passages); CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
 | Shelter data | OSM baseline + **hand-curated verified edges** for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | Deployment | Localhost demo acceptable | Hackathon prototype |

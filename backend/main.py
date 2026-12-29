@@ -10,10 +10,12 @@ import networkx as nx
 from . import core, graph, weather
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-# Exact demo pair (verified against the graph): each coordinate snaps to a real
-# OSM walk-graph node within ~40 m. Treat as approximate until site-checked.
+# Default demo pair (verified against the graph): each coordinate snaps to a real
+# OSM walk-graph node within ~20 m. Chosen because it produces three meaningfully
+# different routes using real OSM shelter data (see explore results); treat coords
+# as approximate until site-checked.
 GUY_CONCORDIA = (45.4955, -73.5794)   # snaps to node 4024905289 (~13 m) — near Guy-Concordia metro
-CEDARS_GLEN = (45.4727, -73.6013)     # snaps to node 10743156607 (~40 m) — end of the Vendôme tunnel chain
+PLACE_DU_CANADA = (45.4967, -73.5675) # snaps to node ~20 m — downtown anchor near Place Ville-Marie
 
 app = FastAPI(title="WinterRoute")
 
@@ -41,7 +43,7 @@ def load():
 
 @app.get("/routes")
 def get_routes(origin_lat: float = GUY_CONCORDIA[0], origin_lon: float = GUY_CONCORDIA[1],
-               dest_lat: float = CEDARS_GLEN[0], dest_lon: float = CEDARS_GLEN[1],
+               dest_lat: float = PLACE_DU_CANADA[0], dest_lon: float = PLACE_DU_CANADA[1],
                hours_ahead: int = Query(0, ge=0, le=72)):
     G, overrides = load()
     wx = weather.forecast(origin_lat, origin_lon, hours_ahead)
