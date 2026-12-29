@@ -5,6 +5,7 @@ from pathlib import Path
 
 import osmnx as ox
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 import networkx as nx
 
 from . import core, weather
@@ -14,6 +15,13 @@ GUY_CONCORDIA = (45.4955, -73.5794)   # approximate
 CEDARS_GLEN = (45.4727, -73.6013)     # approximate; verify the entrance
 
 app = FastAPI(title="WinterRoute")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # localhost demo; tighten before any public deploy
+    allow_methods=["GET"],
+    allow_headers=["*"],
+)
 
 
 @lru_cache
