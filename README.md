@@ -7,7 +7,7 @@ time, outdoor exposure, forecast weather, and shelter along the way. It makes
 winter travel trade-offs visible — it does **not** predict symptoms or judge
 whether a journey is medically safe.
 
-**Status:** planning complete, ready to build. See `docs/` for details.
+**Status:** built and working — backend + frontend + demo data complete. See `docs/MILESTONES.md` for what remains (demo polish).
 
 ## Confirmed decisions
 
@@ -35,10 +35,10 @@ winterroute/
 
 ## Build order
 
-1. Backend skeleton: load graph → shelter classification → exposure index → routes API
-2. Frontend: map + route comparison UI
-3. Live weather wiring + demo script
-4. Polish: uncertainty labels, plain-language explanations, README/submission
+- [x] 1. Backend skeleton: load graph → shelter classification → exposure index → routes API
+- [x] 2. Frontend: map + route comparison UI
+- [x] 3. Live weather wiring + demo script
+- [ ] 4. Polish: uncertainty labels, plain-language explanations, README/submission
 
 See `docs/MILESTONES.md` for the detailed plan.
 

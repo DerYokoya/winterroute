@@ -24,16 +24,18 @@ Pick ONE for M2 (highest demo value for effort):
 
 ## M1 — Backend core
 
-- [ ] `graph.py`: load `montreal_walk.graphml`, coordinate→node snapping,
+- [x] `graph.py`: load `montreal_walk.graphml`, coordinate→node snapping,
       restrict to demo bbox if graph too big for snappy routing
-- [ ] `shelter.py`: classification pipeline (OSM tags → curated overrides →
-      defaults) with provenance fields
-- [ ] `routes.py`: alternative generation — shortest path + k-shortest or
-      penalty-based variants for lower-exposure/balanced
-- [ ] `weather.py`: Open-Meteo client, journey-window sampling
-- [ ] `exposure.py`: index computation per METRIC.md
-- [ ] `main.py`: FastAPI endpoints `/routes`, `/config`
-- [ ] Unit tests: shelter classification, exposure math, route validity
+- [x] `shelter.py`: classification pipeline (OSM tags → curated overrides →
+      defaults) with provenance fields (implemented in `backend/core.py`)
+- [x] `routes.py`: alternative generation — shortest path + k-shortest or
+      penalty-based variants for lower-exposure/balanced (implemented in
+      `backend/core.py`)
+- [x] `weather.py`: Open-Meteo client, journey-window sampling
+- [x] `exposure.py`: index computation per METRIC.md (implemented in
+      `backend/core.py`)
+- [x] `main.py`: FastAPI endpoints `/routes`, `/config`
+- [x] Unit tests: shelter classification, exposure math, route validity
 
 ## M2 — Demo corridor data
 
@@ -46,11 +48,11 @@ Pick ONE for M2 (highest demo value for effort):
 
 ## M3 — Frontend
 
-- [ ] Vite + React + TS scaffold, MapLibre map
-- [ ] Route comparison cards: time, outdoor time, exposure, weather
-- [ ] Map: polylines colored by shelter class; click segment → details
-- [ ] Breakdown panel: per-segment contribution to exposure index
-- [ ] Uncertainty badges (verified/inferred/unknown) + disclaimer copy
+- [x] Vite + React + TS scaffold, MapLibre map
+- [x] Route comparison cards: time, outdoor time, exposure, weather
+- [x] Map: polylines colored by shelter class; click segment → details
+- [x] Breakdown panel: per-segment contribution to exposure index
+- [x] Uncertainty badges (verified/inferred/unknown) + disclaimer copy
 
 ## M4 — Demo polish
 
