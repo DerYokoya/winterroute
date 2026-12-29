@@ -82,7 +82,7 @@ we model it as a **curated overlay layer** merged at graph-build time:
   "length_m": 180,
   "is_indoor": true,
   "shelter_class": "indoor",
-  "hours_rule": "building_hours | always | unknown",
+  "hours_rule": "building_hours | always | schedule | unknown",
   "open_schedule": "09:00-21:00",
   "requires_fare": false,
   "confidence": "verified | inferred",
@@ -96,6 +96,41 @@ we model it as a **curated overlay layer** merged at graph-build time:
 
 - `requires_fare`: public concourse vs. past-fare-gates — encoded as an
   attribute/penalty, not guessed geometry.
+- Tunnel hours are **opt-in and unverified by default**. A curated override
+  without `hours_rule: "schedule"` stays open at all times (today's
+  behaviour) — we never post hours for a tunnel we haven't verified.
+- OSM-derived edges (`building_passage`, `tunnel=yes`) are never time-gated:
+  their hours are unknown, not assumed.
+
+### Tunnel hours (low complexity)
+
+When the request carries a journey time (`hours_ahead` on `/routes`), curated
+override entries may carry:
+
+- `hours_rule`: `always` (default) | `schedule` | `unknown`
+- `open_schedule`: `HH:MM-HH:MM` in local time (America/Toronto for the demo
+  corridor), repeating daily, no holiday modelling
+
+Links with `hours_rule: "schedule"` whose window doesn't cover the journey
+time are dropped from the graph before routing, so the router falls back to
+surface streets (`fallback_to_surface`). The response reports `closed_links`
+and `hours_checked_at` so the UI can badge affected legs ("curated indoor
+link — closed at this time, using surface fallback").
+
+Example entry:
+
+```json
+{
+  "u": 7154871324, "v": 11665141424,
+  "shelter_class": "indoor", "confidence": "inferred",
+  "hours_rule": "schedule", "open_schedule": "05:00-01:00",
+  "source": "...",
+  "verified_date": "2026-12-28"
+}
+```
+
+Hours data belongs in the override file next to its source citation — same
+provenance standard as the shelter class itself.
 - `level`/`elevation_penalty` for verticality — penalty, not 3D coords.
 - `fallback_to_surface`: if hours unknown or link closed, router degrades
   to the surface OSM route instead of failing.

@@ -1,4 +1,6 @@
 """Shelter classification, routing and the experimental exposure index."""
+from datetime import time
+
 import math
 import networkx as nx
 
@@ -6,11 +8,15 @@ SPEED_M_S = 1.2            # assumed walking speed
 MAX_DETOUR = 1.25          # lower-exposure routes may be at most 25% longer
 MULTIPLIER = {"exposed": 1.0, "partial": 0.5, "indoor": 0.0}
 
+DEFAULT_HOURS_RULE = "always"   # curated entry with no verified hours stays open
+HOURS_RULE_SCHEDULE = "schedule"
+
 
 def classify(u, v, data, overrides):
     """Return (shelter_class, source, confidence). Unknown stays unknown."""
     if (u, v) in overrides:
-        cls, confidence = overrides[(u, v)]
+        value = overrides[(u, v)]
+        cls, confidence = value[0], value[1]
         return cls, "curated", confidence
     tunnel = str(data.get("tunnel", ""))
     if "building_passage" in tunnel:
@@ -39,6 +45,35 @@ def snap(G, lat, lon, limit_m=300):
     if distance_m(lat, lon, G.nodes[node]["y"], G.nodes[node]["x"]) > limit_m:
         raise ValueError("Point is outside the mapped area")
     return node
+
+
+def _parse_hhmm(text):
+    hours, minutes = text.strip().split(":")
+    return time(int(hours), int(minutes))
+
+
+def schedule_is_open(open_schedule, when):
+    """True if `when` falls inside the daily HH:MM-HH:MM window.
+
+    Blank/None means always open. Overnight windows (e.g. "22:00-06:00")
+    wrap past midnight. Holidays and seasonal changes are not modelled;
+    entries that need them should keep hours_rule "always" or "unknown".
+    """
+    if not open_schedule:
+        return True
+    start_s, end_s = open_schedule.split("-", 1)
+    start, end = _parse_hhmm(start_s), _parse_hhmm(end_s)
+    t = when.time()
+    if start <= end:
+        return start <= t <= end
+    return t >= start or t <= end
+
+
+def _hours_value(value):
+    """Extract (hours_rule, open_schedule) from an override tuple of any length."""
+    rule = value[2] if len(value) > 2 else DEFAULT_HOURS_RULE
+    schedule = value[3] if len(value) > 3 else None
+    return rule, schedule
 
 
 def _weight(alpha, overrides):
@@ -81,14 +116,34 @@ def _describe(G, path, alpha, cold, overrides):
     }
 
 
-def routes(G, origin, destination, wind_chill_c, overrides=None):
+def routes(G, origin, destination, wind_chill_c, overrides=None, at=None):
+    """`at` is the naive local journey time. Curated links whose posted
+    schedule doesn't cover it are dropped so the router falls back to
+    surface streets (see SHELTER.md fallback_to_surface)."""
     overrides = overrides or {}
     a, b = snap(G, *origin), snap(G, *destination)
     cold = cold_factor(wind_chill_c)
+
+    closed_links = []
+    Ga = G
+    if at is not None:
+        Ga = G.copy()
+        for u, v in set(Ga.edges()):
+            value = overrides.get((u, v)) or overrides.get((v, u))
+            if value is None:
+                continue
+            rule, schedule = _hours_value(value)
+            if rule == HOURS_RULE_SCHEDULE and schedule and not schedule_is_open(schedule, at):
+                Ga.remove_edge(u, v)
+                closed_links.append({"u": u, "v": v, "schedule": schedule})
+
     result = {}
     for name, alpha in (("fastest", 0), ("balanced", 0.5), ("lower_exposure", 1)):
-        path = nx.shortest_path(G, a, b, weight=_weight(alpha, overrides))
-        route = _describe(G, path, alpha, cold, overrides)
+        path = nx.shortest_path(Ga, a, b, weight=_weight(alpha, overrides))
+        route = _describe(Ga, path, alpha, cold, overrides)
         limit = result.get("fastest", route)["total_time_min"] * MAX_DETOUR
         result[name] = route if route["total_time_min"] <= limit else result["fastest"]
+    if at is not None:
+        result["hours_checked_at"] = at.isoformat()
+        result["closed_links"] = closed_links
     return result

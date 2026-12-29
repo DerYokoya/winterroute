@@ -52,5 +52,9 @@ For the demo corridor only:
    passages).
 3. Add overrides to `data/shelter_overrides.json` keyed by OSM edge ID
    (`u`, `v` node pair) with `shelter_class`, `source`, `verified_date`.
+   For an indoor link with verified opening hours, add `hours_rule: "schedule"`
+   and `open_schedule: "HH:MM-HH:MM"` (local time, daily); outside those hours
+   the router automatically falls back to surface streets (see SHELTER.md).
+   Entries without `hours_rule` stay open at all times — today's behaviour.
 4. Keep the override file small and auditable — it IS the demo's evidence
    of honest data provenance.

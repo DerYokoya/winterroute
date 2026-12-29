@@ -1,4 +1,5 @@
 import json
+from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,7 +23,9 @@ def load():
     items = json.loads(path.read_text()) if path.exists() else []
     overrides = {}
     for i in items:  # each entry applies in both walking directions
-        value = (i["shelter_class"], i["confidence"])
+        value = (i["shelter_class"], i["confidence"],
+                 i.get("hours_rule", core.DEFAULT_HOURS_RULE),
+                 i.get("open_schedule"))
         overrides[(i["u"], i["v"])] = overrides[(i["v"], i["u"])] = value
     return G, overrides
 
@@ -33,11 +36,17 @@ def get_routes(origin_lat: float = GUY_CONCORDIA[0], origin_lon: float = GUY_CON
                hours_ahead: int = Query(0, ge=0, le=72)):
     G, overrides = load()
     wx = weather.forecast(origin_lat, origin_lon, hours_ahead)
+    # Naive local clock (America/Toronto = demo corridor zone) vs the
+    # HH:MM schedules carried by curated override entries.
+    when = datetime.now() + timedelta(hours=hours_ahead)
     try:
         found = core.routes(G, (origin_lat, origin_lon), (dest_lat, dest_lon),
-                            wx["apparent_c"], overrides)
+                            wx["apparent_c"], overrides, at=when)
     except (ValueError, nx.NetworkXNoPath) as e:
         raise HTTPException(400, str(e))
+    found["hours_note"] = ("Curated indoor links with a posted schedule "
+                           "(hours_rule=schedule) are hidden outside their posted "
+                           "hours and the router falls back to surface streets.")
     return {"weather": wx, "routes": found,
             "disclaimer": "Approximate estimate, not a medical risk assessment. "
                           "Follow your care team's guidance.",
