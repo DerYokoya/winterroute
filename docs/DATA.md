@@ -23,10 +23,10 @@ The RÉSO underground network is not represented as walkable edges.
 |---|---|---|
 | Pedestrian network | OSM via OSMnx | ✅ pulled, `data/montreal_walk.graphml` |
 | Shelter baseline | OSM `tunnel=building_passage` | ✅ 328 edges |
-| Shelter curated layer | Manual verification (RÉSO maps, site knowledge) | ⬜ to do for demo corridor |
-| RÉSO indoor overlay | Curated portal nodes + corridor edges (`reso_overlay.json`) | ⬜ schema defined in SHELTER.md; 1–2 corridors only |
-| Weather | Open-Meteo (live forecast) | ⬜ implement; ECCC = optional swap |
-| Clinic POIs | Hardcoded JSON for demo | ⬜ pick 3–5 downtown oncology clinics |
+| Shelter curated layer | Manual verification (RÉSO maps, site knowledge) | ⚠️ `shelter_overrides.json` enhanced (verified_date, sources) but still `inferred` — not site-checked |
+| RÉSO indoor overlay | Curated portal nodes + corridor edges (`reso_overlay.json`) | ⚠️ corridor A digitized as illustrative/inferred placeholders; requires RÉSO map verification; overlay off by default (`USE_RESO_OVERLAY=false`) |
+| Weather | Open-Meteo (live forecast) | ✅ implemented in `backend/weather.py` |
+| Clinic POIs | JSON for demo | ✅ `data/clinics.json` (ICM/CUSM Guy St. + 2 backups, coords approximate) |
 | Transit (STM GTFS) | — | ❌ out of scope, future work |
 
 ## Shelter classification rules (initial)

@@ -37,14 +37,12 @@ Pick ONE for M2 (highest demo value for effort):
 
 ## M2 — Demo corridor data
 
-- [ ] Pick exact origin point near Guy-Concorde
-- [ ] Clinic POIs JSON (ICM/CUSM Guy St. + 2–3 backups)
-- [ ] Generate candidate surface routes; identify sheltered segments
-- [ ] Curate `shelter_overrides.json` with sources
-- [ ] Pick overlay corridor (A or B, see M0) and digitize
-      `data/reso_overlay.json` portal nodes + corridor edges
-- [ ] Merge step in `graph.py`: overlay → graph, honour
-      `USE_RESO_OVERLAY`, `hours_rule`, `fallback_to_surface`
+- [x] Pick exact origin point near Guy-Concorde (snaps to OSM node 4024905289; documented in backend/main.py)
+- [x] Clinic POIs JSON (ICM/CUSM Guy St. + 2 backups) — `data/clinics.json`, coordinates marked approximate
+- [x] Generate candidate surface routes; identify sheltered segments (see `explore_demo.py`)
+- [x] Curate `shelter_overrides.json` with sources — added `verified_date`, tightened source text; confidence kept `inferred` (not site-checked for access/hours)
+- [x] Pick overlay corridor A and digitize `data/reso_overlay.json` portal nodes + corridor edges — illustrative/inferred, hours unknown, flagged as requiring RÉSO verification
+- [x] Merge step in `graph.py`: overlay → graph, honours `USE_RESO_OVERLAY` (kill-switch, off by default), `hours_rule`, `fallback_to_surface`
 
 ## M3 — Frontend
 

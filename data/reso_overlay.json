@@ -1,0 +1,86 @@
+{
+  "corridor": "A",
+  "name": "Guy-Concorde <-> Lucien-L'Allier <-> Place-des-Arts <-> ICM (Guy St.)",
+  "note": "ILLUSTRATIVE PLACEHOLDER — corridor digitized from approximate portal locations, NOT site-checked or sourced from a RÉSO map. All edges are inferred; hours unknown. Requires verification against RÉSO official map / municipal open data before use in the demo.",
+  "portals": [
+    {
+      "portal_id": "metro-guy-concorde",
+      "osm_node": 4024905289,
+      "lat": 45.49552,
+      "lon": -73.57957,
+      "name": "Guy-Concordia metro exit",
+      "approx_distance_m_to_osm_node": 13
+    },
+    {
+      "portal_id": "metro-lucien-lallelier",
+      "osm_node": 12351643445,
+      "lat": 45.49027,
+      "lon": -73.56927,
+      "name": "Lucien-L'Allier metro exit",
+      "approx_distance_m_to_osm_node": 4
+    },
+    {
+      "portal_id": "place-des-arts",
+      "osm_node": 12207130889,
+      "lat": 45.49946,
+      "lon": -73.56658,
+      "name": "Place-des-Arts entrance",
+      "approx_distance_m_to_osm_node": 18
+    },
+    {
+      "portal_id": "icm-guy",
+      "osm_node": 10743156607,
+      "lat": 45.47286,
+      "lon": -73.60176,
+      "name": "ICM / CUSM Guy St. entrance",
+      "approx_distance_m_to_osm_node": 40
+    }
+  ],
+  "edges": [
+    {
+      "overlay_id": "reso-a-guyconcorde-lucienlallelier-001",
+      "from_portal": "metro-guy-concorde",
+      "to_portal": "metro-lucien-lallelier",
+      "length_m": 992,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "Illustrative placeholder — approximate surface-proxy length, not measured indoors. Requires RÉSO map verification.",
+      "verified_date": null,
+      "fallback_to_surface": true
+    },
+    {
+      "overlay_id": "reso-a-lucienlallelier-placedesarts-001",
+      "from_portal": "metro-lucien-lallelier",
+      "to_portal": "place-des-arts",
+      "length_m": 1043,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "Illustrative placeholder — approximate surface-proxy length, not measured indoors. Requires RÉSO map verification.",
+      "verified_date": null,
+      "fallback_to_surface": true
+    },
+    {
+      "overlay_id": "reso-a-placedesarts-icmguy-001",
+      "from_portal": "place-des-arts",
+      "to_portal": "icm-guy",
+      "length_m": 4033,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "Illustrative placeholder — 4 km span is very likely multiple buildings, not one continuous indoor link. Requires RÉSO map verification; probably should be split into several portal-to-portal edges.",
+      "verified_date": null,
+      "fallback_to_surface": true
+    }
+  ]
+}

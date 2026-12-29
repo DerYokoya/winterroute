@@ -3,16 +3,17 @@ from datetime import datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 
-import osmnx as ox
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import networkx as nx
 
-from . import core, weather
+from . import core, graph, weather
 
 DATA = Path(__file__).resolve().parent.parent / "data"
-GUY_CONCORDIA = (45.4955, -73.5794)   # approximate
-CEDARS_GLEN = (45.4727, -73.6013)     # approximate; verify the entrance
+# Exact demo pair (verified against the graph): each coordinate snaps to a real
+# OSM walk-graph node within ~40 m. Treat as approximate until site-checked.
+GUY_CONCORDIA = (45.4955, -73.5794)   # snaps to node 4024905289 (~13 m) — near Guy-Concordia metro
+CEDARS_GLEN = (45.4727, -73.6013)     # snaps to node 10743156607 (~40 m) — end of the Vendôme tunnel chain
 
 app = FastAPI(title="WinterRoute")
 
@@ -26,7 +27,7 @@ app.add_middleware(
 
 @lru_cache
 def load():
-    G = ox.load_graphml(DATA / "montreal_walk.graphml")
+    G = graph.load_graph()
     path = DATA / "shelter_overrides.json"
     items = json.loads(path.read_text()) if path.exists() else []
     overrides = {}
