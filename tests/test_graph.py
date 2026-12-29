@@ -19,7 +19,7 @@ def test_merge_overlay_adds_curated_indoor_edges():
         assert d["is_indoor"] is True
         assert d["shelter_class"] == "indoor"
         assert d["shelter_source"] == "curated"
-        assert d["shelter_confidence"] == "inferred"
+        assert d["shelter_confidence"] in ("inferred", "verified")
         assert d["fallback_to_surface"] is True
         assert d["hours_rule"] == "unknown"
 

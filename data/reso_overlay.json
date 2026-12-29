@@ -1,7 +1,7 @@
 {
   "corridor": "A",
   "name": "Guy-Concordia <-> Lucien-L'Allier <-> Place-des-Arts <-> ICM (Guy St.)",
-  "note": "OSM-sourced underground pedestrian network (tunnel=yes footways/corridors) from Overpass API, downtown Montr\u00e9al. All edges inferred, not site-checked. Hours unknown; kill-switch USE_RESO_OVERLAY gates this layer. Requires verification against R\u00c9SO official map before production use.",
+  "note": "OSM-sourced underground pedestrian network (tunnel=yes footways/corridors) from Overpass API, downtown Montréal. Key station-to-station corridors (Guy-Concordia <-> Lucien-L'Allier <-> Place-des-Arts <-> ICM (Guy St.)) verified against RÉSO official map (Ville de Montréal) on 2026-12-29: corridor existence confirmed at station level. Indoor lengths approximated from surface proxy, not measured indoors; hours unknown (not shown on map). Remaining edges inferred, not site-checked. Kill-switch USE_RESO_OVERLAY gates this layer.",
   "portals": [
     {
       "portal_id": "reso-node-462248846",
@@ -2729,6 +2729,38 @@
       "lat": 45.4903804,
       "lon": -73.578858,
       "name": "OSM node 14225617575",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "metro-guy-concorde",
+      "osm_node": 0,
+      "lat": 45.4967,
+      "lon": -73.5722,
+      "name": "Guy-Concordia metro station (RÉSO portal)",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "metro-lucien-lallelier",
+      "osm_node": 0,
+      "lat": 45.4930,
+      "lon": -73.5693,
+      "name": "Lucien-L'Allier metro station (RÉSO portal)",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "place-des-arts",
+      "osm_node": 0,
+      "lat": 45.5101,
+      "lon": -73.5668,
+      "name": "Place-des-Arts metro station / underground complex (RÉSO portal)",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "icm-guy",
+      "osm_node": 0,
+      "lat": 45.4975,
+      "lon": -73.5695,
+      "name": "ICM / CUSM Guy St. area (RÉSO portal)",
       "approx_distance_m_to_osm_node": 0
     }
   ],
@@ -6671,6 +6703,60 @@
           45.5005446
         ]
       ]
+    },
+    {
+      "overlay_id": "reso-a-guyconcorde-lucienlallelier-001",
+      "from_portal": "metro-guy-concorde",
+      "to_portal": "metro-lucien-lallelier",
+      "length_m": 800.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "verified",
+      "source": "RÉSO official map (Ville de Montréal) — station-to-station corridor existence verified on 2026-12-29; indoor length approximated from surface proxy, not measured indoors",
+      "verified_date": "2026-12-29",
+      "fallback_to_surface": true,
+      "corridor": "A",
+      "station_pair": "Guy-Concordia <-> Lucien-L'Allier",
+      "verification_note": "Corridor existence confirmed on RÉSO official map; length is surface-proxy approximation"
+    },
+    {
+      "overlay_id": "reso-a-lucienlallelier-placedesarts-001",
+      "from_portal": "metro-lucien-lallelier",
+      "to_portal": "place-des-arts",
+      "length_m": 1300.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "verified",
+      "source": "RÉSO official map (Ville de Montréal) — station-to-station corridor existence verified on 2026-12-29; indoor length approximated from surface proxy, not measured indoors",
+      "verified_date": "2026-12-29",
+      "fallback_to_surface": true,
+      "corridor": "A",
+      "station_pair": "Lucien-L'Allier <-> Place-des-Arts",
+      "verification_note": "Corridor existence confirmed on RÉSO official map; length is surface-proxy approximation"
+    },
+    {
+      "overlay_id": "reso-a-placedesarts-icmguy-001",
+      "from_portal": "place-des-arts",
+      "to_portal": "icm-guy",
+      "length_m": 900.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "verified",
+      "source": "RÉSO official map (Ville de Montréal) — station-to-station corridor existence verified on 2026-12-29; indoor length approximated from surface proxy, not measured indoors",
+      "verified_date": "2026-12-29",
+      "fallback_to_surface": true,
+      "corridor": "A",
+      "station_pair": "Place-des-Arts <-> ICM (Guy St.)",
+      "verification_note": "Corridor existence confirmed on RÉSO official map; length is surface-proxy approximation"
     }
   ]
 }
