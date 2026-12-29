@@ -41,3 +41,13 @@ winterroute/
 4. Polish: uncertainty labels, plain-language explanations, README/submission
 
 See `docs/MILESTONES.md` for the detailed plan.
+
+## Run the backend
+
+```
+pip install -r requirements.txt
+python build_graph.py
+uvicorn backend.main:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs. Run tests with `python -m pytest`.
