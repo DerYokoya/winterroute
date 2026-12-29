@@ -23,7 +23,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 
 # Kill-switch: off by default so unverified indoor corridor data never
 # silently shows up as sheltered in the demo. Set True to enable the layer.
-USE_RESO_OVERLAY = False
+# The overlay now sources real OSM tunnel=yes footways (see fetch_reso.py /
+# convert_reso.py) but remains inferred/unverified — opt in deliberately.
+USE_RESO_OVERLAY = True
 
 
 def load_graph(use_overlay: bool | None = None) -> nx.MultiDiGraph:
@@ -46,6 +48,11 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
     data = json.loads(path.read_text())
     portals = {p["portal_id"]: p for p in data.get("portals", [])}
 
+    # Ensure every portal anchor OSM node exists in the graph, even if it is
+    # only an intermediate node of a way and not an edge endpoint.
+    for p in portals.values():
+        G.add_node(p["osm_node"], x=p["lon"], y=p["lat"])
+
     for edge in data.get("edges", []):
         fp = portals[edge["from_portal"]]
         tp = portals[edge["to_portal"]]
@@ -53,7 +60,7 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
 
         # Ensure the anchor OSM nodes exist with snapped coordinates.
         G.add_node(u, x=fp["lon"], y=fp["lat"])
-        G.add_node(v, x=tp["lon"], y=fp["lat"])
+        G.add_node(v, x=tp["lon"], y=tp["lat"])
 
         attrs = {
             "length": float(edge["length_m"]),

@@ -1,86 +1,6676 @@
 {
   "corridor": "A",
-  "name": "Guy-Concorde <-> Lucien-L'Allier <-> Place-des-Arts <-> ICM (Guy St.)",
-  "note": "ILLUSTRATIVE PLACEHOLDER — corridor digitized from approximate portal locations, NOT site-checked or sourced from a RÉSO map. All edges are inferred; hours unknown. Requires verification against RÉSO official map / municipal open data before use in the demo.",
+  "name": "Guy-Concordia <-> Lucien-L'Allier <-> Place-des-Arts <-> ICM (Guy St.)",
+  "note": "OSM-sourced underground pedestrian network (tunnel=yes footways/corridors) from Overpass API, downtown Montr\u00e9al. All edges inferred, not site-checked. Hours unknown; kill-switch USE_RESO_OVERLAY gates this layer. Requires verification against R\u00c9SO official map before production use.",
   "portals": [
     {
-      "portal_id": "metro-guy-concorde",
-      "osm_node": 4024905289,
-      "lat": 45.49552,
-      "lon": -73.57957,
-      "name": "Guy-Concordia metro exit",
-      "approx_distance_m_to_osm_node": 13
+      "portal_id": "reso-node-462248846",
+      "osm_node": 462248846,
+      "lat": 45.5017496,
+      "lon": -73.5621413,
+      "name": "OSM node 462248846",
+      "approx_distance_m_to_osm_node": 0
     },
     {
-      "portal_id": "metro-lucien-lallelier",
-      "osm_node": 12351643445,
-      "lat": 45.49027,
-      "lon": -73.56927,
-      "name": "Lucien-L'Allier metro exit",
-      "approx_distance_m_to_osm_node": 4
+      "portal_id": "reso-node-1192163631",
+      "osm_node": 1192163631,
+      "lat": 45.4957386,
+      "lon": -73.5789688,
+      "name": "OSM node 1192163631",
+      "approx_distance_m_to_osm_node": 0
     },
     {
-      "portal_id": "place-des-arts",
-      "osm_node": 12207130889,
-      "lat": 45.49946,
-      "lon": -73.56658,
-      "name": "Place-des-Arts entrance",
-      "approx_distance_m_to_osm_node": 18
+      "portal_id": "reso-node-1282761414",
+      "osm_node": 1282761414,
+      "lat": 45.504765,
+      "lon": -73.5753881,
+      "name": "OSM node 1282761414",
+      "approx_distance_m_to_osm_node": 0
     },
     {
-      "portal_id": "icm-guy",
-      "osm_node": 10743156607,
-      "lat": 45.47286,
-      "lon": -73.60176,
-      "name": "ICM / CUSM Guy St. entrance",
-      "approx_distance_m_to_osm_node": 40
+      "portal_id": "reso-node-1282761416",
+      "osm_node": 1282761416,
+      "lat": 45.5046569,
+      "lon": -73.5745135,
+      "name": "OSM node 1282761416",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1282761417",
+      "osm_node": 1282761417,
+      "lat": 45.5044426,
+      "lon": -73.5747265,
+      "name": "OSM node 1282761417",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1300136203",
+      "osm_node": 1300136203,
+      "lat": 45.498237,
+      "lon": -73.5670173,
+      "name": "OSM node 1300136203",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1576231841",
+      "osm_node": 1576231841,
+      "lat": 45.5041677,
+      "lon": -73.570378,
+      "name": "OSM node 1576231841",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1576231868",
+      "osm_node": 1576231868,
+      "lat": 45.5041322,
+      "lon": -73.5704101,
+      "name": "OSM node 1576231868",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948533",
+      "osm_node": 1584948533,
+      "lat": 45.5138973,
+      "lon": -73.5791146,
+      "name": "OSM node 1584948533",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948537",
+      "osm_node": 1584948537,
+      "lat": 45.513994,
+      "lon": -73.578315,
+      "name": "OSM node 1584948537",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948543",
+      "osm_node": 1584948543,
+      "lat": 45.5142148,
+      "lon": -73.5789674,
+      "name": "OSM node 1584948543",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948546",
+      "osm_node": 1584948546,
+      "lat": 45.513921,
+      "lon": -73.5790899,
+      "name": "OSM node 1584948546",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948578",
+      "osm_node": 1584948578,
+      "lat": 45.5142231,
+      "lon": -73.5788248,
+      "name": "OSM node 1584948578",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-1584948591",
+      "osm_node": 1584948591,
+      "lat": 45.5141701,
+      "lon": -73.5790132,
+      "name": "OSM node 1584948591",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-2575317166",
+      "osm_node": 2575317166,
+      "lat": 45.5016455,
+      "lon": -73.5723975,
+      "name": "OSM node 2575317166",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-2575317167",
+      "osm_node": 2575317167,
+      "lat": 45.5017674,
+      "lon": -73.5722655,
+      "name": "OSM node 2575317167",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-2575317424",
+      "osm_node": 2575317424,
+      "lat": 45.5021166,
+      "lon": -73.571868,
+      "name": "OSM node 2575317424",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-2575317425",
+      "osm_node": 2575317425,
+      "lat": 45.502438,
+      "lon": -73.571519,
+      "name": "OSM node 2575317425",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3196400079",
+      "osm_node": 3196400079,
+      "lat": 45.4954144,
+      "lon": -73.5697615,
+      "name": "OSM node 3196400079",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3225998981",
+      "osm_node": 3225998981,
+      "lat": 45.5135878,
+      "lon": -73.5592465,
+      "name": "OSM node 3225998981",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3391106839",
+      "osm_node": 3391106839,
+      "lat": 45.5060741,
+      "lon": -73.55984,
+      "name": "OSM node 3391106839",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3391106840",
+      "osm_node": 3391106840,
+      "lat": 45.5061236,
+      "lon": -73.5597999,
+      "name": "OSM node 3391106840",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3478534200",
+      "osm_node": 3478534200,
+      "lat": 45.4937584,
+      "lon": -73.5645695,
+      "name": "OSM node 3478534200",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-3744335948",
+      "osm_node": 3744335948,
+      "lat": 45.5134048,
+      "lon": -73.5594206,
+      "name": "OSM node 3744335948",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4020549072",
+      "osm_node": 4020549072,
+      "lat": 45.4965435,
+      "lon": -73.5776525,
+      "name": "OSM node 4020549072",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4048549936",
+      "osm_node": 4048549936,
+      "lat": 45.4964601,
+      "lon": -73.5774775,
+      "name": "OSM node 4048549936",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4048549938",
+      "osm_node": 4048549938,
+      "lat": 45.4969031,
+      "lon": -73.5773036,
+      "name": "OSM node 4048549938",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4048549940",
+      "osm_node": 4048549940,
+      "lat": 45.4965695,
+      "lon": -73.5776244,
+      "name": "OSM node 4048549940",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4048549941",
+      "osm_node": 4048549941,
+      "lat": 45.4966195,
+      "lon": -73.5775774,
+      "name": "OSM node 4048549941",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4712007025",
+      "osm_node": 4712007025,
+      "lat": 45.4947609,
+      "lon": -73.5709926,
+      "name": "OSM node 4712007025",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4752175623",
+      "osm_node": 4752175623,
+      "lat": 45.4952265,
+      "lon": -73.5696612,
+      "name": "OSM node 4752175623",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-4859545965",
+      "osm_node": 4859545965,
+      "lat": 45.4999089,
+      "lon": -73.5643239,
+      "name": "OSM node 4859545965",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-5360094873",
+      "osm_node": 5360094873,
+      "lat": 45.4955453,
+      "lon": -73.5699733,
+      "name": "OSM node 5360094873",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-5360094874",
+      "osm_node": 5360094874,
+      "lat": 45.4953316,
+      "lon": -73.5695082,
+      "name": "OSM node 5360094874",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-6439139642",
+      "osm_node": 6439139642,
+      "lat": 45.4956642,
+      "lon": -73.5793565,
+      "name": "OSM node 6439139642",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-6439139643",
+      "osm_node": 6439139643,
+      "lat": 45.4946338,
+      "lon": -73.5805566,
+      "name": "OSM node 6439139643",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-6481858910",
+      "osm_node": 6481858910,
+      "lat": 45.5108015,
+      "lon": -73.5695734,
+      "name": "OSM node 6481858910",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-6481858911",
+      "osm_node": 6481858911,
+      "lat": 45.5106325,
+      "lon": -73.5696527,
+      "name": "OSM node 6481858911",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546022974",
+      "osm_node": 7546022974,
+      "lat": 45.4931168,
+      "lon": -73.5634916,
+      "name": "OSM node 7546022974",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075837",
+      "osm_node": 7546075837,
+      "lat": 45.4973801,
+      "lon": -73.561283,
+      "name": "OSM node 7546075837",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075864",
+      "osm_node": 7546075864,
+      "lat": 45.4977047,
+      "lon": -73.5612097,
+      "name": "OSM node 7546075864",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075865",
+      "osm_node": 7546075865,
+      "lat": 45.4974578,
+      "lon": -73.5614519,
+      "name": "OSM node 7546075865",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075876",
+      "osm_node": 7546075876,
+      "lat": 45.4947498,
+      "lon": -73.5565198,
+      "name": "OSM node 7546075876",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075877",
+      "osm_node": 7546075877,
+      "lat": 45.495024,
+      "lon": -73.5563175,
+      "name": "OSM node 7546075877",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075902",
+      "osm_node": 7546075902,
+      "lat": 45.4945477,
+      "lon": -73.5563825,
+      "name": "OSM node 7546075902",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075903",
+      "osm_node": 7546075903,
+      "lat": 45.4948066,
+      "lon": -73.5561883,
+      "name": "OSM node 7546075903",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-7546075909",
+      "osm_node": 7546075909,
+      "lat": 45.4944302,
+      "lon": -73.556319,
+      "name": "OSM node 7546075909",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-9423435257",
+      "osm_node": 9423435257,
+      "lat": 45.5024922,
+      "lon": -73.5706382,
+      "name": "OSM node 9423435257",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10008371823",
+      "osm_node": 10008371823,
+      "lat": 45.4936892,
+      "lon": -73.5643899,
+      "name": "OSM node 10008371823",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144109400",
+      "osm_node": 10144109400,
+      "lat": 45.4970947,
+      "lon": -73.578637,
+      "name": "OSM node 10144109400",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144109401",
+      "osm_node": 10144109401,
+      "lat": 45.497003,
+      "lon": -73.5784525,
+      "name": "OSM node 10144109401",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144109404",
+      "osm_node": 10144109404,
+      "lat": 45.4959761,
+      "lon": -73.5789305,
+      "name": "OSM node 10144109404",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144109405",
+      "osm_node": 10144109405,
+      "lat": 45.4959123,
+      "lon": -73.5788001,
+      "name": "OSM node 10144109405",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144109413",
+      "osm_node": 10144109413,
+      "lat": 45.4971043,
+      "lon": -73.5786548,
+      "name": "OSM node 10144109413",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144402617",
+      "osm_node": 10144402617,
+      "lat": 45.4969495,
+      "lon": -73.578331,
+      "name": "OSM node 10144402617",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10144402621",
+      "osm_node": 10144402621,
+      "lat": 45.4961789,
+      "lon": -73.5789577,
+      "name": "OSM node 10144402621",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883509",
+      "osm_node": 10147883509,
+      "lat": 45.4958633,
+      "lon": -73.5786922,
+      "name": "OSM node 10147883509",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883510",
+      "osm_node": 10147883510,
+      "lat": 45.4958036,
+      "lon": -73.5786623,
+      "name": "OSM node 10147883510",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883511",
+      "osm_node": 10147883511,
+      "lat": 45.4956892,
+      "lon": -73.5787743,
+      "name": "OSM node 10147883511",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883512",
+      "osm_node": 10147883512,
+      "lat": 45.495621,
+      "lon": -73.5786315,
+      "name": "OSM node 10147883512",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883513",
+      "osm_node": 10147883513,
+      "lat": 45.4953655,
+      "lon": -73.5788857,
+      "name": "OSM node 10147883513",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147883516",
+      "osm_node": 10147883516,
+      "lat": 45.4953802,
+      "lon": -73.5788734,
+      "name": "OSM node 10147883516",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147900518",
+      "osm_node": 10147900518,
+      "lat": 45.495575,
+      "lon": -73.5786777,
+      "name": "OSM node 10147900518",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147900520",
+      "osm_node": 10147900520,
+      "lat": 45.4955891,
+      "lon": -73.5786635,
+      "name": "OSM node 10147900520",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10147900522",
+      "osm_node": 10147900522,
+      "lat": 45.4956022,
+      "lon": -73.5786504,
+      "name": "OSM node 10147900522",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10186048418",
+      "osm_node": 10186048418,
+      "lat": 45.4965358,
+      "lon": -73.5788419,
+      "name": "OSM node 10186048418",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10186048419",
+      "osm_node": 10186048419,
+      "lat": 45.4967631,
+      "lon": -73.5786655,
+      "name": "OSM node 10186048419",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10186048420",
+      "osm_node": 10186048420,
+      "lat": 45.4969991,
+      "lon": -73.5784436,
+      "name": "OSM node 10186048420",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10278683414",
+      "osm_node": 10278683414,
+      "lat": 45.5014582,
+      "lon": -73.556097,
+      "name": "OSM node 10278683414",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10278683465",
+      "osm_node": 10278683465,
+      "lat": 45.5011815,
+      "lon": -73.5609968,
+      "name": "OSM node 10278683465",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10739810618",
+      "osm_node": 10739810618,
+      "lat": 45.4978126,
+      "lon": -73.5617852,
+      "name": "OSM node 10739810618",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832991",
+      "osm_node": 10944832991,
+      "lat": 45.4904281,
+      "lon": -73.5789073,
+      "name": "OSM node 10944832991",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832992",
+      "osm_node": 10944832992,
+      "lat": 45.4900635,
+      "lon": -73.5782343,
+      "name": "OSM node 10944832992",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832993",
+      "osm_node": 10944832993,
+      "lat": 45.4900269,
+      "lon": -73.5781762,
+      "name": "OSM node 10944832993",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832994",
+      "osm_node": 10944832994,
+      "lat": 45.4899333,
+      "lon": -73.5780605,
+      "name": "OSM node 10944832994",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832995",
+      "osm_node": 10944832995,
+      "lat": 45.489834,
+      "lon": -73.5779646,
+      "name": "OSM node 10944832995",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832996",
+      "osm_node": 10944832996,
+      "lat": 45.4897329,
+      "lon": -73.5778893,
+      "name": "OSM node 10944832996",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832997",
+      "osm_node": 10944832997,
+      "lat": 45.4896435,
+      "lon": -73.577823,
+      "name": "OSM node 10944832997",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832998",
+      "osm_node": 10944832998,
+      "lat": 45.4895415,
+      "lon": -73.5777541,
+      "name": "OSM node 10944832998",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944832999",
+      "osm_node": 10944832999,
+      "lat": 45.4892815,
+      "lon": -73.5775529,
+      "name": "OSM node 10944832999",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944833000",
+      "osm_node": 10944833000,
+      "lat": 45.4892145,
+      "lon": -73.5774761,
+      "name": "OSM node 10944833000",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944833001",
+      "osm_node": 10944833001,
+      "lat": 45.488932,
+      "lon": -73.5771633,
+      "name": "OSM node 10944833001",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944833003",
+      "osm_node": 10944833003,
+      "lat": 45.4893814,
+      "lon": -73.5776391,
+      "name": "OSM node 10944833003",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944833004",
+      "osm_node": 10944833004,
+      "lat": 45.4894577,
+      "lon": -73.5776967,
+      "name": "OSM node 10944833004",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842820",
+      "osm_node": 10944842820,
+      "lat": 45.4890794,
+      "lon": -73.5769805,
+      "name": "OSM node 10944842820",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842821",
+      "osm_node": 10944842821,
+      "lat": 45.4891083,
+      "lon": -73.576998,
+      "name": "OSM node 10944842821",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842822",
+      "osm_node": 10944842822,
+      "lat": 45.4891427,
+      "lon": -73.5770155,
+      "name": "OSM node 10944842822",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842823",
+      "osm_node": 10944842823,
+      "lat": 45.4892252,
+      "lon": -73.5770426,
+      "name": "OSM node 10944842823",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842824",
+      "osm_node": 10944842824,
+      "lat": 45.489266,
+      "lon": -73.5770495,
+      "name": "OSM node 10944842824",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842825",
+      "osm_node": 10944842825,
+      "lat": 45.4894159,
+      "lon": -73.577043,
+      "name": "OSM node 10944842825",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842826",
+      "osm_node": 10944842826,
+      "lat": 45.4895624,
+      "lon": -73.5770039,
+      "name": "OSM node 10944842826",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842827",
+      "osm_node": 10944842827,
+      "lat": 45.4896431,
+      "lon": -73.5769827,
+      "name": "OSM node 10944842827",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842828",
+      "osm_node": 10944842828,
+      "lat": 45.4897093,
+      "lon": -73.5769658,
+      "name": "OSM node 10944842828",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842829",
+      "osm_node": 10944842829,
+      "lat": 45.4897882,
+      "lon": -73.5769487,
+      "name": "OSM node 10944842829",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842830",
+      "osm_node": 10944842830,
+      "lat": 45.4898804,
+      "lon": -73.5769406,
+      "name": "OSM node 10944842830",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842831",
+      "osm_node": 10944842831,
+      "lat": 45.4899779,
+      "lon": -73.5769329,
+      "name": "OSM node 10944842831",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842832",
+      "osm_node": 10944842832,
+      "lat": 45.4900384,
+      "lon": -73.5769308,
+      "name": "OSM node 10944842832",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842833",
+      "osm_node": 10944842833,
+      "lat": 45.4901579,
+      "lon": -73.5769389,
+      "name": "OSM node 10944842833",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842834",
+      "osm_node": 10944842834,
+      "lat": 45.4902814,
+      "lon": -73.5769626,
+      "name": "OSM node 10944842834",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842836",
+      "osm_node": 10944842836,
+      "lat": 45.4904708,
+      "lon": -73.5770356,
+      "name": "OSM node 10944842836",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842837",
+      "osm_node": 10944842837,
+      "lat": 45.4906412,
+      "lon": -73.5771391,
+      "name": "OSM node 10944842837",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842838",
+      "osm_node": 10944842838,
+      "lat": 45.4907972,
+      "lon": -73.5772469,
+      "name": "OSM node 10944842838",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842839",
+      "osm_node": 10944842839,
+      "lat": 45.4908964,
+      "lon": -73.5773324,
+      "name": "OSM node 10944842839",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842840",
+      "osm_node": 10944842840,
+      "lat": 45.490939,
+      "lon": -73.5773766,
+      "name": "OSM node 10944842840",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842841",
+      "osm_node": 10944842841,
+      "lat": 45.4910044,
+      "lon": -73.5774583,
+      "name": "OSM node 10944842841",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842842",
+      "osm_node": 10944842842,
+      "lat": 45.4911291,
+      "lon": -73.5776406,
+      "name": "OSM node 10944842842",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10944842843",
+      "osm_node": 10944842843,
+      "lat": 45.4912614,
+      "lon": -73.5778393,
+      "name": "OSM node 10944842843",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10946656180",
+      "osm_node": 10946656180,
+      "lat": 45.5032654,
+      "lon": -73.5817742,
+      "name": "OSM node 10946656180",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-10946656181",
+      "osm_node": 10946656181,
+      "lat": 45.5031237,
+      "lon": -73.5819129,
+      "name": "OSM node 10946656181",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11005805668",
+      "osm_node": 11005805668,
+      "lat": 45.5060891,
+      "lon": -73.5597269,
+      "name": "OSM node 11005805668",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11047531596",
+      "osm_node": 11047531596,
+      "lat": 45.495471,
+      "lon": -73.5696913,
+      "name": "OSM node 11047531596",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11065411822",
+      "osm_node": 11065411822,
+      "lat": 45.4976275,
+      "lon": -73.561037,
+      "name": "OSM node 11065411822",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11065411837",
+      "osm_node": 11065411837,
+      "lat": 45.4976501,
+      "lon": -73.5618484,
+      "name": "OSM node 11065411837",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11065411838",
+      "osm_node": 11065411838,
+      "lat": 45.4979362,
+      "lon": -73.5616916,
+      "name": "OSM node 11065411838",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804745",
+      "osm_node": 11251804745,
+      "lat": 45.4900959,
+      "lon": -73.5782896,
+      "name": "OSM node 11251804745",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804746",
+      "osm_node": 11251804746,
+      "lat": 45.4899817,
+      "lon": -73.5781155,
+      "name": "OSM node 11251804746",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804747",
+      "osm_node": 11251804747,
+      "lat": 45.489882,
+      "lon": -73.5780079,
+      "name": "OSM node 11251804747",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804748",
+      "osm_node": 11251804748,
+      "lat": 45.4897778,
+      "lon": -73.5779223,
+      "name": "OSM node 11251804748",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804749",
+      "osm_node": 11251804749,
+      "lat": 45.4893303,
+      "lon": -73.5775998,
+      "name": "OSM node 11251804749",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804750",
+      "osm_node": 11251804750,
+      "lat": 45.4890855,
+      "lon": -73.5773195,
+      "name": "OSM node 11251804750",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804775",
+      "osm_node": 11251804775,
+      "lat": 45.4891479,
+      "lon": -73.5773942,
+      "name": "OSM node 11251804775",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804779",
+      "osm_node": 11251804779,
+      "lat": 45.4890383,
+      "lon": -73.5772673,
+      "name": "OSM node 11251804779",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804782",
+      "osm_node": 11251804782,
+      "lat": 45.490392,
+      "lon": -73.5788401,
+      "name": "OSM node 11251804782",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251804783",
+      "osm_node": 11251804783,
+      "lat": 45.4902498,
+      "lon": -73.5790084,
+      "name": "OSM node 11251804783",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251829589",
+      "osm_node": 11251829589,
+      "lat": 45.4903868,
+      "lon": -73.5769961,
+      "name": "OSM node 11251829589",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251830115",
+      "osm_node": 11251830115,
+      "lat": 45.4904292,
+      "lon": -73.5770132,
+      "name": "OSM node 11251830115",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858643",
+      "osm_node": 11251858643,
+      "lat": 45.489365,
+      "lon": -73.5770496,
+      "name": "OSM node 11251858643",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858644",
+      "osm_node": 11251858644,
+      "lat": 45.4893186,
+      "lon": -73.5770506,
+      "name": "OSM node 11251858644",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858645",
+      "osm_node": 11251858645,
+      "lat": 45.4891901,
+      "lon": -73.5770335,
+      "name": "OSM node 11251858645",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858646",
+      "osm_node": 11251858646,
+      "lat": 45.4894721,
+      "lon": -73.5770284,
+      "name": "OSM node 11251858646",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858651",
+      "osm_node": 11251858651,
+      "lat": 45.4898389,
+      "lon": -73.5769435,
+      "name": "OSM node 11251858651",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858652",
+      "osm_node": 11251858652,
+      "lat": 45.4899268,
+      "lon": -73.5769367,
+      "name": "OSM node 11251858652",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858653",
+      "osm_node": 11251858653,
+      "lat": 45.4900989,
+      "lon": -73.5769321,
+      "name": "OSM node 11251858653",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858654",
+      "osm_node": 11251858654,
+      "lat": 45.490222,
+      "lon": -73.5769502,
+      "name": "OSM node 11251858654",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858663",
+      "osm_node": 11251858663,
+      "lat": 45.4903306,
+      "lon": -73.5769761,
+      "name": "OSM node 11251858663",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858664",
+      "osm_node": 11251858664,
+      "lat": 45.4905231,
+      "lon": -73.5770641,
+      "name": "OSM node 11251858664",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858669",
+      "osm_node": 11251858669,
+      "lat": 45.4908437,
+      "lon": -73.5772841,
+      "name": "OSM node 11251858669",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858670",
+      "osm_node": 11251858670,
+      "lat": 45.4909786,
+      "lon": -73.5774241,
+      "name": "OSM node 11251858670",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858671",
+      "osm_node": 11251858671,
+      "lat": 45.491066,
+      "lon": -73.5775439,
+      "name": "OSM node 11251858671",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11251858677",
+      "osm_node": 11251858677,
+      "lat": 45.4911929,
+      "lon": -73.5777343,
+      "name": "OSM node 11251858677",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11291338295",
+      "osm_node": 11291338295,
+      "lat": 45.5071879,
+      "lon": -73.5787601,
+      "name": "OSM node 11291338295",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11291338379",
+      "osm_node": 11291338379,
+      "lat": 45.5071701,
+      "lon": -73.5787239,
+      "name": "OSM node 11291338379",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11357224348",
+      "osm_node": 11357224348,
+      "lat": 45.5012726,
+      "lon": -73.5562785,
+      "name": "OSM node 11357224348",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11981246868",
+      "osm_node": 11981246868,
+      "lat": 45.5056535,
+      "lon": -73.5586982,
+      "name": "OSM node 11981246868",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-11981283969",
+      "osm_node": 11981283969,
+      "lat": 45.5055278,
+      "lon": -73.5586005,
+      "name": "OSM node 11981283969",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12122885643",
+      "osm_node": 12122885643,
+      "lat": 45.5014328,
+      "lon": -73.5638789,
+      "name": "OSM node 12122885643",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12151618115",
+      "osm_node": 12151618115,
+      "lat": 45.4943553,
+      "lon": -73.5561212,
+      "name": "OSM node 12151618115",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297604",
+      "osm_node": 12163297604,
+      "lat": 45.496788,
+      "lon": -73.5592542,
+      "name": "OSM node 12163297604",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297605",
+      "osm_node": 12163297605,
+      "lat": 45.4967759,
+      "lon": -73.5592671,
+      "name": "OSM node 12163297605",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297606",
+      "osm_node": 12163297606,
+      "lat": 45.4967604,
+      "lon": -73.5592767,
+      "name": "OSM node 12163297606",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297607",
+      "osm_node": 12163297607,
+      "lat": 45.496742,
+      "lon": -73.5592864,
+      "name": "OSM node 12163297607",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297608",
+      "osm_node": 12163297608,
+      "lat": 45.4967265,
+      "lon": -73.559285,
+      "name": "OSM node 12163297608",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297609",
+      "osm_node": 12163297609,
+      "lat": 45.4967081,
+      "lon": -73.5592809,
+      "name": "OSM node 12163297609",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12163297610",
+      "osm_node": 12163297610,
+      "lat": 45.4966784,
+      "lon": -73.5592576,
+      "name": "OSM node 12163297610",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12186863317",
+      "osm_node": 12186863317,
+      "lat": 45.4970799,
+      "lon": -73.5602752,
+      "name": "OSM node 12186863317",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12186863318",
+      "osm_node": 12186863318,
+      "lat": 45.4970891,
+      "lon": -73.560293,
+      "name": "OSM node 12186863318",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12186863322",
+      "osm_node": 12186863322,
+      "lat": 45.4978041,
+      "lon": -73.561761,
+      "name": "OSM node 12186863322",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12186863323",
+      "osm_node": 12186863323,
+      "lat": 45.4988084,
+      "lon": -73.5642767,
+      "name": "OSM node 12186863323",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12186863333",
+      "osm_node": 12186863333,
+      "lat": 45.4987962,
+      "lon": -73.564256,
+      "name": "OSM node 12186863333",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130842",
+      "osm_node": 12207130842,
+      "lat": 45.4983662,
+      "lon": -73.566664,
+      "name": "OSM node 12207130842",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130844",
+      "osm_node": 12207130844,
+      "lat": 45.4983906,
+      "lon": -73.5666428,
+      "name": "OSM node 12207130844",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130855",
+      "osm_node": 12207130855,
+      "lat": 45.4986782,
+      "lon": -73.5664477,
+      "name": "OSM node 12207130855",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130857",
+      "osm_node": 12207130857,
+      "lat": 45.4986859,
+      "lon": -73.5664385,
+      "name": "OSM node 12207130857",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130866",
+      "osm_node": 12207130866,
+      "lat": 45.4983171,
+      "lon": -73.5667898,
+      "name": "OSM node 12207130866",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130867",
+      "osm_node": 12207130867,
+      "lat": 45.4984882,
+      "lon": -73.5670916,
+      "name": "OSM node 12207130867",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130868",
+      "osm_node": 12207130868,
+      "lat": 45.4985797,
+      "lon": -73.5669949,
+      "name": "OSM node 12207130868",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130869",
+      "osm_node": 12207130869,
+      "lat": 45.4983623,
+      "lon": -73.5667406,
+      "name": "OSM node 12207130869",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130870",
+      "osm_node": 12207130870,
+      "lat": 45.4981733,
+      "lon": -73.5669788,
+      "name": "OSM node 12207130870",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130871",
+      "osm_node": 12207130871,
+      "lat": 45.4981996,
+      "lon": -73.5670015,
+      "name": "OSM node 12207130871",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130872",
+      "osm_node": 12207130872,
+      "lat": 45.4982832,
+      "lon": -73.566991,
+      "name": "OSM node 12207130872",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130873",
+      "osm_node": 12207130873,
+      "lat": 45.4985985,
+      "lon": -73.5667006,
+      "name": "OSM node 12207130873",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130874",
+      "osm_node": 12207130874,
+      "lat": 45.4986183,
+      "lon": -73.5665784,
+      "name": "OSM node 12207130874",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130875",
+      "osm_node": 12207130875,
+      "lat": 45.4985714,
+      "lon": -73.5664399,
+      "name": "OSM node 12207130875",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130876",
+      "osm_node": 12207130876,
+      "lat": 45.4984857,
+      "lon": -73.5662611,
+      "name": "OSM node 12207130876",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130877",
+      "osm_node": 12207130877,
+      "lat": 45.4986189,
+      "lon": -73.5666395,
+      "name": "OSM node 12207130877",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130878",
+      "osm_node": 12207130878,
+      "lat": 45.4987422,
+      "lon": -73.5665444,
+      "name": "OSM node 12207130878",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130879",
+      "osm_node": 12207130879,
+      "lat": 45.4986977,
+      "lon": -73.5664726,
+      "name": "OSM node 12207130879",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130880",
+      "osm_node": 12207130880,
+      "lat": 45.4988425,
+      "lon": -73.5667153,
+      "name": "OSM node 12207130880",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130881",
+      "osm_node": 12207130881,
+      "lat": 45.4987676,
+      "lon": -73.5667959,
+      "name": "OSM node 12207130881",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130882",
+      "osm_node": 12207130882,
+      "lat": 45.4988082,
+      "lon": -73.566659,
+      "name": "OSM node 12207130882",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130883",
+      "osm_node": 12207130883,
+      "lat": 45.4991326,
+      "lon": -73.5663368,
+      "name": "OSM node 12207130883",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130884",
+      "osm_node": 12207130884,
+      "lat": 45.4992962,
+      "lon": -73.5666813,
+      "name": "OSM node 12207130884",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130885",
+      "osm_node": 12207130885,
+      "lat": 45.4990379,
+      "lon": -73.5661542,
+      "name": "OSM node 12207130885",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130886",
+      "osm_node": 12207130886,
+      "lat": 45.4990637,
+      "lon": -73.5661295,
+      "name": "OSM node 12207130886",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130887",
+      "osm_node": 12207130887,
+      "lat": 45.4993528,
+      "lon": -73.5666845,
+      "name": "OSM node 12207130887",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130895",
+      "osm_node": 12207130895,
+      "lat": 45.5005446,
+      "lon": -73.5688169,
+      "name": "OSM node 12207130895",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130922",
+      "osm_node": 12207130922,
+      "lat": 45.4990952,
+      "lon": -73.5663745,
+      "name": "OSM node 12207130922",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130923",
+      "osm_node": 12207130923,
+      "lat": 45.4988546,
+      "lon": -73.566613,
+      "name": "OSM node 12207130923",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130924",
+      "osm_node": 12207130924,
+      "lat": 45.4991412,
+      "lon": -73.5663554,
+      "name": "OSM node 12207130924",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207130925",
+      "osm_node": 12207130925,
+      "lat": 45.4992793,
+      "lon": -73.566649,
+      "name": "OSM node 12207130925",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207259483",
+      "osm_node": 12207259483,
+      "lat": 45.4986768,
+      "lon": -73.5666038,
+      "name": "OSM node 12207259483",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283739",
+      "osm_node": 12207283739,
+      "lat": 45.5006532,
+      "lon": -73.5690374,
+      "name": "OSM node 12207283739",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283740",
+      "osm_node": 12207283740,
+      "lat": 45.5012928,
+      "lon": -73.5684212,
+      "name": "OSM node 12207283740",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283742",
+      "osm_node": 12207283742,
+      "lat": 45.5004005,
+      "lon": -73.5692932,
+      "name": "OSM node 12207283742",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283750",
+      "osm_node": 12207283750,
+      "lat": 45.5012157,
+      "lon": -73.5682502,
+      "name": "OSM node 12207283750",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283751",
+      "osm_node": 12207283751,
+      "lat": 45.5013005,
+      "lon": -73.5681689,
+      "name": "OSM node 12207283751",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283754",
+      "osm_node": 12207283754,
+      "lat": 45.5010336,
+      "lon": -73.5698112,
+      "name": "OSM node 12207283754",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283766",
+      "osm_node": 12207283766,
+      "lat": 45.5007701,
+      "lon": -73.5700695,
+      "name": "OSM node 12207283766",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283767",
+      "osm_node": 12207283767,
+      "lat": 45.5016333,
+      "lon": -73.5692119,
+      "name": "OSM node 12207283767",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283776",
+      "osm_node": 12207283776,
+      "lat": 45.501348,
+      "lon": -73.5701751,
+      "name": "OSM node 12207283776",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283777",
+      "osm_node": 12207283777,
+      "lat": 45.5015603,
+      "lon": -73.5699778,
+      "name": "OSM node 12207283777",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283779",
+      "osm_node": 12207283779,
+      "lat": 45.5011213,
+      "lon": -73.5697252,
+      "name": "OSM node 12207283779",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283781",
+      "osm_node": 12207283781,
+      "lat": 45.5013414,
+      "lon": -73.5695095,
+      "name": "OSM node 12207283781",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283782",
+      "osm_node": 12207283782,
+      "lat": 45.5022312,
+      "lon": -73.5692938,
+      "name": "OSM node 12207283782",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283783",
+      "osm_node": 12207283783,
+      "lat": 45.5022668,
+      "lon": -73.5693639,
+      "name": "OSM node 12207283783",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283784",
+      "osm_node": 12207283784,
+      "lat": 45.5023193,
+      "lon": -73.5696845,
+      "name": "OSM node 12207283784",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283787",
+      "osm_node": 12207283787,
+      "lat": 45.5023365,
+      "lon": -73.5705179,
+      "name": "OSM node 12207283787",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283788",
+      "osm_node": 12207283788,
+      "lat": 45.5023897,
+      "lon": -73.5705589,
+      "name": "OSM node 12207283788",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12207283789",
+      "osm_node": 12207283789,
+      "lat": 45.5009645,
+      "lon": -73.5687376,
+      "name": "OSM node 12207283789",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209457891",
+      "osm_node": 12209457891,
+      "lat": 45.4999626,
+      "lon": -73.5645388,
+      "name": "OSM node 12209457891",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209457892",
+      "osm_node": 12209457892,
+      "lat": 45.4998636,
+      "lon": -73.5643201,
+      "name": "OSM node 12209457892",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209457893",
+      "osm_node": 12209457893,
+      "lat": 45.4998773,
+      "lon": -73.5643502,
+      "name": "OSM node 12209457893",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471804",
+      "osm_node": 12209471804,
+      "lat": 45.5014374,
+      "lon": -73.562653,
+      "name": "OSM node 12209471804",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471805",
+      "osm_node": 12209471805,
+      "lat": 45.5014287,
+      "lon": -73.5626599,
+      "name": "OSM node 12209471805",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471806",
+      "osm_node": 12209471806,
+      "lat": 45.5014392,
+      "lon": -73.562688,
+      "name": "OSM node 12209471806",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471807",
+      "osm_node": 12209471807,
+      "lat": 45.5014171,
+      "lon": -73.5626291,
+      "name": "OSM node 12209471807",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471808",
+      "osm_node": 12209471808,
+      "lat": 45.5014949,
+      "lon": -73.562568,
+      "name": "OSM node 12209471808",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471809",
+      "osm_node": 12209471809,
+      "lat": 45.5015283,
+      "lon": -73.5625721,
+      "name": "OSM node 12209471809",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471810",
+      "osm_node": 12209471810,
+      "lat": 45.5015133,
+      "lon": -73.5626284,
+      "name": "OSM node 12209471810",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471811",
+      "osm_node": 12209471811,
+      "lat": 45.5018221,
+      "lon": -73.5623228,
+      "name": "OSM node 12209471811",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471812",
+      "osm_node": 12209471812,
+      "lat": 45.499819,
+      "lon": -73.5642127,
+      "name": "OSM node 12209471812",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471813",
+      "osm_node": 12209471813,
+      "lat": 45.4998952,
+      "lon": -73.5643898,
+      "name": "OSM node 12209471813",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471816",
+      "osm_node": 12209471816,
+      "lat": 45.4999436,
+      "lon": -73.5645118,
+      "name": "OSM node 12209471816",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471817",
+      "osm_node": 12209471817,
+      "lat": 45.4999335,
+      "lon": -73.5645184,
+      "name": "OSM node 12209471817",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471818",
+      "osm_node": 12209471818,
+      "lat": 45.499868,
+      "lon": -73.5643848,
+      "name": "OSM node 12209471818",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471819",
+      "osm_node": 12209471819,
+      "lat": 45.4998098,
+      "lon": -73.5643239,
+      "name": "OSM node 12209471819",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471820",
+      "osm_node": 12209471820,
+      "lat": 45.4997726,
+      "lon": -73.5642332,
+      "name": "OSM node 12209471820",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471821",
+      "osm_node": 12209471821,
+      "lat": 45.4998122,
+      "lon": -73.564198,
+      "name": "OSM node 12209471821",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471822",
+      "osm_node": 12209471822,
+      "lat": 45.4998324,
+      "lon": -73.5643476,
+      "name": "OSM node 12209471822",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471823",
+      "osm_node": 12209471823,
+      "lat": 45.4998305,
+      "lon": -73.5643779,
+      "name": "OSM node 12209471823",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471825",
+      "osm_node": 12209471825,
+      "lat": 45.4998764,
+      "lon": -73.5644019,
+      "name": "OSM node 12209471825",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471826",
+      "osm_node": 12209471826,
+      "lat": 45.4998966,
+      "lon": -73.5643839,
+      "name": "OSM node 12209471826",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471853",
+      "osm_node": 12209471853,
+      "lat": 45.4984484,
+      "lon": -73.5670214,
+      "name": "OSM node 12209471853",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471854",
+      "osm_node": 12209471854,
+      "lat": 45.4991029,
+      "lon": -73.5663307,
+      "name": "OSM node 12209471854",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471857",
+      "osm_node": 12209471857,
+      "lat": 45.4990464,
+      "lon": -73.5661188,
+      "name": "OSM node 12209471857",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12209471858",
+      "osm_node": 12209471858,
+      "lat": 45.4990224,
+      "lon": -73.5661428,
+      "name": "OSM node 12209471858",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121408",
+      "osm_node": 12215121408,
+      "lat": 45.5018516,
+      "lon": -73.5623923,
+      "name": "OSM node 12215121408",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121409",
+      "osm_node": 12215121409,
+      "lat": 45.5018168,
+      "lon": -73.5624155,
+      "name": "OSM node 12215121409",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121410",
+      "osm_node": 12215121410,
+      "lat": 45.5020855,
+      "lon": -73.5622086,
+      "name": "OSM node 12215121410",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121411",
+      "osm_node": 12215121411,
+      "lat": 45.5021726,
+      "lon": -73.5621496,
+      "name": "OSM node 12215121411",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121412",
+      "osm_node": 12215121412,
+      "lat": 45.5022053,
+      "lon": -73.5621449,
+      "name": "OSM node 12215121412",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121413",
+      "osm_node": 12215121413,
+      "lat": 45.5022238,
+      "lon": -73.5621511,
+      "name": "OSM node 12215121413",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121414",
+      "osm_node": 12215121414,
+      "lat": 45.50225,
+      "lon": -73.5621527,
+      "name": "OSM node 12215121414",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121415",
+      "osm_node": 12215121415,
+      "lat": 45.5022718,
+      "lon": -73.5621371,
+      "name": "OSM node 12215121415",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121416",
+      "osm_node": 12215121416,
+      "lat": 45.5028156,
+      "lon": -73.5616362,
+      "name": "OSM node 12215121416",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121417",
+      "osm_node": 12215121417,
+      "lat": 45.5030914,
+      "lon": -73.5613956,
+      "name": "OSM node 12215121417",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121418",
+      "osm_node": 12215121418,
+      "lat": 45.5036818,
+      "lon": -73.5609389,
+      "name": "OSM node 12215121418",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121419",
+      "osm_node": 12215121419,
+      "lat": 45.5036267,
+      "lon": -73.5609796,
+      "name": "OSM node 12215121419",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121421",
+      "osm_node": 12215121421,
+      "lat": 45.503841,
+      "lon": -73.5609694,
+      "name": "OSM node 12215121421",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121422",
+      "osm_node": 12215121422,
+      "lat": 45.5037962,
+      "lon": -73.5608584,
+      "name": "OSM node 12215121422",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121423",
+      "osm_node": 12215121423,
+      "lat": 45.5037307,
+      "lon": -73.5609045,
+      "name": "OSM node 12215121423",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121426",
+      "osm_node": 12215121426,
+      "lat": 45.5034986,
+      "lon": -73.5610792,
+      "name": "OSM node 12215121426",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121437",
+      "osm_node": 12215121437,
+      "lat": 45.5016128,
+      "lon": -73.5608607,
+      "name": "OSM node 12215121437",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121438",
+      "osm_node": 12215121438,
+      "lat": 45.5015827,
+      "lon": -73.5608784,
+      "name": "OSM node 12215121438",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121439",
+      "osm_node": 12215121439,
+      "lat": 45.5015327,
+      "lon": -73.5609362,
+      "name": "OSM node 12215121439",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121440",
+      "osm_node": 12215121440,
+      "lat": 45.5014984,
+      "lon": -73.560954,
+      "name": "OSM node 12215121440",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121441",
+      "osm_node": 12215121441,
+      "lat": 45.5014715,
+      "lon": -73.5609557,
+      "name": "OSM node 12215121441",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121442",
+      "osm_node": 12215121442,
+      "lat": 45.5014502,
+      "lon": -73.5609552,
+      "name": "OSM node 12215121442",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121443",
+      "osm_node": 12215121443,
+      "lat": 45.5014078,
+      "lon": -73.5609872,
+      "name": "OSM node 12215121443",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121444",
+      "osm_node": 12215121444,
+      "lat": 45.5013951,
+      "lon": -73.5610091,
+      "name": "OSM node 12215121444",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121445",
+      "osm_node": 12215121445,
+      "lat": 45.5013566,
+      "lon": -73.5610352,
+      "name": "OSM node 12215121445",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121446",
+      "osm_node": 12215121446,
+      "lat": 45.5012644,
+      "lon": -73.5610425,
+      "name": "OSM node 12215121446",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121447",
+      "osm_node": 12215121447,
+      "lat": 45.5012039,
+      "lon": -73.5610684,
+      "name": "OSM node 12215121447",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121448",
+      "osm_node": 12215121448,
+      "lat": 45.5012902,
+      "lon": -73.5610325,
+      "name": "OSM node 12215121448",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121449",
+      "osm_node": 12215121449,
+      "lat": 45.501314,
+      "lon": -73.5610347,
+      "name": "OSM node 12215121449",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121450",
+      "osm_node": 12215121450,
+      "lat": 45.5013343,
+      "lon": -73.5610382,
+      "name": "OSM node 12215121450",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121451",
+      "osm_node": 12215121451,
+      "lat": 45.5013759,
+      "lon": -73.5610258,
+      "name": "OSM node 12215121451",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121452",
+      "osm_node": 12215121452,
+      "lat": 45.5014268,
+      "lon": -73.5609661,
+      "name": "OSM node 12215121452",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121453",
+      "osm_node": 12215121453,
+      "lat": 45.5015429,
+      "lon": -73.5609176,
+      "name": "OSM node 12215121453",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121454",
+      "osm_node": 12215121454,
+      "lat": 45.5015195,
+      "lon": -73.5609478,
+      "name": "OSM node 12215121454",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121455",
+      "osm_node": 12215121455,
+      "lat": 45.5015645,
+      "lon": -73.560887,
+      "name": "OSM node 12215121455",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121456",
+      "osm_node": 12215121456,
+      "lat": 45.501552,
+      "lon": -73.5609011,
+      "name": "OSM node 12215121456",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121457",
+      "osm_node": 12215121457,
+      "lat": 45.5016302,
+      "lon": -73.5608597,
+      "name": "OSM node 12215121457",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121464",
+      "osm_node": 12215121464,
+      "lat": 45.5016635,
+      "lon": -73.5608181,
+      "name": "OSM node 12215121464",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121465",
+      "osm_node": 12215121465,
+      "lat": 45.5016238,
+      "lon": -73.5608421,
+      "name": "OSM node 12215121465",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12215121466",
+      "osm_node": 12215121466,
+      "lat": 45.5016729,
+      "lon": -73.5625014,
+      "name": "OSM node 12215121466",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12242229398",
+      "osm_node": 12242229398,
+      "lat": 45.4954429,
+      "lon": -73.5701109,
+      "name": "OSM node 12242229398",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12242277823",
+      "osm_node": 12242277823,
+      "lat": 45.4944928,
+      "lon": -73.5704484,
+      "name": "OSM node 12242277823",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12385449824",
+      "osm_node": 12385449824,
+      "lat": 45.4931131,
+      "lon": -73.5634834,
+      "name": "OSM node 12385449824",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396731988",
+      "osm_node": 12396731988,
+      "lat": 45.5067786,
+      "lon": -73.5628596,
+      "name": "OSM node 12396731988",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396731989",
+      "osm_node": 12396731989,
+      "lat": 45.5068037,
+      "lon": -73.5628357,
+      "name": "OSM node 12396731989",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396731990",
+      "osm_node": 12396731990,
+      "lat": 45.5071513,
+      "lon": -73.5637033,
+      "name": "OSM node 12396731990",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396731991",
+      "osm_node": 12396731991,
+      "lat": 45.5071992,
+      "lon": -73.563819,
+      "name": "OSM node 12396731991",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739108",
+      "osm_node": 12396739108,
+      "lat": 45.5076348,
+      "lon": -73.5648179,
+      "name": "OSM node 12396739108",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739109",
+      "osm_node": 12396739109,
+      "lat": 45.5078186,
+      "lon": -73.5652475,
+      "name": "OSM node 12396739109",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739117",
+      "osm_node": 12396739117,
+      "lat": 45.5080246,
+      "lon": -73.5657391,
+      "name": "OSM node 12396739117",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739124",
+      "osm_node": 12396739124,
+      "lat": 45.5076911,
+      "lon": -73.5645495,
+      "name": "OSM node 12396739124",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739125",
+      "osm_node": 12396739125,
+      "lat": 45.507569,
+      "lon": -73.5642479,
+      "name": "OSM node 12396739125",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739126",
+      "osm_node": 12396739126,
+      "lat": 45.5073662,
+      "lon": -73.5641919,
+      "name": "OSM node 12396739126",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739127",
+      "osm_node": 12396739127,
+      "lat": 45.507294,
+      "lon": -73.564507,
+      "name": "OSM node 12396739127",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739128",
+      "osm_node": 12396739128,
+      "lat": 45.5074384,
+      "lon": -73.5648116,
+      "name": "OSM node 12396739128",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12396739130",
+      "osm_node": 12396739130,
+      "lat": 45.5077493,
+      "lon": -73.5650855,
+      "name": "OSM node 12396739130",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12405846542",
+      "osm_node": 12405846542,
+      "lat": 45.4915874,
+      "lon": -73.5605025,
+      "name": "OSM node 12405846542",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12405846543",
+      "osm_node": 12405846543,
+      "lat": 45.4914801,
+      "lon": -73.5606791,
+      "name": "OSM node 12405846543",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12731459968",
+      "osm_node": 12731459968,
+      "lat": 45.5099805,
+      "lon": -73.5799907,
+      "name": "OSM node 12731459968",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12731459969",
+      "osm_node": 12731459969,
+      "lat": 45.5100053,
+      "lon": -73.5801948,
+      "name": "OSM node 12731459969",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12860976857",
+      "osm_node": 12860976857,
+      "lat": 45.5012709,
+      "lon": -73.5562713,
+      "name": "OSM node 12860976857",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12860976865",
+      "osm_node": 12860976865,
+      "lat": 45.5012695,
+      "lon": -73.5562813,
+      "name": "OSM node 12860976865",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12860976866",
+      "osm_node": 12860976866,
+      "lat": 45.5014563,
+      "lon": -73.5566579,
+      "name": "OSM node 12860976866",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12860979801",
+      "osm_node": 12860979801,
+      "lat": 45.5014591,
+      "lon": -73.5566614,
+      "name": "OSM node 12860979801",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12987475002",
+      "osm_node": 12987475002,
+      "lat": 45.5014497,
+      "lon": -73.5638084,
+      "name": "OSM node 12987475002",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12989756785",
+      "osm_node": 12989756785,
+      "lat": 45.5076802,
+      "lon": -73.5645226,
+      "name": "OSM node 12989756785",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12989756787",
+      "osm_node": 12989756787,
+      "lat": 45.5073015,
+      "lon": -73.5645228,
+      "name": "OSM node 12989756787",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-12989756790",
+      "osm_node": 12989756790,
+      "lat": 45.5076856,
+      "lon": -73.5645362,
+      "name": "OSM node 12989756790",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484542701",
+      "osm_node": 13484542701,
+      "lat": 45.5023348,
+      "lon": -73.5697307,
+      "name": "OSM node 13484542701",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484542702",
+      "osm_node": 13484542702,
+      "lat": 45.5022156,
+      "lon": -73.5701635,
+      "name": "OSM node 13484542702",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484542705",
+      "osm_node": 13484542705,
+      "lat": 45.5022883,
+      "lon": -73.5694062,
+      "name": "OSM node 13484542705",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484542706",
+      "osm_node": 13484542706,
+      "lat": 45.5023069,
+      "lon": -73.5696484,
+      "name": "OSM node 13484542706",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484542707",
+      "osm_node": 13484542707,
+      "lat": 45.502299,
+      "lon": -73.569547,
+      "name": "OSM node 13484542707",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484859799",
+      "osm_node": 13484859799,
+      "lat": 45.5025427,
+      "lon": -73.5688638,
+      "name": "OSM node 13484859799",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13484859800",
+      "osm_node": 13484859800,
+      "lat": 45.5021956,
+      "lon": -73.5692237,
+      "name": "OSM node 13484859800",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13510099186",
+      "osm_node": 13510099186,
+      "lat": 45.5018648,
+      "lon": -73.5696752,
+      "name": "OSM node 13510099186",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13510099187",
+      "osm_node": 13510099187,
+      "lat": 45.5017794,
+      "lon": -73.5690622,
+      "name": "OSM node 13510099187",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13510099188",
+      "osm_node": 13510099188,
+      "lat": 45.5019978,
+      "lon": -73.5688353,
+      "name": "OSM node 13510099188",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13510099189",
+      "osm_node": 13510099189,
+      "lat": 45.5008517,
+      "lon": -73.5694428,
+      "name": "OSM node 13510099189",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13685479191",
+      "osm_node": 13685479191,
+      "lat": 45.5006064,
+      "lon": -73.5689428,
+      "name": "OSM node 13685479191",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970040",
+      "osm_node": 13782970040,
+      "lat": 45.4992435,
+      "lon": -73.5671333,
+      "name": "OSM node 13782970040",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970041",
+      "osm_node": 13782970041,
+      "lat": 45.4988337,
+      "lon": -73.5667981,
+      "name": "OSM node 13782970041",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970042",
+      "osm_node": 13782970042,
+      "lat": 45.4989249,
+      "lon": -73.5670995,
+      "name": "OSM node 13782970042",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970043",
+      "osm_node": 13782970043,
+      "lat": 45.4987697,
+      "lon": -73.5668988,
+      "name": "OSM node 13782970043",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970044",
+      "osm_node": 13782970044,
+      "lat": 45.4990383,
+      "lon": -73.5672462,
+      "name": "OSM node 13782970044",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970045",
+      "osm_node": 13782970045,
+      "lat": 45.4990739,
+      "lon": -73.5672951,
+      "name": "OSM node 13782970045",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970046",
+      "osm_node": 13782970046,
+      "lat": 45.4991001,
+      "lon": -73.5673303,
+      "name": "OSM node 13782970046",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970047",
+      "osm_node": 13782970047,
+      "lat": 45.4991097,
+      "lon": -73.567316,
+      "name": "OSM node 13782970047",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970048",
+      "osm_node": 13782970048,
+      "lat": 45.4991225,
+      "lon": -73.5672969,
+      "name": "OSM node 13782970048",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970049",
+      "osm_node": 13782970049,
+      "lat": 45.4991417,
+      "lon": -73.5673231,
+      "name": "OSM node 13782970049",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970050",
+      "osm_node": 13782970050,
+      "lat": 45.499179,
+      "lon": -73.5672685,
+      "name": "OSM node 13782970050",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970051",
+      "osm_node": 13782970051,
+      "lat": 45.4992284,
+      "lon": -73.5671937,
+      "name": "OSM node 13782970051",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970052",
+      "osm_node": 13782970052,
+      "lat": 45.4992566,
+      "lon": -73.567152,
+      "name": "OSM node 13782970052",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970053",
+      "osm_node": 13782970053,
+      "lat": 45.4993111,
+      "lon": -73.5672282,
+      "name": "OSM node 13782970053",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970054",
+      "osm_node": 13782970054,
+      "lat": 45.4996347,
+      "lon": -73.5676756,
+      "name": "OSM node 13782970054",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970055",
+      "osm_node": 13782970055,
+      "lat": 45.499732,
+      "lon": -73.5676497,
+      "name": "OSM node 13782970055",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970056",
+      "osm_node": 13782970056,
+      "lat": 45.4998021,
+      "lon": -73.5676295,
+      "name": "OSM node 13782970056",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970057",
+      "osm_node": 13782970057,
+      "lat": 45.4999563,
+      "lon": -73.5678079,
+      "name": "OSM node 13782970057",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970058",
+      "osm_node": 13782970058,
+      "lat": 45.5001106,
+      "lon": -73.5679863,
+      "name": "OSM node 13782970058",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970059",
+      "osm_node": 13782970059,
+      "lat": 45.5001534,
+      "lon": -73.5679122,
+      "name": "OSM node 13782970059",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970060",
+      "osm_node": 13782970060,
+      "lat": 45.5002084,
+      "lon": -73.5679776,
+      "name": "OSM node 13782970060",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970061",
+      "osm_node": 13782970061,
+      "lat": 45.5004614,
+      "lon": -73.568284,
+      "name": "OSM node 13782970061",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970063",
+      "osm_node": 13782970063,
+      "lat": 45.5004614,
+      "lon": -73.5686429,
+      "name": "OSM node 13782970063",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-13782970064",
+      "osm_node": 13782970064,
+      "lat": 45.5005315,
+      "lon": -73.568791,
+      "name": "OSM node 13782970064",
+      "approx_distance_m_to_osm_node": 0
+    },
+    {
+      "portal_id": "reso-node-14225617575",
+      "osm_node": 14225617575,
+      "lat": 45.4903804,
+      "lon": -73.578858,
+      "name": "OSM node 14225617575",
+      "approx_distance_m_to_osm_node": 0
     }
   ],
   "edges": [
     {
-      "overlay_id": "reso-a-guyconcorde-lucienlallelier-001",
-      "from_portal": "metro-guy-concorde",
-      "to_portal": "metro-lucien-lallelier",
-      "length_m": 992,
+      "overlay_id": "reso-osm-way-112977920",
+      "from_portal": "reso-node-1282761414",
+      "to_portal": "reso-node-1282761417",
+      "length_m": 62.8,
       "is_indoor": true,
       "shelter_class": "indoor",
       "hours_rule": "unknown",
       "open_schedule": null,
       "requires_fare": false,
       "confidence": "inferred",
-      "source": "Illustrative placeholder — approximate surface-proxy length, not measured indoors. Requires RÉSO map verification.",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
       "verified_date": null,
-      "fallback_to_surface": true
+      "fallback_to_surface": true,
+      "osm_way_id": 112977920,
+      "osm_name": "R\u00c9SO corridor way 112977920",
+      "geometry": [
+        [
+          -73.5753881,
+          45.504765
+        ],
+        [
+          -73.5747265,
+          45.5044426
+        ]
+      ]
     },
     {
-      "overlay_id": "reso-a-lucienlallelier-placedesarts-001",
-      "from_portal": "metro-lucien-lallelier",
-      "to_portal": "place-des-arts",
-      "length_m": 1043,
+      "overlay_id": "reso-osm-way-112977922",
+      "from_portal": "reso-node-1282761417",
+      "to_portal": "reso-node-1282761416",
+      "length_m": 29.0,
       "is_indoor": true,
       "shelter_class": "indoor",
       "hours_rule": "unknown",
       "open_schedule": null,
       "requires_fare": false,
       "confidence": "inferred",
-      "source": "Illustrative placeholder — approximate surface-proxy length, not measured indoors. Requires RÉSO map verification.",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
       "verified_date": null,
-      "fallback_to_surface": true
+      "fallback_to_surface": true,
+      "osm_way_id": 112977922,
+      "osm_name": "R\u00c9SO corridor way 112977922",
+      "geometry": [
+        [
+          -73.5747265,
+          45.5044426
+        ],
+        [
+          -73.5745135,
+          45.5046569
+        ]
+      ]
     },
     {
-      "overlay_id": "reso-a-placedesarts-icmguy-001",
-      "from_portal": "place-des-arts",
-      "to_portal": "icm-guy",
-      "length_m": 4033,
+      "overlay_id": "reso-osm-way-144038091",
+      "from_portal": "reso-node-1576231868",
+      "to_portal": "reso-node-1576231841",
+      "length_m": 4.7,
       "is_indoor": true,
       "shelter_class": "indoor",
       "hours_rule": "unknown",
       "open_schedule": null,
       "requires_fare": false,
       "confidence": "inferred",
-      "source": "Illustrative placeholder — 4 km span is very likely multiple buildings, not one continuous indoor link. Requires RÉSO map verification; probably should be split into several portal-to-portal edges.",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
       "verified_date": null,
-      "fallback_to_surface": true
+      "fallback_to_surface": true,
+      "osm_way_id": 144038091,
+      "osm_name": "R\u00c9SO corridor way 144038091",
+      "geometry": [
+        [
+          -73.5704101,
+          45.5041322
+        ],
+        [
+          -73.570378,
+          45.5041677
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-145030043",
+      "from_portal": "reso-node-1584948578",
+      "to_portal": "reso-node-1584948537",
+      "length_m": 47.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 145030043,
+      "osm_name": "R\u00c9SO corridor way 145030043",
+      "geometry": [
+        [
+          -73.5788248,
+          45.5142231
+        ],
+        [
+          -73.578315,
+          45.513994
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-145030045",
+      "from_portal": "reso-node-1584948533",
+      "to_portal": "reso-node-1584948543",
+      "length_m": 37.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 145030045,
+      "osm_name": "R\u00c9SO corridor way 145030045",
+      "geometry": [
+        [
+          -73.5791146,
+          45.5138973
+        ],
+        [
+          -73.5790899,
+          45.513921
+        ],
+        [
+          -73.5790132,
+          45.5141701
+        ],
+        [
+          -73.5789674,
+          45.5142148
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-251286722",
+      "from_portal": "reso-node-2575317166",
+      "to_portal": "reso-node-2575317167",
+      "length_m": 17.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 251286722,
+      "osm_name": "R\u00c9SO corridor way 251286722",
+      "geometry": [
+        [
+          -73.5723975,
+          45.5016455
+        ],
+        [
+          -73.5722655,
+          45.5017674
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-251286793",
+      "from_portal": "reso-node-2575317424",
+      "to_portal": "reso-node-2575317425",
+      "length_m": 44.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 251286793,
+      "osm_name": "R\u00c9SO corridor way 251286793",
+      "geometry": [
+        [
+          -73.571868,
+          45.5021166
+        ],
+        [
+          -73.571519,
+          45.502438
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-332009852",
+      "from_portal": "reso-node-3391106839",
+      "to_portal": "reso-node-11005805668",
+      "length_m": 13.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 332009852,
+      "osm_name": "R\u00c9SO corridor way 332009852",
+      "geometry": [
+        [
+          -73.55984,
+          45.5060741
+        ],
+        [
+          -73.5597999,
+          45.5061236
+        ],
+        [
+          -73.5597269,
+          45.5060891
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-370743764",
+      "from_portal": "reso-node-3744335948",
+      "to_portal": "reso-node-3225998981",
+      "length_m": 24.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 370743764,
+      "osm_name": "R\u00c9SO corridor way 370743764",
+      "geometry": [
+        [
+          -73.5594206,
+          45.5134048
+        ],
+        [
+          -73.5592465,
+          45.5135878
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-402442547",
+      "from_portal": "reso-node-4048549940",
+      "to_portal": "reso-node-4048549936",
+      "length_m": 20.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 402442547,
+      "osm_name": "R\u00c9SO corridor way 402442547",
+      "geometry": [
+        [
+          -73.5776244,
+          45.4965695
+        ],
+        [
+          -73.5776525,
+          45.4965435
+        ],
+        [
+          -73.5774775,
+          45.4964601
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-402442560",
+      "from_portal": "reso-node-4048549941",
+      "to_portal": "reso-node-4048549938",
+      "length_m": 38.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 402442560,
+      "osm_name": "R\u00c9SO corridor way 402442560",
+      "geometry": [
+        [
+          -73.5775774,
+          45.4966195
+        ],
+        [
+          -73.5773036,
+          45.4969031
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-555589109",
+      "from_portal": "reso-node-4712007025",
+      "to_portal": "reso-node-12242277823",
+      "length_m": 51.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 555589109,
+      "osm_name": "Rue Lucien-L'Allier",
+      "geometry": [
+        [
+          -73.5709926,
+          45.4947609
+        ],
+        [
+          -73.5704484,
+          45.4944928
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-555589127",
+      "from_portal": "reso-node-5360094874",
+      "to_portal": "reso-node-5360094873",
+      "length_m": 43.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 555589127,
+      "osm_name": "Rue de la Montagne",
+      "geometry": [
+        [
+          -73.5695082,
+          45.4953316
+        ],
+        [
+          -73.5699733,
+          45.4955453
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-555589132",
+      "from_portal": "reso-node-12242229398",
+      "to_portal": "reso-node-4752175623",
+      "length_m": 42.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 555589132,
+      "osm_name": "Rue de la Montagne",
+      "geometry": [
+        [
+          -73.5701109,
+          45.4954429
+        ],
+        [
+          -73.5696612,
+          45.4952265
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-690837257",
+      "from_portal": "reso-node-6481858911",
+      "to_portal": "reso-node-6481858910",
+      "length_m": 19.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 690837257,
+      "osm_name": "R\u00c9SO corridor way 690837257",
+      "geometry": [
+        [
+          -73.5696527,
+          45.5106325
+        ],
+        [
+          -73.5695734,
+          45.5108015
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-806947083",
+      "from_portal": "reso-node-7546075864",
+      "to_portal": "reso-node-7546075865",
+      "length_m": 33.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 806947083,
+      "osm_name": "Rue Saint-Maurice",
+      "geometry": [
+        [
+          -73.5612097,
+          45.4977047
+        ],
+        [
+          -73.5614519,
+          45.4974578
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-806947089",
+      "from_portal": "reso-node-7546075876",
+      "to_portal": "reso-node-7546075877",
+      "length_m": 34.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 806947089,
+      "osm_name": "Rue Wellington",
+      "geometry": [
+        [
+          -73.5565198,
+          45.4947498
+        ],
+        [
+          -73.5563175,
+          45.495024
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-806947105",
+      "from_portal": "reso-node-7546075902",
+      "to_portal": "reso-node-7546075903",
+      "length_m": 32.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 806947105,
+      "osm_name": "Rue Wellington",
+      "geometry": [
+        [
+          -73.5563825,
+          45.4945477
+        ],
+        [
+          -73.5561883,
+          45.4948066
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-806947112",
+      "from_portal": "reso-node-7546075909",
+      "to_portal": "reso-node-12151618115",
+      "length_m": 17.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 806947112,
+      "osm_name": "Rue Ann",
+      "geometry": [
+        [
+          -73.556319,
+          45.4944302
+        ],
+        [
+          -73.5561212,
+          45.4943553
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1108775462",
+      "from_portal": "reso-node-10144109413",
+      "to_portal": "reso-node-10144402617",
+      "length_m": 30.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1108775462,
+      "osm_name": "Passage Concordia",
+      "geometry": [
+        [
+          -73.5786548,
+          45.4971043
+        ],
+        [
+          -73.578637,
+          45.4970947
+        ],
+        [
+          -73.5784525,
+          45.497003
+        ],
+        [
+          -73.5784436,
+          45.4969991
+        ],
+        [
+          -73.578331,
+          45.4969495
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1108775463",
+      "from_portal": "reso-node-10186048420",
+      "to_portal": "reso-node-10144109404",
+      "length_m": 123.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1108775463,
+      "osm_name": "Passage Concordia",
+      "geometry": [
+        [
+          -73.5784436,
+          45.4969991
+        ],
+        [
+          -73.5786655,
+          45.4967631
+        ],
+        [
+          -73.5788419,
+          45.4965358
+        ],
+        [
+          -73.5789577,
+          45.4961789
+        ],
+        [
+          -73.5789305,
+          45.4959761
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1109079113",
+      "from_portal": "reso-node-10144109405",
+      "to_portal": "reso-node-10147883512",
+      "length_m": 46.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1109079113,
+      "osm_name": "Passage Concordia",
+      "geometry": [
+        [
+          -73.5788001,
+          45.4959123
+        ],
+        [
+          -73.5786922,
+          45.4958633
+        ],
+        [
+          -73.5786623,
+          45.4958036
+        ],
+        [
+          -73.5787743,
+          45.4956892
+        ],
+        [
+          -73.5786315,
+          45.495621
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1109079114",
+      "from_portal": "reso-node-10147883512",
+      "to_portal": "reso-node-10147883513",
+      "length_m": 34.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1109079114,
+      "osm_name": "Passage Concordia",
+      "geometry": [
+        [
+          -73.5786315,
+          45.495621
+        ],
+        [
+          -73.5786504,
+          45.4956022
+        ],
+        [
+          -73.5786635,
+          45.4955891
+        ],
+        [
+          -73.5786777,
+          45.495575
+        ],
+        [
+          -73.5788734,
+          45.4953802
+        ],
+        [
+          -73.5788857,
+          45.4953655
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1113361998",
+      "from_portal": "reso-node-10144109404",
+      "to_portal": "reso-node-1192163631",
+      "length_m": 35.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1113361998,
+      "osm_name": "R\u00c9SO corridor way 1113361998",
+      "geometry": [
+        [
+          -73.5789305,
+          45.4959761
+        ],
+        [
+          -73.5788001,
+          45.4959123
+        ],
+        [
+          -73.5789688,
+          45.4957386
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1123959297",
+      "from_portal": "reso-node-11357224348",
+      "to_portal": "reso-node-12860976857",
+      "length_m": 0.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1123959297,
+      "osm_name": "Rue Saint-Pierre",
+      "geometry": [
+        [
+          -73.5562785,
+          45.5012726
+        ],
+        [
+          -73.5562713,
+          45.5012709
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1123959298",
+      "from_portal": "reso-node-11357224348",
+      "to_portal": "reso-node-12860976865",
+      "length_m": 0.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1123959298,
+      "osm_name": "Rue Saint-Paul Ouest",
+      "geometry": [
+        [
+          -73.5562785,
+          45.5012726
+        ],
+        [
+          -73.5562813,
+          45.5012695
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1178179977",
+      "from_portal": "reso-node-10944832991",
+      "to_portal": "reso-node-10944833001",
+      "length_m": 218.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1178179977,
+      "osm_name": "Rue du Fort",
+      "geometry": [
+        [
+          -73.5789073,
+          45.4904281
+        ],
+        [
+          -73.5788401,
+          45.490392
+        ],
+        [
+          -73.5782896,
+          45.4900959
+        ],
+        [
+          -73.5782343,
+          45.4900635
+        ],
+        [
+          -73.5781762,
+          45.4900269
+        ],
+        [
+          -73.5781155,
+          45.4899817
+        ],
+        [
+          -73.5780605,
+          45.4899333
+        ],
+        [
+          -73.5780079,
+          45.489882
+        ],
+        [
+          -73.5779646,
+          45.489834
+        ],
+        [
+          -73.5779223,
+          45.4897778
+        ],
+        [
+          -73.5778893,
+          45.4897329
+        ],
+        [
+          -73.577823,
+          45.4896435
+        ],
+        [
+          -73.5777541,
+          45.4895415
+        ],
+        [
+          -73.5776967,
+          45.4894577
+        ],
+        [
+          -73.5776391,
+          45.4893814
+        ],
+        [
+          -73.5775998,
+          45.4893303
+        ],
+        [
+          -73.5775529,
+          45.4892815
+        ],
+        [
+          -73.5774761,
+          45.4892145
+        ],
+        [
+          -73.5773942,
+          45.4891479
+        ],
+        [
+          -73.5773195,
+          45.4890855
+        ],
+        [
+          -73.5772673,
+          45.4890383
+        ],
+        [
+          -73.5771633,
+          45.488932
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1178179980",
+      "from_portal": "reso-node-10944842820",
+      "to_portal": "reso-node-10944842843",
+      "length_m": 266.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1178179980,
+      "osm_name": "Rue Saint-Marc",
+      "geometry": [
+        [
+          -73.5769805,
+          45.4890794
+        ],
+        [
+          -73.576998,
+          45.4891083
+        ],
+        [
+          -73.5770155,
+          45.4891427
+        ],
+        [
+          -73.5770335,
+          45.4891901
+        ],
+        [
+          -73.5770426,
+          45.4892252
+        ],
+        [
+          -73.5770495,
+          45.489266
+        ],
+        [
+          -73.5770506,
+          45.4893186
+        ],
+        [
+          -73.5770496,
+          45.489365
+        ],
+        [
+          -73.577043,
+          45.4894159
+        ],
+        [
+          -73.5770284,
+          45.4894721
+        ],
+        [
+          -73.5770039,
+          45.4895624
+        ],
+        [
+          -73.5769827,
+          45.4896431
+        ],
+        [
+          -73.5769658,
+          45.4897093
+        ],
+        [
+          -73.5769487,
+          45.4897882
+        ],
+        [
+          -73.5769435,
+          45.4898389
+        ],
+        [
+          -73.5769406,
+          45.4898804
+        ],
+        [
+          -73.5769367,
+          45.4899268
+        ],
+        [
+          -73.5769329,
+          45.4899779
+        ],
+        [
+          -73.5769308,
+          45.4900384
+        ],
+        [
+          -73.5769321,
+          45.4900989
+        ],
+        [
+          -73.5769389,
+          45.4901579
+        ],
+        [
+          -73.5769502,
+          45.490222
+        ],
+        [
+          -73.5769626,
+          45.4902814
+        ],
+        [
+          -73.5769761,
+          45.4903306
+        ],
+        [
+          -73.5769961,
+          45.4903868
+        ],
+        [
+          -73.5770132,
+          45.4904292
+        ],
+        [
+          -73.5770356,
+          45.4904708
+        ],
+        [
+          -73.5770641,
+          45.4905231
+        ],
+        [
+          -73.5771391,
+          45.4906412
+        ],
+        [
+          -73.5772469,
+          45.4907972
+        ],
+        [
+          -73.5772841,
+          45.4908437
+        ],
+        [
+          -73.5773324,
+          45.4908964
+        ],
+        [
+          -73.5773766,
+          45.490939
+        ],
+        [
+          -73.5774241,
+          45.4909786
+        ],
+        [
+          -73.5774583,
+          45.4910044
+        ],
+        [
+          -73.5775439,
+          45.491066
+        ],
+        [
+          -73.5776406,
+          45.4911291
+        ],
+        [
+          -73.5777343,
+          45.4911929
+        ],
+        [
+          -73.5778393,
+          45.4912614
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1178357893",
+      "from_portal": "reso-node-10946656180",
+      "to_portal": "reso-node-10946656181",
+      "length_m": 19.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1178357893,
+      "osm_name": "R\u00c9SO corridor way 1178357893",
+      "geometry": [
+        [
+          -73.5817742,
+          45.5032654
+        ],
+        [
+          -73.5819129,
+          45.5031237
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1178357907",
+      "from_portal": "reso-node-6439139642",
+      "to_portal": "reso-node-6439139643",
+      "length_m": 147.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1178357907,
+      "osm_name": "Guy-Concordia",
+      "geometry": [
+        [
+          -73.5793565,
+          45.4956642
+        ],
+        [
+          -73.5805566,
+          45.4946338
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1191882441",
+      "from_portal": "reso-node-11065411822",
+      "to_portal": "reso-node-7546075837",
+      "length_m": 33.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1191882441,
+      "osm_name": "Rue Saint-Maurice",
+      "geometry": [
+        [
+          -73.561037,
+          45.4976275
+        ],
+        [
+          -73.561283,
+          45.4973801
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1191882446",
+      "from_portal": "reso-node-11065411837",
+      "to_portal": "reso-node-11065411838",
+      "length_m": 34.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1191882446,
+      "osm_name": "Rue Notre-Dame Ouest",
+      "geometry": [
+        [
+          -73.5618484,
+          45.4976501
+        ],
+        [
+          -73.561761,
+          45.4978041
+        ],
+        [
+          -73.5616916,
+          45.4979362
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1208927315",
+      "from_portal": "reso-node-3196400079",
+      "to_portal": "reso-node-11047531596",
+      "length_m": 8.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1208927315,
+      "osm_name": "R\u00c9SO corridor way 1208927315",
+      "geometry": [
+        [
+          -73.5697615,
+          45.4954144
+        ],
+        [
+          -73.5696913,
+          45.495471
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1214412147",
+      "from_portal": "reso-node-14225617575",
+      "to_portal": "reso-node-11251804783",
+      "length_m": 18.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1214412147,
+      "osm_name": "R\u00c9SO corridor way 1214412147",
+      "geometry": [
+        [
+          -73.578858,
+          45.4903804
+        ],
+        [
+          -73.5790084,
+          45.4902498
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1218569906",
+      "from_portal": "reso-node-11291338295",
+      "to_portal": "reso-node-11291338379",
+      "length_m": 3.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1218569906,
+      "osm_name": "R\u00c9SO corridor way 1218569906",
+      "geometry": [
+        [
+          -73.5787601,
+          45.5071879
+        ],
+        [
+          -73.5787239,
+          45.5071701
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1292428609",
+      "from_portal": "reso-node-11981246868",
+      "to_portal": "reso-node-11981283969",
+      "length_m": 15.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1292428609,
+      "osm_name": "R\u00c9SO corridor way 1292428609",
+      "geometry": [
+        [
+          -73.5586982,
+          45.5056535
+        ],
+        [
+          -73.5586005,
+          45.5055278
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1314138298",
+      "from_portal": "reso-node-12163297604",
+      "to_portal": "reso-node-12163297610",
+      "length_m": 13.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1314138298,
+      "osm_name": "Rue William",
+      "geometry": [
+        [
+          -73.5592542,
+          45.496788
+        ],
+        [
+          -73.5592671,
+          45.4967759
+        ],
+        [
+          -73.5592767,
+          45.4967604
+        ],
+        [
+          -73.5592864,
+          45.496742
+        ],
+        [
+          -73.559285,
+          45.4967265
+        ],
+        [
+          -73.5592809,
+          45.4967081
+        ],
+        [
+          -73.5592576,
+          45.4966784
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1316767252",
+      "from_portal": "reso-node-12186863317",
+      "to_portal": "reso-node-12186863318",
+      "length_m": 1.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1316767252,
+      "osm_name": "R\u00c9SO corridor way 1316767252",
+      "geometry": [
+        [
+          -73.5602752,
+          45.4970799
+        ],
+        [
+          -73.560293,
+          45.4970891
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1316767255",
+      "from_portal": "reso-node-12186863322",
+      "to_portal": "reso-node-10739810618",
+      "length_m": 2.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1316767255,
+      "osm_name": "R\u00c9SO corridor way 1316767255",
+      "geometry": [
+        [
+          -73.561761,
+          45.4978041
+        ],
+        [
+          -73.5617852,
+          45.4978126
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1316767256",
+      "from_portal": "reso-node-12186863323",
+      "to_portal": "reso-node-12186863333",
+      "length_m": 2.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1316767256,
+      "osm_name": "R\u00c9SO corridor way 1316767256",
+      "geometry": [
+        [
+          -73.5642767,
+          45.4988084
+        ],
+        [
+          -73.564256,
+          45.4987962
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020648",
+      "from_portal": "reso-node-12207130866",
+      "to_portal": "reso-node-12207130867",
+      "length_m": 30.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020648,
+      "osm_name": "R\u00c9SO corridor way 1319020648",
+      "geometry": [
+        [
+          -73.5667898,
+          45.4983171
+        ],
+        [
+          -73.5670214,
+          45.4984484
+        ],
+        [
+          -73.5670916,
+          45.4984882
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020649",
+      "from_portal": "reso-node-12207130867",
+      "to_portal": "reso-node-12207130868",
+      "length_m": 12.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020649,
+      "osm_name": "R\u00c9SO corridor way 1319020649",
+      "geometry": [
+        [
+          -73.5670916,
+          45.4984882
+        ],
+        [
+          -73.5669949,
+          45.4985797
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020650",
+      "from_portal": "reso-node-12207130844",
+      "to_portal": "reso-node-12207130866",
+      "length_m": 15.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020650,
+      "osm_name": "R\u00c9SO corridor way 1319020650",
+      "geometry": [
+        [
+          -73.5666428,
+          45.4983906
+        ],
+        [
+          -73.566664,
+          45.4983662
+        ],
+        [
+          -73.5667406,
+          45.4983623
+        ],
+        [
+          -73.5667898,
+          45.4983171
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020651",
+      "from_portal": "reso-node-12207130870",
+      "to_portal": "reso-node-12207130876",
+      "length_m": 93.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020651,
+      "osm_name": "R\u00c9SO corridor way 1319020651",
+      "geometry": [
+        [
+          -73.5669788,
+          45.4981733
+        ],
+        [
+          -73.5670015,
+          45.4981996
+        ],
+        [
+          -73.5670173,
+          45.498237
+        ],
+        [
+          -73.566991,
+          45.4982832
+        ],
+        [
+          -73.5667006,
+          45.4985985
+        ],
+        [
+          -73.5666395,
+          45.4986189
+        ],
+        [
+          -73.5665784,
+          45.4986183
+        ],
+        [
+          -73.5664399,
+          45.4985714
+        ],
+        [
+          -73.5662611,
+          45.4984857
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020652",
+      "from_portal": "reso-node-12207130874",
+      "to_portal": "reso-node-12207130878",
+      "length_m": 15.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020652,
+      "osm_name": "R\u00c9SO corridor way 1319020652",
+      "geometry": [
+        [
+          -73.5665784,
+          45.4986183
+        ],
+        [
+          -73.5666038,
+          45.4986768
+        ],
+        [
+          -73.5665444,
+          45.4987422
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020653",
+      "from_portal": "reso-node-12207130855",
+      "to_portal": "reso-node-12207130857",
+      "length_m": 5.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020653,
+      "osm_name": "R\u00c9SO corridor way 1319020653",
+      "geometry": [
+        [
+          -73.5664477,
+          45.4986782
+        ],
+        [
+          -73.5664726,
+          45.4986977
+        ],
+        [
+          -73.5664385,
+          45.4986859
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020654",
+      "from_portal": "reso-node-12207130879",
+      "to_portal": "reso-node-12207130881",
+      "length_m": 35.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020654,
+      "osm_name": "R\u00c9SO corridor way 1319020654",
+      "geometry": [
+        [
+          -73.5664726,
+          45.4986977
+        ],
+        [
+          -73.5665444,
+          45.4987422
+        ],
+        [
+          -73.566659,
+          45.4988082
+        ],
+        [
+          -73.5667153,
+          45.4988425
+        ],
+        [
+          -73.5667959,
+          45.4987676
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020656",
+      "from_portal": "reso-node-12207130882",
+      "to_portal": "reso-node-12207130923",
+      "length_m": 6.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020656,
+      "osm_name": "R\u00c9SO corridor way 1319020656",
+      "geometry": [
+        [
+          -73.566659,
+          45.4988082
+        ],
+        [
+          -73.566613,
+          45.4988546
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020657",
+      "from_portal": "reso-node-12207130924",
+      "to_portal": "reso-node-12207130886",
+      "length_m": 22.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020657,
+      "osm_name": "R\u00c9SO corridor way 1319020657",
+      "geometry": [
+        [
+          -73.5663554,
+          45.4991412
+        ],
+        [
+          -73.5663368,
+          45.4991326
+        ],
+        [
+          -73.5661542,
+          45.4990379
+        ],
+        [
+          -73.5661295,
+          45.4990637
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020681",
+      "from_portal": "reso-node-12207130922",
+      "to_portal": "reso-node-12207130883",
+      "length_m": 5.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020681,
+      "osm_name": "R\u00c9SO corridor way 1319020681",
+      "geometry": [
+        [
+          -73.5663745,
+          45.4990952
+        ],
+        [
+          -73.5663368,
+          45.4991326
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020682",
+      "from_portal": "reso-node-12207130923",
+      "to_portal": "reso-node-12207130922",
+      "length_m": 32.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020682,
+      "osm_name": "R\u00c9SO corridor way 1319020682",
+      "geometry": [
+        [
+          -73.566613,
+          45.4988546
+        ],
+        [
+          -73.5663745,
+          45.4990952
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020683",
+      "from_portal": "reso-node-12207130887",
+      "to_portal": "reso-node-12207130925",
+      "length_m": 9.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020683,
+      "osm_name": "R\u00c9SO corridor way 1319020683",
+      "geometry": [
+        [
+          -73.5666845,
+          45.4993528
+        ],
+        [
+          -73.5666813,
+          45.4992962
+        ],
+        [
+          -73.566649,
+          45.4992793
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319020684",
+      "from_portal": "reso-node-12207130925",
+      "to_portal": "reso-node-12207130924",
+      "length_m": 27.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319020684,
+      "osm_name": "R\u00c9SO corridor way 1319020684",
+      "geometry": [
+        [
+          -73.566649,
+          45.4992793
+        ],
+        [
+          -73.5663554,
+          45.4991412
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037456",
+      "from_portal": "reso-node-12207283742",
+      "to_portal": "reso-node-12207283751",
+      "length_m": 147.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037456,
+      "osm_name": "R\u00c9SO corridor way 1319037456",
+      "geometry": [
+        [
+          -73.5692932,
+          45.5004005
+        ],
+        [
+          -73.5690374,
+          45.5006532
+        ],
+        [
+          -73.5687376,
+          45.5009645
+        ],
+        [
+          -73.5684212,
+          45.5012928
+        ],
+        [
+          -73.5682502,
+          45.5012157
+        ],
+        [
+          -73.5681689,
+          45.5013005
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037458",
+      "from_portal": "reso-node-12207283739",
+      "to_portal": "reso-node-12207283754",
+      "length_m": 73.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037458,
+      "osm_name": "R\u00c9SO corridor way 1319037458",
+      "geometry": [
+        [
+          -73.5690374,
+          45.5006532
+        ],
+        [
+          -73.5694428,
+          45.5008517
+        ],
+        [
+          -73.5698112,
+          45.5010336
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037478",
+      "from_portal": "reso-node-12207283754",
+      "to_portal": "reso-node-13510099188",
+      "length_m": 131.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037478,
+      "osm_name": "R\u00c9SO corridor way 1319037478",
+      "geometry": [
+        [
+          -73.5698112,
+          45.5010336
+        ],
+        [
+          -73.5697252,
+          45.5011213
+        ],
+        [
+          -73.5695095,
+          45.5013414
+        ],
+        [
+          -73.5692119,
+          45.5016333
+        ],
+        [
+          -73.5690622,
+          45.5017794
+        ],
+        [
+          -73.5688353,
+          45.5019978
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037486",
+      "from_portal": "reso-node-12207283776",
+      "to_portal": "reso-node-12207283779",
+      "length_m": 43.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037486,
+      "osm_name": "R\u00c9SO corridor way 1319037486",
+      "geometry": [
+        [
+          -73.5701751,
+          45.501348
+        ],
+        [
+          -73.5697252,
+          45.5011213
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037488",
+      "from_portal": "reso-node-12207283777",
+      "to_portal": "reso-node-12207283781",
+      "length_m": 43.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037488,
+      "osm_name": "R\u00c9SO corridor way 1319037488",
+      "geometry": [
+        [
+          -73.5699778,
+          45.5015603
+        ],
+        [
+          -73.5695095,
+          45.5013414
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037490",
+      "from_portal": "reso-node-13484859800",
+      "to_portal": "reso-node-12207283782",
+      "length_m": 6.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037490,
+      "osm_name": "R\u00c9SO corridor way 1319037490",
+      "geometry": [
+        [
+          -73.5692237,
+          45.5021956
+        ],
+        [
+          -73.5692938,
+          45.5022312
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037494",
+      "from_portal": "reso-node-12207283789",
+      "to_portal": "reso-node-12207283781",
+      "length_m": 73.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037494,
+      "osm_name": "R\u00c9SO corridor way 1319037494",
+      "geometry": [
+        [
+          -73.5687376,
+          45.5009645
+        ],
+        [
+          -73.5695095,
+          45.5013414
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319037496",
+      "from_portal": "reso-node-12207283783",
+      "to_portal": "reso-node-13484542707",
+      "length_m": 15.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319037496,
+      "osm_name": "R\u00c9SO corridor way 1319037496",
+      "geometry": [
+        [
+          -73.5693639,
+          45.5022668
+        ],
+        [
+          -73.5694062,
+          45.5022883
+        ],
+        [
+          -73.569547,
+          45.502299
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307841",
+      "from_portal": "reso-node-12209457891",
+      "to_portal": "reso-node-12209457892",
+      "length_m": 20.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307841,
+      "osm_name": "R\u00c9SO corridor way 1319307841",
+      "geometry": [
+        [
+          -73.5645388,
+          45.4999626
+        ],
+        [
+          -73.5643898,
+          45.4998952
+        ],
+        [
+          -73.5643502,
+          45.4998773
+        ],
+        [
+          -73.5643201,
+          45.4998636
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307842",
+      "from_portal": "reso-node-4859545965",
+      "to_portal": "reso-node-12209457893",
+      "length_m": 4.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307842,
+      "osm_name": "R\u00c9SO corridor way 1319307842",
+      "geometry": [
+        [
+          -73.5643239,
+          45.4999089
+        ],
+        [
+          -73.5643502,
+          45.4998773
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307851",
+      "from_portal": "reso-node-12209471804",
+      "to_portal": "reso-node-12209471805",
+      "length_m": 1.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307851,
+      "osm_name": "R\u00c9SO corridor way 1319307851",
+      "geometry": [
+        [
+          -73.562653,
+          45.5014374
+        ],
+        [
+          -73.5626599,
+          45.5014287
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307852",
+      "from_portal": "reso-node-12209471806",
+      "to_portal": "reso-node-12209471806",
+      "length_m": 33.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307852,
+      "osm_name": "R\u00c9SO corridor way 1319307852",
+      "geometry": [
+        [
+          -73.562688,
+          45.5014392
+        ],
+        [
+          -73.5626599,
+          45.5014287
+        ],
+        [
+          -73.5626291,
+          45.5014171
+        ],
+        [
+          -73.562568,
+          45.5014949
+        ],
+        [
+          -73.5625721,
+          45.5015283
+        ],
+        [
+          -73.5626284,
+          45.5015133
+        ],
+        [
+          -73.562688,
+          45.5014392
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307854",
+      "from_portal": "reso-node-462248846",
+      "to_portal": "reso-node-12215121409",
+      "length_m": 26.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307854,
+      "osm_name": "R\u00c9SO corridor way 1319307854",
+      "geometry": [
+        [
+          -73.5621413,
+          45.5017496
+        ],
+        [
+          -73.5623228,
+          45.5018221
+        ],
+        [
+          -73.5623923,
+          45.5018516
+        ],
+        [
+          -73.5624155,
+          45.5018168
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307857",
+      "from_portal": "reso-node-12209471816",
+      "to_portal": "reso-node-12209471812",
+      "length_m": 36.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307857,
+      "osm_name": "R\u00c9SO corridor way 1319307857",
+      "geometry": [
+        [
+          -73.5645118,
+          45.4999436
+        ],
+        [
+          -73.5645184,
+          45.4999335
+        ],
+        [
+          -73.5644019,
+          45.4998764
+        ],
+        [
+          -73.5643848,
+          45.499868
+        ],
+        [
+          -73.5643476,
+          45.4998324
+        ],
+        [
+          -73.5643239,
+          45.4998098
+        ],
+        [
+          -73.5642332,
+          45.4997726
+        ],
+        [
+          -73.564198,
+          45.4998122
+        ],
+        [
+          -73.5642127,
+          45.499819
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307858",
+      "from_portal": "reso-node-12209471822",
+      "to_portal": "reso-node-12209471823",
+      "length_m": 2.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307858,
+      "osm_name": "R\u00c9SO corridor way 1319307858",
+      "geometry": [
+        [
+          -73.5643476,
+          45.4998324
+        ],
+        [
+          -73.5643779,
+          45.4998305
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307860",
+      "from_portal": "reso-node-12209471825",
+      "to_portal": "reso-node-12209471826",
+      "length_m": 2.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307860,
+      "osm_name": "R\u00c9SO corridor way 1319307860",
+      "geometry": [
+        [
+          -73.5644019,
+          45.4998764
+        ],
+        [
+          -73.5643839,
+          45.4998966
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319307879",
+      "from_portal": "reso-node-12209471853",
+      "to_portal": "reso-node-12209471857",
+      "length_m": 110.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319307879,
+      "osm_name": "R\u00c9SO corridor way 1319307879",
+      "geometry": [
+        [
+          -73.5670214,
+          45.4984484
+        ],
+        [
+          -73.5663307,
+          45.4991029
+        ],
+        [
+          -73.5661428,
+          45.4990224
+        ],
+        [
+          -73.5661188,
+          45.4990464
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982853",
+      "from_portal": "reso-node-12215121408",
+      "to_portal": "reso-node-12215121410",
+      "length_m": 29.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982853,
+      "osm_name": "R\u00c9SO corridor way 1319982853",
+      "geometry": [
+        [
+          -73.5623923,
+          45.5018516
+        ],
+        [
+          -73.5622086,
+          45.5020855
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982854",
+      "from_portal": "reso-node-12215121410",
+      "to_portal": "reso-node-12215121417",
+      "length_m": 130.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982854,
+      "osm_name": "R\u00c9SO corridor way 1319982854",
+      "geometry": [
+        [
+          -73.5622086,
+          45.5020855
+        ],
+        [
+          -73.5621496,
+          45.5021726
+        ],
+        [
+          -73.5621449,
+          45.5022053
+        ],
+        [
+          -73.5621511,
+          45.5022238
+        ],
+        [
+          -73.5621527,
+          45.50225
+        ],
+        [
+          -73.5621371,
+          45.5022718
+        ],
+        [
+          -73.5616362,
+          45.5028156
+        ],
+        [
+          -73.5613956,
+          45.5030914
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982855",
+      "from_portal": "reso-node-12215121419",
+      "to_portal": "reso-node-12215121418",
+      "length_m": 6.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982855,
+      "osm_name": "R\u00c9SO corridor way 1319982855",
+      "geometry": [
+        [
+          -73.5609796,
+          45.5036267
+        ],
+        [
+          -73.5609389,
+          45.5036818
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982856",
+      "from_portal": "reso-node-12215121417",
+      "to_portal": "reso-node-12215121419",
+      "length_m": 67.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982856,
+      "osm_name": "R\u00c9SO corridor way 1319982856",
+      "geometry": [
+        [
+          -73.5613956,
+          45.5030914
+        ],
+        [
+          -73.5610792,
+          45.5034986
+        ],
+        [
+          -73.5609796,
+          45.5036267
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982859",
+      "from_portal": "reso-node-12215121421",
+      "to_portal": "reso-node-12215121423",
+      "length_m": 18.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982859,
+      "osm_name": "R\u00c9SO corridor way 1319982859",
+      "geometry": [
+        [
+          -73.5609694,
+          45.503841
+        ],
+        [
+          -73.5608584,
+          45.5037962
+        ],
+        [
+          -73.5609045,
+          45.5037307
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982869",
+      "from_portal": "reso-node-12215121437",
+      "to_portal": "reso-node-12215121447",
+      "length_m": 50.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982869,
+      "osm_name": "R\u00c9SO corridor way 1319982869",
+      "geometry": [
+        [
+          -73.5608607,
+          45.5016128
+        ],
+        [
+          -73.5608784,
+          45.5015827
+        ],
+        [
+          -73.560887,
+          45.5015645
+        ],
+        [
+          -73.5609011,
+          45.501552
+        ],
+        [
+          -73.5609176,
+          45.5015429
+        ],
+        [
+          -73.5609362,
+          45.5015327
+        ],
+        [
+          -73.5609478,
+          45.5015195
+        ],
+        [
+          -73.560954,
+          45.5014984
+        ],
+        [
+          -73.5609557,
+          45.5014715
+        ],
+        [
+          -73.5609552,
+          45.5014502
+        ],
+        [
+          -73.5609661,
+          45.5014268
+        ],
+        [
+          -73.5609872,
+          45.5014078
+        ],
+        [
+          -73.5610091,
+          45.5013951
+        ],
+        [
+          -73.5610258,
+          45.5013759
+        ],
+        [
+          -73.5610352,
+          45.5013566
+        ],
+        [
+          -73.5610382,
+          45.5013343
+        ],
+        [
+          -73.5610347,
+          45.501314
+        ],
+        [
+          -73.5610325,
+          45.5012902
+        ],
+        [
+          -73.5610425,
+          45.5012644
+        ],
+        [
+          -73.5610684,
+          45.5012039
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982870",
+      "from_portal": "reso-node-10278683465",
+      "to_portal": "reso-node-12215121447",
+      "length_m": 6.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982870,
+      "osm_name": "R\u00c9SO corridor way 1319982870",
+      "geometry": [
+        [
+          -73.5609968,
+          45.5011815
+        ],
+        [
+          -73.5610684,
+          45.5012039
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982872",
+      "from_portal": "reso-node-12215121437",
+      "to_portal": "reso-node-12215121457",
+      "length_m": 1.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982872,
+      "osm_name": "R\u00c9SO corridor way 1319982872",
+      "geometry": [
+        [
+          -73.5608607,
+          45.5016128
+        ],
+        [
+          -73.5608597,
+          45.5016302
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982876",
+      "from_portal": "reso-node-12215121464",
+      "to_portal": "reso-node-12215121437",
+      "length_m": 6.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982876,
+      "osm_name": "R\u00c9SO corridor way 1319982876",
+      "geometry": [
+        [
+          -73.5608181,
+          45.5016635
+        ],
+        [
+          -73.5608421,
+          45.5016238
+        ],
+        [
+          -73.5608607,
+          45.5016128
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1319982877",
+      "from_portal": "reso-node-12215121447",
+      "to_portal": "reso-node-12215121466",
+      "length_m": 123.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1319982877,
+      "osm_name": "R\u00c9SO corridor way 1319982877",
+      "geometry": [
+        [
+          -73.5610684,
+          45.5012039
+        ],
+        [
+          -73.5625014,
+          45.5016729
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1338968242",
+      "from_portal": "reso-node-12385449824",
+      "to_portal": "reso-node-7546022974",
+      "length_m": 0.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1338968242,
+      "osm_name": "R\u00c9SO corridor way 1338968242",
+      "geometry": [
+        [
+          -73.5634834,
+          45.4931131
+        ],
+        [
+          -73.5634916,
+          45.4931168
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1339104366",
+      "from_portal": "reso-node-3478534200",
+      "to_portal": "reso-node-10008371823",
+      "length_m": 16.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1339104366,
+      "osm_name": "R\u00c9SO corridor way 1339104366",
+      "geometry": [
+        [
+          -73.5645695,
+          45.4937584
+        ],
+        [
+          -73.5643899,
+          45.4936892
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1340158375",
+      "from_portal": "reso-node-12396731988",
+      "to_portal": "reso-node-12396731990",
+      "length_m": 81.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1340158375,
+      "osm_name": "R\u00c9SO corridor way 1340158375",
+      "geometry": [
+        [
+          -73.5628596,
+          45.5067786
+        ],
+        [
+          -73.5628357,
+          45.5068037
+        ],
+        [
+          -73.5637033,
+          45.5071513
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1340158381",
+      "from_portal": "reso-node-12396739108",
+      "to_portal": "reso-node-12396739109",
+      "length_m": 39.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1340158381,
+      "osm_name": "R\u00c9SO corridor way 1340158381",
+      "geometry": [
+        [
+          -73.5648179,
+          45.5076348
+        ],
+        [
+          -73.5650855,
+          45.5077493
+        ],
+        [
+          -73.5652475,
+          45.5078186
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1340158382",
+      "from_portal": "reso-node-12396739109",
+      "to_portal": "reso-node-12396739117",
+      "length_m": 44.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1340158382,
+      "osm_name": "R\u00c9SO corridor way 1340158382",
+      "geometry": [
+        [
+          -73.5652475,
+          45.5078186
+        ],
+        [
+          -73.5657391,
+          45.5080246
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1340158387",
+      "from_portal": "reso-node-12396739108",
+      "to_portal": "reso-node-12396739108",
+      "length_m": 148.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1340158387,
+      "osm_name": "R\u00c9SO corridor way 1340158387",
+      "geometry": [
+        [
+          -73.5648179,
+          45.5076348
+        ],
+        [
+          -73.5645495,
+          45.5076911
+        ],
+        [
+          -73.5645362,
+          45.5076856
+        ],
+        [
+          -73.5645226,
+          45.5076802
+        ],
+        [
+          -73.5642479,
+          45.507569
+        ],
+        [
+          -73.5641919,
+          45.5073662
+        ],
+        [
+          -73.564507,
+          45.507294
+        ],
+        [
+          -73.5645228,
+          45.5073015
+        ],
+        [
+          -73.5648116,
+          45.5074384
+        ],
+        [
+          -73.5648179,
+          45.5076348
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1340158390",
+      "from_portal": "reso-node-12396731991",
+      "to_portal": "reso-node-12396739126",
+      "length_m": 34.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1340158390,
+      "osm_name": "R\u00c9SO corridor way 1340158390",
+      "geometry": [
+        [
+          -73.563819,
+          45.5071992
+        ],
+        [
+          -73.5641919,
+          45.5073662
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1341137120",
+      "from_portal": "reso-node-12405846543",
+      "to_portal": "reso-node-12405846542",
+      "length_m": 18.2,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1341137120,
+      "osm_name": "R\u00c9SO corridor way 1341137120",
+      "geometry": [
+        [
+          -73.5606791,
+          45.4914801
+        ],
+        [
+          -73.5605025,
+          45.4915874
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1375042848",
+      "from_portal": "reso-node-12731459969",
+      "to_portal": "reso-node-12731459968",
+      "length_m": 16.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1375042848,
+      "osm_name": "R\u00c9SO corridor way 1375042848",
+      "geometry": [
+        [
+          -73.5801948,
+          45.5100053
+        ],
+        [
+          -73.5799907,
+          45.5099805
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1389329119",
+      "from_portal": "reso-node-12860979801",
+      "to_portal": "reso-node-11357224348",
+      "length_m": 36.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1389329119,
+      "osm_name": "Rue Saint-Pierre",
+      "geometry": [
+        [
+          -73.5566614,
+          45.5014591
+        ],
+        [
+          -73.5566579,
+          45.5014563
+        ],
+        [
+          -73.5562785,
+          45.5012726
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1389329120",
+      "from_portal": "reso-node-10278683414",
+      "to_portal": "reso-node-11357224348",
+      "length_m": 25.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1389329120,
+      "osm_name": "Rue Saint-Paul Ouest",
+      "geometry": [
+        [
+          -73.556097,
+          45.5014582
+        ],
+        [
+          -73.5562785,
+          45.5012726
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1413231118",
+      "from_portal": "reso-node-12987475002",
+      "to_portal": "reso-node-12122885643",
+      "length_m": 5.8,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1413231118,
+      "osm_name": "R\u00c9SO corridor way 1413231118",
+      "geometry": [
+        [
+          -73.5638084,
+          45.5014497
+        ],
+        [
+          -73.5638789,
+          45.5014328
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1470356563",
+      "from_portal": "reso-node-12207283784",
+      "to_portal": "reso-node-12207283787",
+      "length_m": 71.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1470356563,
+      "osm_name": "R\u00c9SO corridor way 1470356563",
+      "geometry": [
+        [
+          -73.5696845,
+          45.5023193
+        ],
+        [
+          -73.5697307,
+          45.5023348
+        ],
+        [
+          -73.5701635,
+          45.5022156
+        ],
+        [
+          -73.5705179,
+          45.5023365
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1470356565",
+      "from_portal": "reso-node-9423435257",
+      "to_portal": "reso-node-12207283788",
+      "length_m": 13.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1470356565,
+      "osm_name": "R\u00c9SO corridor way 1470356565",
+      "geometry": [
+        [
+          -73.5706382,
+          45.5024922
+        ],
+        [
+          -73.5705589,
+          45.5023897
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1470356567",
+      "from_portal": "reso-node-13484542707",
+      "to_portal": "reso-node-13484542706",
+      "length_m": 8.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1470356567,
+      "osm_name": "R\u00c9SO corridor way 1470356567",
+      "geometry": [
+        [
+          -73.569547,
+          45.502299
+        ],
+        [
+          -73.5696484,
+          45.5023069
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1470390258",
+      "from_portal": "reso-node-13484859800",
+      "to_portal": "reso-node-13484859799",
+      "length_m": 47.7,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1470390258,
+      "osm_name": "R\u00c9SO corridor way 1470390258",
+      "geometry": [
+        [
+          -73.5692237,
+          45.5021956
+        ],
+        [
+          -73.5688638,
+          45.5025427
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1472446881",
+      "from_portal": "reso-node-13510099188",
+      "to_portal": "reso-node-13484859800",
+      "length_m": 37.4,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1472446881,
+      "osm_name": "R\u00c9SO corridor way 1472446881",
+      "geometry": [
+        [
+          -73.5688353,
+          45.5019978
+        ],
+        [
+          -73.5692237,
+          45.5021956
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1472446882",
+      "from_portal": "reso-node-13510099186",
+      "to_portal": "reso-node-12207283767",
+      "length_m": 44.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1472446882,
+      "osm_name": "R\u00c9SO corridor way 1472446882",
+      "geometry": [
+        [
+          -73.5696752,
+          45.5018648
+        ],
+        [
+          -73.5692119,
+          45.5016333
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1472446884",
+      "from_portal": "reso-node-12207283766",
+      "to_portal": "reso-node-12207283754",
+      "length_m": 35.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1472446884,
+      "osm_name": "R\u00c9SO corridor way 1472446884",
+      "geometry": [
+        [
+          -73.5700695,
+          45.5007701
+        ],
+        [
+          -73.5698112,
+          45.5010336
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1493511867",
+      "from_portal": "reso-node-13685479191",
+      "to_portal": "reso-node-12207283739",
+      "length_m": 9.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1493511867,
+      "osm_name": "R\u00c9SO corridor way 1493511867",
+      "geometry": [
+        [
+          -73.5689428,
+          45.5006064
+        ],
+        [
+          -73.5690374,
+          45.5006532
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165739",
+      "from_portal": "reso-node-13782970052",
+      "to_portal": "reso-node-13782970040",
+      "length_m": 2.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165739,
+      "osm_name": "R\u00c9SO corridor way 1507165739",
+      "geometry": [
+        [
+          -73.567152,
+          45.4992566
+        ],
+        [
+          -73.5671333,
+          45.4992435
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165740",
+      "from_portal": "reso-node-13782970041",
+      "to_portal": "reso-node-13782970043",
+      "length_m": 10.6,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165740,
+      "osm_name": "R\u00c9SO corridor way 1507165740",
+      "geometry": [
+        [
+          -73.5667981,
+          45.4988337
+        ],
+        [
+          -73.5668988,
+          45.4987697
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165741",
+      "from_portal": "reso-node-13782970046",
+      "to_portal": "reso-node-13782970047",
+      "length_m": 1.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165741,
+      "osm_name": "R\u00c9SO corridor way 1507165741",
+      "geometry": [
+        [
+          -73.5673303,
+          45.4991001
+        ],
+        [
+          -73.567316,
+          45.4991097
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165742",
+      "from_portal": "reso-node-13782970044",
+      "to_portal": "reso-node-13782970045",
+      "length_m": 5.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165742,
+      "osm_name": "R\u00c9SO corridor way 1507165742",
+      "geometry": [
+        [
+          -73.5672462,
+          45.4990383
+        ],
+        [
+          -73.5672951,
+          45.4990739
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165743",
+      "from_portal": "reso-node-13782970045",
+      "to_portal": "reso-node-13782970046",
+      "length_m": 4.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165743,
+      "osm_name": "R\u00c9SO corridor way 1507165743",
+      "geometry": [
+        [
+          -73.5672951,
+          45.4990739
+        ],
+        [
+          -73.5673303,
+          45.4991001
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165745",
+      "from_portal": "reso-node-13782970048",
+      "to_portal": "reso-node-13782970049",
+      "length_m": 3.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165745,
+      "osm_name": "R\u00c9SO corridor way 1507165745",
+      "geometry": [
+        [
+          -73.5672969,
+          45.4991225
+        ],
+        [
+          -73.5673231,
+          45.4991417
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165746",
+      "from_portal": "reso-node-13782970049",
+      "to_portal": "reso-node-13782970050",
+      "length_m": 5.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165746,
+      "osm_name": "R\u00c9SO corridor way 1507165746",
+      "geometry": [
+        [
+          -73.5673231,
+          45.4991417
+        ],
+        [
+          -73.5672685,
+          45.499179
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165748",
+      "from_portal": "reso-node-13782970051",
+      "to_portal": "reso-node-13782970052",
+      "length_m": 4.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165748,
+      "osm_name": "R\u00c9SO corridor way 1507165748",
+      "geometry": [
+        [
+          -73.5671937,
+          45.4992284
+        ],
+        [
+          -73.567152,
+          45.4992566
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165749",
+      "from_portal": "reso-node-13782970052",
+      "to_portal": "reso-node-13782970053",
+      "length_m": 8.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165749,
+      "osm_name": "R\u00c9SO corridor way 1507165749",
+      "geometry": [
+        [
+          -73.567152,
+          45.4992566
+        ],
+        [
+          -73.5672282,
+          45.4993111
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165750",
+      "from_portal": "reso-node-13782970053",
+      "to_portal": "reso-node-13782970054",
+      "length_m": 50.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165750,
+      "osm_name": "R\u00c9SO corridor way 1507165750",
+      "geometry": [
+        [
+          -73.5672282,
+          45.4993111
+        ],
+        [
+          -73.5676756,
+          45.4996347
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165751",
+      "from_portal": "reso-node-13782970055",
+      "to_portal": "reso-node-13782970056",
+      "length_m": 8.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165751,
+      "osm_name": "R\u00c9SO corridor way 1507165751",
+      "geometry": [
+        [
+          -73.5676497,
+          45.499732
+        ],
+        [
+          -73.5676295,
+          45.4998021
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165752",
+      "from_portal": "reso-node-13782970054",
+      "to_portal": "reso-node-13782970055",
+      "length_m": 11.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165752,
+      "osm_name": "R\u00c9SO corridor way 1507165752",
+      "geometry": [
+        [
+          -73.5676756,
+          45.4996347
+        ],
+        [
+          -73.5676497,
+          45.499732
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165753",
+      "from_portal": "reso-node-13782970056",
+      "to_portal": "reso-node-13782970057",
+      "length_m": 22.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165753,
+      "osm_name": "R\u00c9SO corridor way 1507165753",
+      "geometry": [
+        [
+          -73.5676295,
+          45.4998021
+        ],
+        [
+          -73.5678079,
+          45.4999563
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165754",
+      "from_portal": "reso-node-13782970043",
+      "to_portal": "reso-node-13782970044",
+      "length_m": 40.3,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165754,
+      "osm_name": "R\u00c9SO corridor way 1507165754",
+      "geometry": [
+        [
+          -73.5668988,
+          45.4987697
+        ],
+        [
+          -73.5670995,
+          45.4989249
+        ],
+        [
+          -73.5672462,
+          45.4990383
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165755",
+      "from_portal": "reso-node-13782970057",
+      "to_portal": "reso-node-13782970058",
+      "length_m": 22.1,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165755,
+      "osm_name": "R\u00c9SO corridor way 1507165755",
+      "geometry": [
+        [
+          -73.5678079,
+          45.4999563
+        ],
+        [
+          -73.5679863,
+          45.5001106
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165756",
+      "from_portal": "reso-node-13782970058",
+      "to_portal": "reso-node-13782970059",
+      "length_m": 7.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165756,
+      "osm_name": "R\u00c9SO corridor way 1507165756",
+      "geometry": [
+        [
+          -73.5679863,
+          45.5001106
+        ],
+        [
+          -73.5679122,
+          45.5001534
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165757",
+      "from_portal": "reso-node-13782970059",
+      "to_portal": "reso-node-13782970060",
+      "length_m": 8.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165757,
+      "osm_name": "R\u00c9SO corridor way 1507165757",
+      "geometry": [
+        [
+          -73.5679122,
+          45.5001534
+        ],
+        [
+          -73.5679776,
+          45.5002084
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165758",
+      "from_portal": "reso-node-13782970060",
+      "to_portal": "reso-node-13782970061",
+      "length_m": 36.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165758,
+      "osm_name": "R\u00c9SO corridor way 1507165758",
+      "geometry": [
+        [
+          -73.5679776,
+          45.5002084
+        ],
+        [
+          -73.568284,
+          45.5004614
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165759",
+      "from_portal": "reso-node-13782970061",
+      "to_portal": "reso-node-13782970063",
+      "length_m": 28.0,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165759,
+      "osm_name": "R\u00c9SO corridor way 1507165759",
+      "geometry": [
+        [
+          -73.568284,
+          45.5004614
+        ],
+        [
+          -73.5686429,
+          45.5004614
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165760",
+      "from_portal": "reso-node-13782970063",
+      "to_portal": "reso-node-13782970064",
+      "length_m": 13.9,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165760,
+      "osm_name": "R\u00c9SO corridor way 1507165760",
+      "geometry": [
+        [
+          -73.5686429,
+          45.5004614
+        ],
+        [
+          -73.568791,
+          45.5005315
+        ]
+      ]
+    },
+    {
+      "overlay_id": "reso-osm-way-1507165761",
+      "from_portal": "reso-node-13782970064",
+      "to_portal": "reso-node-12207130895",
+      "length_m": 2.5,
+      "is_indoor": true,
+      "shelter_class": "indoor",
+      "hours_rule": "unknown",
+      "open_schedule": null,
+      "requires_fare": false,
+      "confidence": "inferred",
+      "source": "OpenStreetMap via Overpass API (highway=footway|pedestrian|corridor, tunnel=yes, level<0); not site-checked",
+      "verified_date": null,
+      "fallback_to_surface": true,
+      "osm_way_id": 1507165761,
+      "osm_name": "R\u00c9SO corridor way 1507165761",
+      "geometry": [
+        [
+          -73.568791,
+          45.5005315
+        ],
+        [
+          -73.5688169,
+          45.5005446
+        ]
+      ]
     }
   ]
 }
