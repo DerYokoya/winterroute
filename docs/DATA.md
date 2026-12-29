@@ -1,0 +1,56 @@
+# Data Sources & Findings
+
+## Milestone-1 spike results (run 2026-12-28)
+
+Script: `../spike_shelter.py` — pulled `graph_from_place("Downtown Montreal")`,
+`network_type="walk"`. Output saved to `../data/montreal_walk.graphml`.
+
+| Metric | Value |
+|---|---|
+| Nodes | 19,862 |
+| Edges | 61,112 |
+| Edges with `tunnel=building_passage` | 328 |
+| Edges with `tunnel=yes` | 246 |
+| Edges with `covered` / `indoor` / `shelter` / `level` / `canopy` | **0** |
+
+**Conclusion:** OSM's pedestrian graph has excellent geometry coverage but
+almost no shelter tagging. `building_passage` is the only reliable free signal.
+The RÉSO underground network is not represented as walkable edges.
+
+## Data sources
+
+| Data | Source | Status |
+|---|---|---|
+| Pedestrian network | OSM via OSMnx | ✅ pulled, `data/montreal_walk.graphml` |
+| Shelter baseline | OSM `tunnel=building_passage` | ✅ 328 edges |
+| Shelter curated layer | Manual verification (RÉSO maps, site knowledge) | ⬜ to do for demo corridor |
+| RÉSO indoor overlay | Curated portal nodes + corridor edges (`reso_overlay.json`) | ⬜ schema defined in SHELTER.md; 1–2 corridors only |
+| Weather | Open-Meteo (live forecast) | ⬜ implement; ECCC = optional swap |
+| Clinic POIs | Hardcoded JSON for demo | ⬜ pick 3–5 downtown oncology clinics |
+| Transit (STM GTFS) | — | ❌ out of scope, future work |
+
+## Shelter classification rules (initial)
+
+| Condition | shelter_class | confidence |
+|---|---|---|
+| `tunnel=building_passage` | `partial` | `inferred` |
+| Curated override edge | `indoor`/`partial` | `verified` |
+| `tunnel=yes` (non-building) | `unknown` | `unknown` |
+| Everything else | `exposed` (outdoor walkways) | `inferred` |
+
+Note: "exposed" here means *outdoor*, not wind-blasted — the exposure index
+combines shelter class with weather severity. Sidewalks vs. roads are not
+distinguished in MVP.
+
+## Curated shelter workflow
+
+For the demo corridor only:
+
+1. Identify the 1–3 candidate routes between origin and clinic.
+2. For each route, list edges passing through known sheltered areas
+   (RÉSO corridors, indoor malls like Promenades shopping centres, building
+   passages).
+3. Add overrides to `data/shelter_overrides.json` keyed by OSM edge ID
+   (`u`, `v` node pair) with `shelter_class`, `source`, `verified_date`.
+4. Keep the override file small and auditable — it IS the demo's evidence
+   of honest data provenance.

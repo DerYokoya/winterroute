@@ -1,0 +1,71 @@
+# Milestones & Build Plan
+
+Deadline: **end of Jan 5, 2027 (Eastern)**. Ordered for fastest demonstrable value.
+
+## M0 — Docs & decisions ✅
+
+- [x] Product spec condensed
+- [x] Architecture decided (no Postgres, no transit)
+- [x] OSM spike run — shelter coverage measured
+- [x] **RÉSO decision made:** curated overlay graph + portal nodes, scoped
+      to 1–2 corridors (see SHELTER.md "Indoor overlay"). Kill-switch:
+      `USE_RESO_OVERLAY=false` in config so a bad data edit can't break
+      the demo.
+
+### Corridor candidates for the overlay slice
+
+Pick ONE for M2 (highest demo value for effort):
+
+- **A. Guy-Concorde ↔ Lucien-L'Allier ↔ Place-des-Arts ↔ ICM (Guy St.)** —
+  closest to our demo pair; likely shortest overlay.
+- **B. Place Ville-Marie ↔ McGill ↔ Complexe Desjardins ↔ Palais des
+  congrès** — densest RÉSO cluster, most impressive map, but longer to
+  digitize and farther from the clinic destination.
+
+## M1 — Backend core
+
+- [ ] `graph.py`: load `montreal_walk.graphml`, coordinate→node snapping,
+      restrict to demo bbox if graph too big for snappy routing
+- [ ] `shelter.py`: classification pipeline (OSM tags → curated overrides →
+      defaults) with provenance fields
+- [ ] `routes.py`: alternative generation — shortest path + k-shortest or
+      penalty-based variants for lower-exposure/balanced
+- [ ] `weather.py`: Open-Meteo client, journey-window sampling
+- [ ] `exposure.py`: index computation per METRIC.md
+- [ ] `main.py`: FastAPI endpoints `/routes`, `/config`
+- [ ] Unit tests: shelter classification, exposure math, route validity
+
+## M2 — Demo corridor data
+
+- [ ] Pick exact origin point near Guy-Concorde
+- [ ] Clinic POIs JSON (ICM/CUSM Guy St. + 2–3 backups)
+- [ ] Generate candidate surface routes; identify sheltered segments
+- [ ] Curate `shelter_overrides.json` with sources
+- [ ] Pick overlay corridor (A or B, see M0) and digitize
+      `data/reso_overlay.json` portal nodes + corridor edges
+- [ ] Merge step in `graph.py`: overlay → graph, honour
+      `USE_RESO_OVERLAY`, `hours_rule`, `fallback_to_surface`
+
+## M3 — Frontend
+
+- [ ] Vite + React + TS scaffold, MapLibre map
+- [ ] Route comparison cards: time, outdoor time, exposure, weather
+- [ ] Map: polylines colored by shelter class; click segment → details
+- [ ] Breakdown panel: per-segment contribution to exposure index
+- [ ] Uncertainty badges (verified/inferred/unknown) + disclaimer copy
+
+## M4 — Demo polish
+
+- [ ] Live weather end-to-end on demo day (Open-Meteo)
+- [ ] Fallback: labelled sample-weather scenario if API fails on stage
+- [ ] Explanation text: "why routes differ" per route
+- [ ] README with run instructions; Devpost abstract (≤300 words)
+- [ ] 3-min demo video script
+
+## Explicitly deferred (mark as future work in submission)
+
+- STM GTFS transit + transfers + real-time alerts
+- Postgres/PostGIS persistence
+- Saved journeys, clinic dashboard, caregiver sharing
+- Accessible-route preferences
+- ECCC weather provider swap (interface ready, key optional)
