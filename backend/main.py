@@ -20,7 +20,11 @@ def load():
     G = ox.load_graphml(DATA / "montreal_walk.graphml")
     path = DATA / "shelter_overrides.json"
     items = json.loads(path.read_text()) if path.exists() else []
-    return G, {(i["u"], i["v"]): i["shelter_class"] for i in items}
+    overrides = {}
+    for i in items:  # each entry applies in both walking directions
+        value = (i["shelter_class"], i["confidence"])
+        overrides[(i["u"], i["v"])] = overrides[(i["v"], i["u"])] = value
+    return G, overrides
 
 
 @app.get("/routes")

@@ -1,0 +1,58 @@
+[
+ {
+  "u": 7154871324,
+  "v": 11665141424,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 11665141424,
+  "v": 8886488197,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 8886488197,
+  "v": 8886488175,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 8886488175,
+  "v": 8886488177,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 8886488177,
+  "v": 10743156606,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 10743156606,
+  "v": 10743156614,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ },
+ {
+  "u": 10743156614,
+  "v": 10743156607,
+  "shelter_class": "indoor",
+  "confidence": "inferred",
+  "source": "OSM tunnel=yes; matched by position to the MUHC Vendome tunnel, not site-checked",
+  "url": "https://muhc.ca/news-and-patient-stories/news/inauguration-new-tunnel-linking-vendome-multimodal-station-glen-site"
+ }
+]

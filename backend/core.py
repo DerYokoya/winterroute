@@ -10,7 +10,8 @@ MULTIPLIER = {"exposed": 1.0, "partial": 0.5, "indoor": 0.0}
 def classify(u, v, data, overrides):
     """Return (shelter_class, source, confidence). Unknown stays unknown."""
     if (u, v) in overrides:
-        return overrides[(u, v)], "curated", "verified"
+        cls, confidence = overrides[(u, v)]
+        return cls, "curated", confidence
     tunnel = str(data.get("tunnel", ""))
     if "building_passage" in tunnel:
         return "partial", "osm", "inferred"
