@@ -8,8 +8,8 @@ import { SegmentList } from "./components/SegmentList";
 const DEFAULTS = {
   origin_lat: 45.4955,
   origin_lon: -73.5794, // Guy-Concordia metro
-  dest_lat: 45.4727,
-  dest_lon: -73.6013, // Institut de cancérologie du CUSM (Guy St.)
+  dest_lat: 45.4967,
+  dest_lon: -73.5675, // Place-du-Canada (default demo destination per SPEC.md)
   hours_ahead: 0,
 } as const;
 

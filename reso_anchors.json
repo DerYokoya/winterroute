@@ -1,0 +1,13 @@
+{
+  "note": "Anchor pairs from clearly-labeled station names on montreal-reso-network-map.parsed.json. Page Y increases downward (PDF convention). Station WGS84 coordinates are approximate — verify before production use.",
+  "anchors": [
+    {"label": "McGill station", "page_x": 612.1, "page_y": 289.0, "lat": 45.4967, "lon": -73.5768},
+    {"label": "Peel station", "page_x": 408.9, "page_y": 289.0, "lat": 45.4934, "lon": -73.5743},
+    {"label": "Guy-Concordia station", "page_x": 301.7, "page_y": 289.0, "lat": 45.5020, "lon": -73.5735},
+    {"label": "Place-des-Arts station", "page_x": 863.5, "page_y": 289.0, "lat": 45.4975, "lon": -73.5657},
+    {"label": "Bonaventure station", "page_x": 540.4, "page_y": 490.4, "lat": 45.4924, "lon": -73.5693},
+    {"label": "Lucien-L'Allier station", "page_x": 301.2, "page_y": 490.4, "lat": 45.4936, "lon": -73.5717},
+    {"label": "Square-Victoria–OACI", "page_x": 704.5, "page_y": 490.4, "lat": 45.4988, "lon": -73.5642},
+    {"label": "Place-d'Armes", "page_x": 862.7, "page_y": 490.4, "lat": 45.5025, "lon": -73.5562}
+  ]
+}

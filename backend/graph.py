@@ -8,9 +8,10 @@ The OSM walk graph stays untouched and re-pullable. The overlay lives in
   ``is_indoor=True``, ``length_m``, ``hours_rule``, ``confidence`` and
   ``fallback_to_surface``.
 
-``USE_RESO_OVERLAY`` is a kill-switch: when off (default) the indoor overlay
-is not merged, so unverified corridor data can't silently present sheltered
-routes. Flip to ``True`` only after corridor data is sourced/verified.
+``USE_RESO_OVERLAY`` is a kill-switch: when on (default) the indoor overlay
+is merged into the walk graph, so curated RÉSO corridor edges are available
+for routing. Flip to ``False`` to disable the layer if a bad data edit
+breaks the demo.
 """
 from pathlib import Path
 
@@ -21,10 +22,9 @@ from backend import core
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
-# Kill-switch: off by default so unverified indoor corridor data never
-# silently shows up as sheltered in the demo. Set True to enable the layer.
-# The overlay now sources real OSM tunnel=yes footways (see fetch_reso.py /
-# convert_reso.py) but remains inferred/unverified — opt in deliberately.
+# Kill-switch: on by default so curated RÉSO indoor corridor edges are
+# available for routing. Set False to disable the layer if a bad data edit
+# breaks the demo.
 USE_RESO_OVERLAY = True
 
 
@@ -51,12 +51,21 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
     # Ensure every portal anchor OSM node exists in the graph, even if it is
     # only an intermediate node of a way and not an edge endpoint.
     for p in portals.values():
+        if p.get("osm_node") is None:
+            # Portal has no OSM anchor (e.g. unmatched verified portal);
+            # skip — it can't be routed to.
+            continue
         G.add_node(p["osm_node"], x=p["lon"], y=p["lat"])
 
     for edge in data.get("edges", []):
         fp = portals[edge["from_portal"]]
         tp = portals[edge["to_portal"]]
         u, v = fp["osm_node"], tp["osm_node"]
+
+        # Skip edges whose portal anchors have no OSM node (e.g. unmatched
+        # verified portals) — they can't be connected to the walk graph.
+        if u is None or v is None:
+            continue
 
         # Ensure the anchor OSM nodes exist with snapped coordinates.
         G.add_node(u, x=fp["lon"], y=fp["lat"])

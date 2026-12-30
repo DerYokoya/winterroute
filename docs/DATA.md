@@ -24,7 +24,7 @@ The RÉSO underground network is not represented as walkable edges.
 | Pedestrian network | OSM via OSMnx | ✅ pulled, `data/montreal_walk.graphml` |
 | Shelter baseline | OSM `tunnel=building_passage` | ✅ 328 edges |
 | Shelter curated layer | Manual verification (RÉSO maps, site knowledge) | ⚠️ `shelter_overrides.json` enhanced (verified_date, sources) but still `inferred` — not site-checked |
-| RÉSO indoor overlay | Curated portal nodes + corridor edges (`reso_overlay.json`) | ⚠️ corridor A digitized as illustrative/inferred placeholders; requires RÉSO map verification; overlay off by default (`USE_RESO_OVERLAY=false`) |
+| RÉSO indoor overlay | Curated portal nodes + corridor edges (`reso_overlay.json`) | ⚠️ corridor A digitized as illustrative/inferred placeholders; requires RÉSO map verification; overlay on by default (`USE_RESO_OVERLAY=true`), kill-switchable |
 | Weather | Open-Meteo (live forecast) | ✅ implemented in `backend/weather.py` |
 | Clinic POIs | JSON for demo | ✅ `data/clinics.json` (ICM/CUSM Guy St. + 2 backups, coords approximate); CUSM Guy St. remains a curated POI but is no longer the default demo destination — see SPEC.md |
 | Transit (STM GTFS) | — | ❌ out of scope, future work |

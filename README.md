@@ -7,7 +7,9 @@ time, outdoor exposure, forecast weather, and shelter along the way. It makes
 winter travel trade-offs visible — it does **not** predict symptoms or judge
 whether a journey is medically safe.
 
-**Status:** built and working — backend + frontend + demo data complete. See `docs/MILESTONES.md` for what remains (demo polish).
+**Status:** built and working — backend + frontend + demo data complete.
+See `docs/MILESTONES.md` for what remains (demo polish: live weather
+end-to-end, fallback scenario, explanation text, submission materials).
 
 ## Confirmed decisions
 
@@ -17,19 +19,20 @@ whether a journey is medically safe.
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: Guy-Concordia metro → Destination: Place-du-Canada | Chosen because all three routes diverge meaningfully using real OSM shelter data (partial-shelter building passages); CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
-| Shelter data | OSM baseline + **hand-curated verified edges** for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
+| Demo pair | Origin: Guy-Concordia metro → Destination: Place-du-Canada | Chosen because all three routes diverge meaningfully using real OSM shelter data; CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
+| Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
+| RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
 | Deployment | Localhost demo acceptable | Hackathon prototype |
 
-## Repo layout (planned)
+## Repo layout
 
 ```
 winterroute/
-  docs/                  # this folder
-  data/                  # graph files, curated shelter edges, clinic locations
-  backend/               # FastAPI app
-  frontend/              # React + TypeScript + MapLibre
+  docs/                  # SPEC, ARCHITECTURE, SHELTER, METRIC, SAFETY, DATA, MILESTONES
+  data/                  # graph files, curated shelter edges, clinic locations, RÉSO overlay
+  backend/               # FastAPI app (core.py, graph.py, main.py, weather.py)
+  frontend/              # React + TypeScript + Vite + MapLibre
   spike_shelter.py       # Milestone-1 investigation script (already run)
 ```
 
@@ -38,16 +41,57 @@ winterroute/
 - [x] 1. Backend skeleton: load graph → shelter classification → exposure index → routes API
 - [x] 2. Frontend: map + route comparison UI
 - [x] 3. Live weather wiring + demo script
-- [ ] 4. Polish: uncertainty labels, plain-language explanations, README/submission
+- [ ] 4. Polish: live weather end-to-end, fallback scenario, explanation text, README/submission
 
 See `docs/MILESTONES.md` for the detailed plan.
 
 ## Run the backend
 
-```
+```bash
 pip install -r requirements.txt
-python build_graph.py
+python build_graph.py          # (optional) re-pull the OSM walk graph
 uvicorn backend.main:app --reload
 ```
 
 Then open http://127.0.0.1:8000/docs. Run tests with `python -m pytest`.
+
+## Run the frontend
+
+```bash
+cd frontend
+npm install
+npm run dev                    # http://localhost:5173
+npm run build                  # production build
+```
+
+The frontend calls `http://127.0.0.1:8000/routes` by default (set `VITE_API_BASE` to override).
+
+## Data
+
+| File | Contents |
+|---|---|
+| `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges) |
+| `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.) |
+| `data/reso_overlay.json` | RÉSO indoor overlay — portal nodes + corridor edges (OSM-sourced, corridor A) |
+| `data/clinics.json` | Curated clinic POIs (ICM/CUSM Guy St. + 2 backups) |
+
+The RÉSO overlay is merged at graph-build time behind the `USE_RESO_OVERLAY`
+kill-switch in `backend/graph.py` (on by default). Set it to `False` to fall
+back to the pure OSM walk graph.
+
+## Docs
+
+- `docs/SPEC.md` — product spec (MVP)
+- `docs/ARCHITECTURE.md` — stack, data flow, backend modules
+- `docs/SHELTER.md` — shelter classification, confidence, RÉSO overlay design
+- `docs/METRIC.md` — exposure index formula and honesty requirements
+- `docs/SAFETY.md` — safety & responsible-use boundaries
+- `docs/DATA.md` — data sources & findings
+- `docs/MILESTONES.md` — build plan and remaining work
+
+## Data provenance
+
+- OSM data: © OpenStreetMap contributors, ODbL — attribution required.
+- Weather: Open-Meteo (CC BY 4.0) or ECCC — attribution required.
+- Curated shelter edges: cite source + verification date in `shelter_overrides.json`.
+- RÉSO overlay: Ville de Montréal RÉSO official map; edges inferred unless verified.

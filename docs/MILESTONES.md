@@ -9,8 +9,8 @@ Deadline: **end of Jan 5, 2027 (Eastern)**. Ordered for fastest demonstrable val
 - [x] OSM spike run — shelter coverage measured
 - [x] **RÉSO decision made:** curated overlay graph + portal nodes, scoped
       to 1–2 corridors (see SHELTER.md "Indoor overlay"). Kill-switch:
-      `USE_RESO_OVERLAY=false` in config so a bad data edit can't break
-      the demo.
+      `USE_RESO_OVERLAY` (on by default; set `false` in config so a bad
+      data edit can't break the demo).
 
 ### Corridor candidates for the overlay slice
 
@@ -44,7 +44,7 @@ Pick ONE for M2 (highest demo value for effort):
 - [x] Generate candidate surface routes; identify sheltered segments (see `explore_demo.py`)
 - [x] Curate `shelter_overrides.json` with sources — added `verified_date`, tightened source text; confidence kept `inferred` (not site-checked for access/hours)
 - [x] Pick overlay corridor A and digitize `data/reso_overlay.json` portal nodes + corridor edges — illustrative/inferred, hours unknown, flagged as requiring RÉSO verification
-- [x] Merge step in `graph.py`: overlay → graph, honours `USE_RESO_OVERLAY` (kill-switch, off by default), `hours_rule`, `fallback_to_surface`
+- [x] Merge step in `graph.py`: overlay → graph, honours `USE_RESO_OVERLAY` (kill-switch, on by default), `hours_rule`, `fallback_to_surface`
 
 ## M3 — Frontend
 
