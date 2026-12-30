@@ -56,9 +56,9 @@ Pick ONE for M2 (highest demo value for effort):
 
 ## M4 — Demo polish
 
-- [ ] Live weather end-to-end on demo day (Open-Meteo)
-- [ ] Fallback: labelled sample-weather scenario if API fails on stage
-- [ ] Explanation text: "why routes differ" per route
+- [x] Live weather end-to-end on demo day (Open-Meteo) — verified live API returns forecast, sample fallback verified on API failure
+- [x] Fallback: labelled sample-weather scenario if API fails on stage — `weather.py` returns `SAMPLE` data with `sample: true`; frontend shows amber banner
+- [x] Explanation text: "why routes differ" per route — `core._explanation` generates per-route explanation; displayed in `RouteCard`
 - [ ] README with run instructions; Devpost abstract (≤300 words)
 - [ ] 3-min demo video script
 
