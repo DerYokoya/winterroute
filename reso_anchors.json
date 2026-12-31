@@ -1,5 +1,5 @@
 {
-  "note": "Anchor pairs from clearly-labeled station names on montreal-reso-network-map.parsed.json. Page Y increases downward (PDF convention). Station WGS84 coordinates are approximate — verify before production use.",
+  "note": "Anchor pairs from clearly-labeled station names on montreal-reso-network-map.parsed.json. Page Y increases downward (PDF convention). Station WGS84 coordinates are approximate; verify before production use.",
   "anchors": [
     {"label": "McGill station", "page_x": 612.1, "page_y": 289.0, "lat": 45.4967, "lon": -73.5768},
     {"label": "Peel station", "page_x": 408.9, "page_y": 289.0, "lat": 45.4934, "lon": -73.5743},

@@ -2,7 +2,7 @@
 
 Extracts vector line segments (corridors) and text labels (station/mall names)
 from each PDF page using PyMuPDF. Outputs raw page-space coordinates plus
-extracted text — georeferencing (page space -> WGS84) is a separate manual
+extracted text; georeferencing (page space -> WGS84) is a separate manual
 step that needs 3+ known anchor points (e.g., metro station entrances).
 
 Usage:

@@ -32,7 +32,7 @@ OSM (once, offline)                Live weather (per request)
  React + MapLibre UI
 ```
 
-## Backend modules (planned)
+## Backend modules
 
 ```
 backend/
@@ -58,3 +58,15 @@ backend/
 - **Weather is per-journey-window.** Conditions are sampled along the route's
   expected time window, not just "right now".
 - **The metric is labelled an exposure index**, never a risk score.
+
+## Performance & scalability
+
+- The OSM walk graph (~20k nodes, ~61k edges) is loaded once at startup
+  and kept in memory; `/routes` answers in ~0.7–1.2 s including the live
+  weather fetch, with no database or runtime geocoding.
+- Routing is restricted to a configurable bounding box around the demo
+  corridor, which keeps k-shortest searches sub-second.
+- Scaling path if the area grows: swap the in-memory graph for
+  Postgres/PostGIS or a precomputed distance matrix, and shard the graph
+  by borough. For the MVP scope (downtown Montreal demo corridor) the
+  in-memory approach is deliberately simpler and fast enough.

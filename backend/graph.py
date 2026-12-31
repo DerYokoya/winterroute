@@ -50,14 +50,14 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
 
     # Ensure every portal anchor OSM node exists in the graph, even if it is
     # only an intermediate node of a way and not an edge endpoint. Nodes that
-    # already exist keep their real OSM coordinates — overwriting them with
+    # already exist keep their real OSM coordinates; overwriting them with
     # approximate portal coords would move street geometry (observed: up to
     # ~180 m) and corrupt edge lengths.
     for p in portals.values():
         nid = p.get("osm_node")
         if not nid:
             # Portal has no OSM anchor (unmatched verified portals are stored
-            # with osm_node 0/None); skip — it can't be routed to.
+            # with osm_node 0/None); skip, since it can't be routed to.
             continue
         if nid not in G:
             G.add_node(nid, x=p["lon"], y=p["lat"])
@@ -84,8 +84,8 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
         # An indoor path can be shorter than the surface route but never
         # shorter than the straight-line distance between its endpoints.
         # Edges violating that (beyond a 10% tolerance for the approximated
-        # lengths/coords in the overlay) are georeferencing errors — e.g. the
-        # "verified" edges logging 69 m across a 130 m gap — and would act as
+        # lengths/coords in the overlay) are georeferencing errors (e.g. the
+        # "verified" edges logging 69 m across a 130 m gap) and would act as
         # impossible shortcuts.
         if length < 0.9 * span:
             continue
@@ -104,7 +104,7 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
             attrs["open_schedule"] = edge["open_schedule"]
 
         # Both walking directions. Added as parallel edges even when a street
-        # edge already joins the same nodes — the indoor corridor is the whole
+        # edge already joins the same nodes: the indoor corridor is the whole
         # point of the overlay and the router picks the cheaper/sheltered one.
         G.add_edge(u, v, **attrs)
         G.add_edge(v, u, **attrs)

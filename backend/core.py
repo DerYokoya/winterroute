@@ -111,8 +111,8 @@ def _describe(G, path, alpha, cold, overrides):
     def minutes(items):
         return sum(s["length_m"] for s in items) / SPEED_M_S / 60
 
-    # Unknown shelter is counted as exposed — same conservative assumption the
-    # router uses — so unclassified tunnels can't flatter the exposure numbers.
+    # Unknown shelter is counted as exposed, the same conservative assumption
+    # the router uses, so unclassified tunnels can't flatter the exposure numbers.
     exposed = sum(minutes([s]) * MULTIPLIER.get(s["shelter_class"], 1.0) for s in segments)
     return {
         "total_time_min": round(minutes(segments), 1),

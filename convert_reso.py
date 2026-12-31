@@ -2,7 +2,7 @@
 
 Reads data/reso_overpass_raw.json (Stage 1 output) and writes data/reso_overlay.json
 with one portal per unique OSM node and one corridor edge per OSM way.
-All edges carry confidence=inferred and hours_rule=unknown — not site-checked.
+All edges carry confidence=inferred and hours_rule=unknown (not site-checked).
 """
 import json
 import math
@@ -53,7 +53,7 @@ def main():
 
     portal_index = {p["osm_node"]: p["portal_id"] for p in portals}
 
-    # Build edges — one corridor edge per OSM way, from first node to last node.
+    # Build edges: one corridor edge per OSM way, from first node to last node.
     edges = []
     today = date.today().isoformat()
     for w in ways:

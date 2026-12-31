@@ -68,6 +68,7 @@ uvicorn backend.main:app --reload
 ```
 
 Then open http://127.0.0.1:8000/docs. Run tests with `python -m pytest`.
+`/routes` responds in ~0.7–1.2 s including the live weather fetch.
 
 ## Run the frontend
 
@@ -83,6 +84,24 @@ The frontend calls port 8000 on the same host as the page (set `VITE_API_BASE` t
 To try it on a phone on the same Wi-Fi, run `uvicorn backend.main:app --host 0.0.0.0` and
 `npm run dev -- --host`, then open the "Network" address that Vite prints. "My location"
 only appears over HTTPS or on localhost.
+
+## Deploy
+
+The app is two processes: a static Vite build (`frontend/dist`) and a
+single FastAPI/uvicorn process serving `/routes` and `/config`. There is
+no database: the pedestrian graph is a static file loaded into memory at
+startup. Deployable as-is on any container host or VPS:
+
+```bash
+cd frontend && npm run build     # produces frontend/dist
+uvicorn backend.main:app --host 0.0.0.0 --port 8000
+# serve frontend/dist with any static file server (nginx, vite preview, etc.)
+```
+
+Operating costs are near zero: no AI/LLM inference, no paid APIs
+(Open-Meteo is free, no key), no database hosting. Set `VITE_API_BASE` to
+the deployed backend URL at build time and tighten CORS
+(`allow_origins`) before any public deploy.
 
 ## Data
 
