@@ -3,3 +3,104 @@
 body {
   margin: 0;
 }
+
+.navigation-map {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #3c3e43;
+  border-radius: 16px;
+  background: #242629;
+  isolation: isolate;
+}
+
+.navigation-map__canvas {
+  width: 100%;
+  height: 480px;
+}
+
+.navigation-map__summary {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px 14px 16px;
+  min-width: 180px;
+  border: 1px solid #ff565b;
+  border-radius: 14px;
+  color: white;
+  background: #df171e;
+  box-shadow: 0 4px 14px #0006;
+  pointer-events: none;
+}
+
+.navigation-map__direction {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 40px;
+}
+
+.navigation-map__direction svg { width: 32px; height: 32px; }
+.navigation-map__distance { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.navigation-map__caption { margin-top: 3px; font-size: 14px; color: #ffe3e4; }
+
+.navigation-marker {
+  position: absolute;
+  cursor: pointer;
+}
+
+.navigation-marker--origin { width: 30px; height: 46px; }
+.navigation-marker__pawn {
+  position: absolute;
+  bottom: 0;
+  left: 3px;
+  width: 24px;
+  height: 30px;
+  border-radius: 50% 50% 42% 42%;
+  background: radial-gradient(ellipse at 35% 25%, #ff9595, #f51d27 42%, #9f0710 90%);
+  box-shadow: 0 3px 5px #0009;
+}
+.navigation-marker__pawn::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #ffd0d0, #ff2630 40%, #a20710 90%);
+}
+
+.navigation-marker--destination { width: 44px; height: 52px; }
+.navigation-marker__pin {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 8px;
+  background: linear-gradient(145deg, #ff5559, #c90913);
+  color: white;
+  transform: rotate(-45deg);
+  box-shadow: -2px 3px 6px #0008;
+}
+.navigation-marker__pin svg { width: 21px; height: 21px; transform: rotate(45deg); }
+
+.navigation-map .maplibregl-ctrl-group {
+  background: #303236;
+  border: 1px solid #51545a;
+}
+.navigation-map .maplibregl-ctrl button .maplibregl-ctrl-icon { filter: invert(1); }
+.navigation-map .maplibregl-ctrl-attrib { opacity: 0.85; }
+
+@media (max-width: 640px) {
+  .navigation-map__canvas { height: 380px; }
+  .navigation-map__summary { top: 10px; left: 10px; padding: 10px 14px; }
+  .navigation-map__distance { font-size: 24px; }
+}

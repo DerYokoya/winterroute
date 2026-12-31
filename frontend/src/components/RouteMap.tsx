@@ -2,7 +2,6 @@ import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
-import { SHELTER_COLORS } from "../api";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -33,9 +32,9 @@ const DEFAULT_CENTER: [number, number] = [-73.58, 45.485];
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 const ROUTE_COLORS: Record<string, string> = {
-  fastest: "#2563eb",
-  balanced: "#7c3aed",
-  lower_exposure: "#059669",
+  fastest: "#ff383e",
+  balanced: "#a78bfa",
+  lower_exposure: "#2dd4bf",
 };
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -58,6 +57,63 @@ interface RouteFeatureCollection {
 const SOURCE_ID = "winterroute-segments";
 const CASING_LAYER_ID = "winterroute-route-casing";
 const LINE_LAYER_ID = "winterroute-segment-lines";
+const ARROW_LAYER_ID = "winterroute-arrows";
+
+// Reuse the vector tiles and labels from the basemap, with a navigation palette.
+const darkNavigationStyle: NonNullable<maplibregl.MapOptions["transformStyle"]> = (_, style) => {
+  const building = style.layers.find(
+    (layer) => "source-layer" in layer && layer["source-layer"] === "building" && "source" in layer,
+  );
+  const layers = style.layers.map((layer): maplibregl.LayerSpecification => {
+    switch (layer.type) {
+      case "background":
+        return { ...layer, paint: { "background-color": "#242629" } };
+      case "fill": {
+        const id = layer.id.toLowerCase();
+        const color = id.includes("water") ? "#171c21"
+          : id.includes("building") ? "#303236"
+          : id.includes("road") || id.includes("transport") ? "#34373b"
+          : "#242629";
+        return { ...layer, paint: { "fill-color": color, "fill-opacity": 1 } };
+      }
+      case "line":
+        return { ...layer, paint: { "line-color": layer.id.toLowerCase().includes("casing") ? "#414449" : "#191b1e", "line-width": layer.paint?.["line-width"] ?? 1 } };
+      case "symbol":
+        return { ...layer, layout: { ...layer.layout, visibility: "none" } };
+      case "fill-extrusion":
+        return { ...layer, layout: { ...layer.layout, visibility: "none" } };
+      default:
+        return layer;
+    }
+  });
+  if (building && "source" in building) {
+    const extrusion: maplibregl.LayerSpecification = {
+      id: "winterroute-buildings",
+      type: "fill-extrusion",
+      source: building.source,
+      "source-layer": "building",
+      minzoom: 13,
+      paint: {
+        "fill-extrusion-color": "#383a3e",
+        "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 8],
+        "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+        "fill-extrusion-opacity": 1,
+      },
+    };
+    layers.push(extrusion);
+  }
+  return { ...style, layers, light: { anchor: "viewport", color: "#ffffff", intensity: 0.45 } };
+};
+
+function navigationMarker(kind: "origin" | "destination"): HTMLElement {
+  const el = document.createElement("div");
+  el.className = `navigation-marker navigation-marker--${kind}`;
+  el.setAttribute("aria-label", kind === "origin" ? "Route origin" : "Destination");
+  el.innerHTML = kind === "origin"
+    ? '<span class="navigation-marker__pawn"></span>'
+    : '<span class="navigation-marker__pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4h4a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3V6a2 2 0 0 1 2-2Zm0 4h4V6h-4v2Z"/></svg></span>';
+  return el;
+}
 
 function isRoute(value: unknown): value is { segments: Segment[] } {
   return (
@@ -105,8 +161,7 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
 
     if (!map.getSource(SOURCE_ID)) {
       map.addSource(SOURCE_ID, { type: "geojson", data: geojson });
-      // Wide translucent casing identifies which route a segment belongs to;
-      // the inner line keeps the shelter-class colour.
+      // A soft casing keeps routes legible over the dark 3D buildings.
       map.addLayer({
         id: CASING_LAYER_ID,
         type: "line",
@@ -120,30 +175,61 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
             "lower_exposure", ROUTE_COLORS.lower_exposure,
             "#6b7280",
           ],
-          "line-width": 9,
-          "line-opacity": 0.3,
+          "line-width": 13,
+          "line-opacity": 0.35,
         },
       });
       map.addLayer({
         id: LINE_LAYER_ID,
         type: "line",
         source: SOURCE_ID,
+        layout: {
+          "line-cap": "round",
+          "line-join": "round",
+          "line-sort-key": ["match", ["get", "route"], "fastest", 3, "balanced", 2, 1],
+        },
         paint: {
-          "line-color": [
-            "match",
-            ["get", "shelter_class"],
-            "exposed",
-            SHELTER_COLORS.exposed,
-            "partial",
-            SHELTER_COLORS.partial,
-            "indoor",
-            SHELTER_COLORS.indoor,
-            "#9ca3af",
-          ],
-          "line-width": 4,
-          "line-opacity": 0.9,
+          "line-color": ["match", ["get", "route"], "fastest", ROUTE_COLORS.fastest,
+            "balanced", ROUTE_COLORS.balanced, "lower_exposure", ROUTE_COLORS.lower_exposure, "#9ca3af"],
+          "line-width": 6,
+          "line-opacity": 0.98,
         },
       });
+      if (!map.hasImage("route-chevron")) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 24;
+        canvas.height = 24;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 3;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(8, 5);
+          ctx.lineTo(15, 12);
+          ctx.lineTo(8, 19);
+          ctx.stroke();
+          map.addImage("route-chevron", ctx.getImageData(0, 0, 24, 24));
+        }
+      }
+      if (map.hasImage("route-chevron")) {
+        map.addLayer({
+          id: ARROW_LAYER_ID,
+          type: "symbol",
+          source: SOURCE_ID,
+          layout: {
+            "symbol-placement": "line",
+            "symbol-spacing": 75,
+            "icon-image": "route-chevron",
+            "icon-size": 0.65,
+            "icon-rotation-alignment": "map",
+            "icon-keep-upright": false,
+            "icon-allow-overlap": true,
+          },
+          paint: { "icon-opacity": 0.75 },
+        });
+      }
       map.on("click", LINE_LAYER_ID, (e: maplibregl.MapLayerMouseEvent) => {
         const f = e.features?.[0];
         if (!f) return;
@@ -185,7 +271,7 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
     if (coords.length) {
       const bounds = new maplibregl.LngLatBounds();
       coords.forEach((c) => bounds.extend(c));
-      map.fitBounds(bounds, { padding: 40, duration: 0 });
+      map.fitBounds(bounds, { padding: 65, duration: 0, maxZoom: 17 });
     }
   };
 
@@ -194,9 +280,13 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: STYLE_URL,
+      transformStyle: darkNavigationStyle,
       center: DEFAULT_CENTER,
-      zoom: 13,
+      zoom: 15.5,
+      pitch: 55,
+      bearing: -15,
     });
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "bottom-right");
     mapRef.current = map;
     popupRef.current = new maplibregl.Popup({
       closeButton: true,
@@ -254,8 +344,6 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
     const upsert = (
       key: "origin" | "destination",
       ll: LatLon | null | undefined,
-      label: string,
-      color: string,
     ) => {
       if (!ll) {
         markers[key]?.remove();
@@ -266,17 +354,30 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
         markers[key]!.setLngLat([ll.lon, ll.lat]);
       } else {
         markers[key] = new maplibregl.Marker({
-          element: badgeElement(label, color),
+          element: navigationMarker(key),
+          anchor: "bottom",
         })
           .setLngLat([ll.lon, ll.lat])
           .addTo(map);
       }
     };
-    upsert("origin", origin, "A", "#16a34a");
-    upsert("destination", destination, "B", "#dc2626");
+    upsert("origin", origin);
+    upsert("destination", destination);
+    if (map.getLayer("winterroute-buildings")) {
+      map.setPaintProperty("winterroute-buildings", "fill-extrusion-color", destination
+        ? ["case", ["<", ["distance", {
+          type: "Point", coordinates: [destination.lon, destination.lat],
+        }], 18], "#ef8588", "#383a3e"]
+        : "#383a3e");
+    }
     pointsRef.current = [origin, destination]
       .filter((p): p is LatLon => !!p)
       .map((p) => [p.lon, p.lat]);
+    if (pointsRef.current.length && !geojsonRef.current?.features.length) {
+      const bounds = new maplibregl.LngLatBounds();
+      pointsRef.current.forEach((point) => bounds.extend(point));
+      map.fitBounds(bounds, { padding: 65, duration: 0, maxZoom: 16 });
+    }
 
     markers.pois.forEach((m) => m.remove());
     markers.pois = (pois ?? []).map(
@@ -291,6 +392,14 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
           .addTo(map),
     );
   }, [origin, destination, pois, mapReady]);
+
+  const primaryRoute = Object.keys(ROUTE_COLORS).find(
+    (name) => !hiddenRoutes[name] && isRoute(routes[name]),
+  );
+  const primaryData = primaryRoute ? routes[primaryRoute] : undefined;
+  const distance = isRoute(primaryData)
+    ? primaryData.segments.reduce((total, segment) => total + segment.length_m, 0)
+    : 0;
 
   return (
     <div>
@@ -325,15 +434,20 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
           );
         })}
       </div>
-      <div
-        ref={containerRef}
-        style={{
-          width: "100%",
-          height: "420px",
-          border: "1px solid #e5e7eb",
-          borderRadius: "8px",
-        }}
-      />
+      <div className="navigation-map">
+        <div ref={containerRef} className="navigation-map__canvas" />
+        {primaryRoute && (
+          <div className="navigation-map__summary">
+            <span className="navigation-map__direction" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3 4 21l8-5 8 5z" fill="currentColor" /></svg>
+            </span>
+            <div>
+              <div className="navigation-map__distance">{distance >= 1000 ? `${(distance / 1000).toFixed(1)} km` : `${Math.round(distance)} m`}</div>
+              <div className="navigation-map__caption">{ROUTE_LABELS[primaryRoute]} route</div>
+            </div>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
