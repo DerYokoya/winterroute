@@ -31,7 +31,7 @@ and **not** clinical decision support.
 
 ## Data provenance
 
-- OSM data: © OpenStreetMap contributors, ODbL — attribution required.
-- Weather: Open-Meteo (CC BY 4.0) or ECCC — attribution required.
+- OSM data: © OpenStreetMap contributors, ODbL; attribution required.
+- Weather: Open-Meteo (CC BY 4.0) or ECCC; attribution required.
 - Curated shelter edges: cite source + verification date in
   `shelter_overrides.json`.

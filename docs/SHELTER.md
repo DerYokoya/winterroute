@@ -9,7 +9,7 @@ The hardest data problem in the project. This file defines the strategy.
 | `exposed` | Outdoor walkway, no shelter | 1.0 |
 | `partial` | Some protection: canopy, building passage, bus-shelter adjacency | 0.5 |
 | `indoor` | Fully indoors / climate-controlled (RÉSO, malls, atriums) | 0.0 |
-| `unknown` | No evidence either way — shown as unknown, NOT assumed sheltered | — |
+| `unknown` | No evidence either way; shown as unknown, NOT assumed sheltered | - |
 
 Multipliers are **prototype assumptions**, configurable in
 `backend/config.py`, documented, and unit-tested. They are not thermal
@@ -44,13 +44,13 @@ Origin: downtown near Guy-Concorde → Institut de cancérologie du CUSM (Guy St
 
 Candidate sheltered assets to verify and encode:
 
-- **RÉSO network** — underground city downtown (McGill, Guy-Concorde,
+- **RÉSO network**: underground city downtown (McGill, Guy-Concorde,
   Lucien-L'Allier, Bonaventure stations). Note: RÉSO is NOT in the OSM walk
   graph, so a true indoor route may require either (a) modelling RÉSO
   corridors as synthetic edges, or (b) demonstrating with building passages
-  and covered segments only. **Decision needed at build time** — see
+  and covered segments only. **Decision needed at build time**; see
   MILESTONES.md open question.
-- **Promenades / indoor malls** — shopping-centre passages may be tagged
+- **Promenades / indoor malls**: shopping-centre passages may be tagged
   `building_passage` or `indoor=yes` on some ways.
 - **Place-des-Arts / Quartier des spectacles** covered segments.
 
@@ -59,7 +59,7 @@ Candidate sheltered assets to verify and encode:
 A curated edge is `verified` only if we can cite a source: RÉSO official map,
 municipal open data, or documented site check. Otherwise `inferred`.
 
-## Indoor overlay (RÉSO) — decided approach
+## Indoor overlay (RÉSO): decided approach
 
 RÉSO is **not** in the OSM walk graph. Rather than solving indoor CAD routing,
 we model it as a **curated overlay layer** merged at graph-build time:
@@ -94,11 +94,11 @@ we model it as a **curated overlay layer** merged at graph-build time:
 
 ### Guardrails
 
-- `requires_fare`: public concourse vs. past-fare-gates — encoded as an
+- `requires_fare`: public concourse vs. past-fare-gates, encoded as an
   attribute/penalty, not guessed geometry.
 - Tunnel hours are **opt-in and unverified by default**. A curated override
   without `hours_rule: "schedule"` stays open at all times (today's
-  behaviour) — we never post hours for a tunnel we haven't verified.
+  behaviour); we never post hours for a tunnel we haven't verified.
 - OSM-derived edges (`building_passage`, `tunnel=yes`) are never time-gated:
   their hours are unknown, not assumed.
 
@@ -115,7 +115,7 @@ Links with `hours_rule: "schedule"` whose window doesn't cover the journey
 time are dropped from the graph before routing, so the router falls back to
 surface streets (`fallback_to_surface`). The response reports `closed_links`
 and `hours_checked_at` so the UI can badge affected legs ("curated indoor
-link — closed at this time, using surface fallback").
+link (closed at this time, using surface fallback").
 
 Example entry:
 
@@ -129,19 +129,19 @@ Example entry:
 }
 ```
 
-Hours data belongs in the override file next to its source citation — same
-provenance standard as the shelter class itself.
-- `level`/`elevation_penalty` for verticality — penalty, not 3D coords.
+Hours data belongs in the override file next to its source citation, under
+the same provenance standard as the shelter class itself.
+- `level`/`elevation_penalty` for verticality (a penalty, not 3D coords).
 - `fallback_to_surface`: if hours unknown or link closed, router degrades
   to the surface OSM route instead of failing.
-- `USE_RESO_OVERLAY` config flag — kill-switch for the whole layer.
-- UI badge on synthetic legs: *"Curated indoor link — verify signage/hours."*
+- `USE_RESO_OVERLAY` config flag: kill-switch for the whole layer.
+- UI badge on synthetic legs: *"Curated indoor link: verify signage/hours."*
 - Scope: **1–2 corridors only** (candidates in MILESTONES.md M0). No
   pretense of full 32 km RÉSO coverage.
 
 ### Deferred
 
-- Hub-spoke macro-node model (Option 2) — fallback if overlay digitizing
+- Hub-spoke macro-node model (Option 2), a fallback if overlay digitizing
   takes too long.
-- Hybrid multimodal RÉSO+transit (Option 3) — needs GTFS, out of scope.
-- Upstream OSM tagging of verified corridors — post-M0 nice-to-have.
+- Hybrid multimodal RÉSO+transit (Option 3); needs GTFS, out of scope.
+- Upstream OSM tagging of verified corridors, a post-M0 nice-to-have.

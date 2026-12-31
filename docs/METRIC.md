@@ -9,9 +9,9 @@ score, safety rating, or medical metric.
 E = \sum_{i} t_i \cdot C_i \cdot S_i
 \]
 
-- `t_i` — segment duration (seconds)
-- `C_i` — cold-severity factor for the journey window (0–1+, see below)
-- `S_i` — shelter multiplier (see SHELTER.md)
+- `t_i`: segment duration (seconds)
+- `C_i`: cold-severity factor for the journey window (0–1+, see below)
+- `S_i`: shelter multiplier (see SHELTER.md)
 
 Units: exposure-seconds. Report also as "equivalent fully-exposed minutes"
 for readability.
@@ -21,7 +21,7 @@ for readability.
 Derived from the forecast for the segment's time window:
 
 - Base: wind chill (Environment and Climate Change Canada formula /
-  Open-Meteo `apparent_temperature` as approximation — document which).
+  Open-Meteo `apparent_temperature` as approximation; document which).
 - Proposed mapping (tunable, must be documented + tested):
 
 | Wind chill | C |
@@ -44,7 +44,7 @@ These breakpoints are **prototype assumptions** pending user validation.
 | unknown | excluded from E, reported separately as "unclassified time" |
 
 `unknown` segments contribute **0 to E but their duration is shown
-separately** — we never silently assume they're safe or unsafe.
+separately**; we never silently assume they're safe or unsafe.
 
 ## Per-route outputs
 

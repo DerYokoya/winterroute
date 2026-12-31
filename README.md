@@ -4,10 +4,10 @@
 
 WinterRoute compares walking routes to an oncology appointment using travel
 time, outdoor exposure, forecast weather, and shelter along the way. It makes
-winter travel trade-offs visible — it does **not** predict symptoms or judge
+winter travel trade-offs visible, but it does **not** predict symptoms or judge
 whether a journey is medically safe.
 
-**Status:** built and working — backend + frontend + demo data complete.
+**Status:** built and working: backend + frontend + demo data complete.
 See `docs/MILESTONES.md` for what remains (demo polish: live weather
 end-to-end, fallback scenario, explanation text, submission materials).
 
@@ -16,13 +16,13 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | Decision | Choice | Rationale |
 |---|---|---|
 | Category | Patient Experience & Support | Core problem statement |
-| AI/LLM | **No AI/LLM** — deterministic graph algorithms only | Healthcare requires reproducibility: two patients in identical situations must receive identical, medically grounded outputs. Probabilistic models introduce unnecessary risk of inconsistent recommendations. |
+| AI/LLM | **No AI/LLM**: deterministic graph algorithms only | Healthcare requires reproducibility: two patients in identical situations must receive identical, medically grounded outputs. Probabilistic models introduce unnecessary risk of inconsistent recommendations. |
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
-| Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
+| Database | **No Postgres/PostGIS**: pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
 | Demo pair | Origin: ~200 m west of Vendôme station → Destination: Cedars Cancer Centre (MUHC Glen site) | Short hop where all three routes genuinely differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index 472/392/360 at −20.5 °C wind chill (indoor 0/113/228 m). ICM CUSM Guy St. and Segal JGH remain curated clinic POIs in `data/clinics.json` |
 | Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
-| RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
+| RÉSO / indoor links | **Curated overlay graph**: portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
 | Deployment | Localhost demo acceptable | Hackathon prototype |
 
@@ -33,7 +33,7 @@ This project deliberately avoids AI/LLM technology in favor of deterministic gra
 - **Clinical reproducibility**: Two patients in identical situations must receive identical, medically grounded outputs. Probabilistic models introduce unnecessary risk of inconsistent recommendations.
 - **Zero hallucinations**: Route recommendations must be based on verifiable geographic and shelter data, not model inference.
 - **Predictable latency**: Emergency and time-sensitive medical appointments require sub-second response times without cold-start latency.
-- **Auditability**: Every routing decision can be traced to specific graph edges, shelter classifications, and weather calculations—critical for clinical safety review.
+- **Auditability**: Every routing decision can be traced to specific graph edges, shelter classifications, and weather calculations, critical for clinical safety review.
 
 This approach appeals to clinical judges (who prioritize safety and reproducibility) and senior technical judges (who appreciate selecting the right tool for the job rather than chasing hype).
 
@@ -61,7 +61,7 @@ See `docs/MILESTONES.md` for the detailed plan.
 
 ```bash
 pip install -r requirements.txt
-# Fresh clones only ship the zipped graph (*.graphml is gitignored) — unzip it first:
+# Fresh clones only ship the zipped graph (*.graphml is gitignored); unzip it first:
 python -m zipfile -e data/montreal_walk.graphml.zip data/
 python build_graph.py          # (optional) re-pull the OSM walk graph
 uvicorn backend.main:app --reload
@@ -84,9 +84,9 @@ The frontend calls `http://127.0.0.1:8000/routes` by default (set `VITE_API_BASE
 
 | File | Contents |
 |---|---|
-| `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges) — shipped zipped as `montreal_walk.graphml.zip`, unzip before first run |
+| `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges), shipped zipped as `montreal_walk.graphml.zip`; unzip before first run |
 | `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.); tunnel links carry `hours_rule: "schedule"` (~05:30–01:30 daily) so routes fall back to surface streets outside metro hours |
-| `data/reso_overlay.json` | RÉSO indoor overlay — portal nodes + corridor edges (OSM-sourced, corridor A) |
+| `data/reso_overlay.json` | RÉSO indoor overlay: portal nodes + corridor edges (OSM-sourced, corridor A) |
 | `data/clinics.json` | Curated clinic POIs (ICM/CUSM Guy St. + 2 backups) |
 
 The RÉSO overlay is merged at graph-build time behind the `USE_RESO_OVERLAY`
@@ -95,17 +95,17 @@ back to the pure OSM walk graph.
 
 ## Docs
 
-- `docs/SPEC.md` — product spec (MVP)
-- `docs/ARCHITECTURE.md` — stack, data flow, backend modules
-- `docs/SHELTER.md` — shelter classification, confidence, RÉSO overlay design
-- `docs/METRIC.md` — exposure index formula and honesty requirements
-- `docs/SAFETY.md` — safety & responsible-use boundaries
-- `docs/DATA.md` — data sources & findings
-- `docs/MILESTONES.md` — build plan and remaining work
+- `docs/SPEC.md`: product spec (MVP)
+- `docs/ARCHITECTURE.md`: stack, data flow, backend modules
+- `docs/SHELTER.md`: shelter classification, confidence, RÉSO overlay design
+- `docs/METRIC.md`: exposure index formula and honesty requirements
+- `docs/SAFETY.md`: safety & responsible-use boundaries
+- `docs/DATA.md`: data sources & findings
+- `docs/MILESTONES.md`: build plan and remaining work
 
 ## Data provenance
 
-- OSM data: © OpenStreetMap contributors, ODbL — attribution required.
-- Weather: Open-Meteo (CC BY 4.0) or ECCC — attribution required.
+- OSM data: © OpenStreetMap contributors, ODbL; attribution required.
+- Weather: Open-Meteo (CC BY 4.0) or ECCC; attribution required.
 - Curated shelter edges: cite source + verification date in `shelter_overrides.json`.
 - RÉSO overlay: Ville de Montréal RÉSO official map; edges inferred unless verified.

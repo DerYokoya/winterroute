@@ -16,18 +16,18 @@ User enters an origin and a destination (oncology clinic). WinterRoute returns
 
 ## Explicitly NOT in MVP
 
-- Transit routing (STM/GTFS) — future work
+- Transit routing (STM/GTFS): future work
 - Symptom prediction, medical risk scores, treatment advice
 - Accounts, saved journeys, clinic dashboard
-- Postgres/PostGIS — in-memory graph is sufficient
+- Postgres/PostGIS: in-memory graph is sufficient
 - Health data collection of any kind
 
 ## Route objectives
 
-- **Fastest** — minimize travel time
-- **Lower exposure** — minimize exposure index subject to a max time penalty
+- **Fastest**: minimize travel time
+- **Lower exposure**: minimize exposure index subject to a max time penalty
   (e.g., ≤ 25% longer than fastest)
-- **Balanced** — weighted combination of time and exposure
+- **Balanced**: weighted combination of time and exposure
 
 All three are always shown. No single "best" recommendation is hidden behind
 a score; the UI shows the trade-offs side by side.
@@ -46,7 +46,7 @@ Journey = path through a pedestrian graph.
 ## Demo scenario (required for submission)
 
 - **Origin:** ~200 m west of Vendôme station (45.47377, -73.60668)
-- **Destination:** Cedars Cancer Centre — MUHC Glen site (45.47424, -73.60107;
+- **Destination:** Cedars Cancer Centre (MUHC Glen site; 45.47424, -73.60107;
   map pin, verify the real entrance). Short hop where all three routes genuinely
   differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index
   472/392/360 at −20.5 °C wind chill. ICM CUSM Guy St. and Segal JGH remain

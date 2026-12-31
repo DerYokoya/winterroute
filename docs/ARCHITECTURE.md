@@ -51,7 +51,7 @@ backend/
   never silently treated as sheltered or exposed.
 - **Overlay is separable.** RÉSO/synthetic edges live in a sidecar JSON
   (`data/reso_overlay.json`) merged at graph-build time behind the
-  `USE_RESO_OVERLAY` flag — OSM re-pulls never wipe manual work, and the
+  `USE_RESO_OVERLAY` flag: OSM re-pulls never wipe manual work, and the
   layer can be disabled without touching the base graph.
 - **Every estimate carries provenance.** Each edge response includes
   `shelter_source` and `shelter_confidence` so the UI can show uncertainty.
