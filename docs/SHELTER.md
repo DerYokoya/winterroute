@@ -123,7 +123,7 @@ Example entry:
 {
   "u": 7154871324, "v": 11665141424,
   "shelter_class": "indoor", "confidence": "inferred",
-  "hours_rule": "schedule", "open_schedule": "05:00-01:00",
+  "hours_rule": "schedule", "open_schedule": "05:30-01:30",
   "source": "...",
   "verified_date": "2026-12-28"
 }

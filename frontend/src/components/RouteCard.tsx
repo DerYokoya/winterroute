@@ -45,7 +45,7 @@ export function RouteCard({ name, route }: RouteCardProps) {
       {route.unclassified_time_min > 0 && (
         <div className="mt-3 flex items-center gap-2 text-xs text-amber-600 bg-amber-50 rounded px-2 py-1 border border-amber-100">
           <span role="img" aria-label="unclassified">⚠️</span>
-          {route.unclassified_time_min.toFixed(1)} min of route unclassified — shelter unknown
+          {route.unclassified_time_min.toFixed(1)} min of route unclassified · shelter unknown
         </div>
       )}
     </section>

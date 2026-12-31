@@ -14,10 +14,12 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 # OSM walk-graph node within ~20 m. Chosen because it produces three meaningfully
 # different routes using real OSM shelter data (see explore results); treat coords
 # as approximate until site-checked.
-LIONEL_GROULX = (45.5035, -73.5785)   # near Lionel-Groulx metro
-ICM_CUSM_GUY = (45.47286, -73.60176)  # Institut de cancérologie de Montréal (CUSM Guy St.) —
-                                    # snapped to walk-graph node 10743156607, where the
-                                    # curated MUHC Vendôme tunnel corridor terminates
+VENDOME_WEST = (45.47377, -73.60668)    # ~200 m west of Vendôme station
+CEDARS_GLEN = (45.47424, -73.60107)    # Cedars Cancer Centre, MUHC Glen site (map pin;
+                                      # verify the real entrance). Short hop where all
+                                      # three routes genuinely differ via the curated
+                                      # Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure
+                                      # index 472/392/360 at -20.5 °C wind chill.
 
 app = FastAPI(title="WinterRoute")
 
@@ -44,8 +46,8 @@ def load():
 
 
 @app.get("/routes")
-def get_routes(origin_lat: float = LIONEL_GROULX[0], origin_lon: float = LIONEL_GROULX[1],
-               dest_lat: float = ICM_CUSM_GUY[0], dest_lon: float = ICM_CUSM_GUY[1],
+def get_routes(origin_lat: float = VENDOME_WEST[0], origin_lon: float = VENDOME_WEST[1],
+               dest_lat: float = CEDARS_GLEN[0], dest_lon: float = CEDARS_GLEN[1],
                hours_ahead: int = Query(0, ge=0, le=72)):
     G, overrides = load()
     wx = weather.forecast(origin_lat, origin_lon, hours_ahead)

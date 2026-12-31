@@ -111,7 +111,9 @@ def _describe(G, path, alpha, cold, overrides):
     def minutes(items):
         return sum(s["length_m"] for s in items) / SPEED_M_S / 60
 
-    exposed = sum(minutes([s]) * MULTIPLIER.get(s["shelter_class"], 0) for s in segments)
+    # Unknown shelter is counted as exposed — same conservative assumption the
+    # router uses — so unclassified tunnels can't flatter the exposure numbers.
+    exposed = sum(minutes([s]) * MULTIPLIER.get(s["shelter_class"], 1.0) for s in segments)
     return {
         "total_time_min": round(minutes(segments), 1),
         "equivalent_exposed_min": round(exposed, 1),
@@ -124,10 +126,10 @@ def _describe(G, path, alpha, cold, overrides):
 def _explanation(name, route, fastest_route, fell_back=False):
     """Human-readable 'why this route' text compared with the fastest."""
     if name == "fastest":
-        return (f"Fastest route — {route['total_time_min']} min, "
+        return (f"Fastest route · {route['total_time_min']} min, "
                 f"{route['equivalent_exposed_min']:.0f} min equivalent exposed time.")
     if fell_back:
-        return (f"Falls back to the fastest route — the {name} alternative "
+        return (f"Falls back to the fastest route · the {name} alternative "
                 f"exceeds the {int((MAX_DETOUR - 1) * 100)}% detour limit.")
     delta = route["total_time_min"] - fastest_route["total_time_min"]
     if fastest_route["exposure_index"]:
@@ -135,9 +137,9 @@ def _explanation(name, route, fastest_route, fell_back=False):
     else:
         idx_reduction = 0.0
     if name == "lower_exposure":
-        return (f"Sheltered detour — {delta:+.1f} min longer than fastest, "
+        return (f"Sheltered detour · {delta:+.1f} min longer than fastest, "
                 f"{idx_reduction:.0%} lower exposure.")
-    return (f"Balanced — {delta:+.1f} min longer than fastest, "
+    return (f"Balanced · {delta:+.1f} min longer than fastest, "
             f"{idx_reduction:.0%} lower exposure.")
 
 

@@ -19,7 +19,7 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: Lionel-Groulx metro → Destination: Institut de cancérologie de Montréal (CUSM Guy St.) | Only clinic destination where routes diverge *and* the lower-exposure route uses ~1 km of verified indoor corridor (RÉSO overlay + MUHC Vendôme tunnel, which terminates at the clinic's graph node); Segal JGH and Cedars remain curated clinic POIs in `data/clinics.json` |
+| Demo pair | Origin: ~200 m west of Vendôme station → Destination: Cedars Cancer Centre (MUHC Glen site) | Short hop where all three routes genuinely differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index 472/392/360 at −20.5 °C wind chill (indoor 0/113/228 m). ICM CUSM Guy St. and Segal JGH remain curated clinic POIs in `data/clinics.json` |
 | Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
@@ -73,7 +73,7 @@ The frontend calls `http://127.0.0.1:8000/routes` by default (set `VITE_API_BASE
 | File | Contents |
 |---|---|
 | `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges) — shipped zipped as `montreal_walk.graphml.zip`, unzip before first run |
-| `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.) |
+| `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.); tunnel links carry `hours_rule: "schedule"` (~05:30–01:30 daily) so routes fall back to surface streets outside metro hours |
 | `data/reso_overlay.json` | RÉSO indoor overlay — portal nodes + corridor edges (OSM-sourced, corridor A) |
 | `data/clinics.json` | Curated clinic POIs (ICM/CUSM Guy St. + 2 backups) |
 

@@ -33,7 +33,7 @@ export function SegmentList({ title, segments }: SegmentListProps) {
             <tr className="text-left text-gray-500">
               <th className="pb-1">Segment</th>
               <th className="pb-1 w-24 text-right">Length</th>
-              <th className="pb-1 w-40">Shelter class</th>
+              <th className="pb-1 w-40 pl-8">Shelter class</th>
               <th className="pb-1 w-32">Source</th>
               <th className="pb-1 w-24">Confidence</th>
             </tr>
@@ -43,7 +43,7 @@ export function SegmentList({ title, segments }: SegmentListProps) {
               <tr key={i}>
                 <td className="py-2">{i + 1}</td>
                 <td className="py-2 text-right font-mono">{seg.length_m.toFixed(0)} m</td>
-                <td className="py-2">
+                <td className="py-2 pl-8">
                   <span
                     className="inline-block w-3 h-3 rounded-full mr-2"
                     style={{ backgroundColor: SHELTER_COLORS[seg.shelter_class] }}
@@ -55,8 +55,9 @@ export function SegmentList({ title, segments }: SegmentListProps) {
               </tr>
             ))}
             <tr className="py-2 font-semibold border-t border-gray-100 bg-gray-50">
-              <td colSpan={2} className="text-right">Total</td>
-              <td colSpan={3} className="font-mono">{totalM.toFixed(0)} m</td>
+              <td>Total</td>
+              <td className="text-right font-mono">{totalM.toFixed(0)} m</td>
+              <td colSpan={3}></td>
             </tr>
           </tbody>
         </table>

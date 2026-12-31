@@ -153,7 +153,7 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
           ?.setLngLat([ll.lng, ll.lat])
           .setHTML(
             `<div style="min-width:160px">` +
-              `<div style="font-weight:600">${String(props["route"] ?? "")} — ${String(props["shelter_class"])}</div>` +
+              `<div style="font-weight:600">${String(props["route"] ?? "")} · ${String(props["shelter_class"])}</div>` +
               `<div>length: ${Number(props["length_m"] ?? 0).toFixed(0)} m</div>` +
               `<div>source: ${String(props["shelter_source"])}</div>` +
               `<div>confidence: ${String(props["shelter_confidence"])}</div>` +

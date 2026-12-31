@@ -45,11 +45,11 @@ Journey = path through a pedestrian graph.
 
 ## Demo scenario (required for submission)
 
-- **Origin:** downtown Montreal near Lionel-Groulx metro (45.5035, -73.5785)
-- **Destination:** Institut de cancérologie de Montréal — CUSM Guy St.
-  (45.47286, -73.60176). Chosen because it is the flagship oncology destination
-  where routes diverge honestly: the lower-exposure route uses ~1 km of
-  verified indoor corridor (RÉSO overlay + MUHC Vendôme tunnel) at a +11 min
-  cost. Segal JGH, Cedars MUHC Glen and Place-du-Canada remain curated POIs.
+- **Origin:** ~200 m west of Vendôme station (45.47377, -73.60668)
+- **Destination:** Cedars Cancer Centre — MUHC Glen site (45.47424, -73.60107;
+  map pin, verify the real entrance). Short hop where all three routes genuinely
+  differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index
+  472/392/360 at −20.5 °C wind chill. ICM CUSM Guy St. and Segal JGH remain
+  curated POIs in `data/clinics.json`.
 - Show: fastest route, lower-exposure route, balanced route, map with
   shelter-colored segments, time/exposure breakdown, data limitations panel

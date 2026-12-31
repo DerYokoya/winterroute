@@ -7,10 +7,10 @@ import { SegmentList } from "./components/SegmentList";
 import clinics from "./clinics.json";
 
 const DEFAULTS = {
-  origin_lat: 45.5035,
-  origin_lon: -73.5785, // Lionel-Groulx metro
-  dest_lat: 45.47286,
-  dest_lon: -73.60176, // Institut de cancérologie de Montréal (CUSM Guy St.)
+  origin_lat: 45.47377,
+  origin_lon: -73.60668, // ~200 m west of Vendôme station
+  dest_lat: 45.47424,
+  dest_lon: -73.60107, // Cedars Cancer Centre — MUHC Glen site (map pin; verify entrance)
   hours_ahead: 0,
 } as const;
 
@@ -162,7 +162,7 @@ export default function App() {
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
                   <h3 className="text-xs font-semibold text-amber-800 uppercase mb-1">Weather fallback</h3>
                   <p className="text-sm text-amber-700">
-                    Live forecast unavailable — showing sample weather. Figures are illustrative only.
+                    Live forecast unavailable · showing sample weather. Figures are illustrative only.
                   </p>
                 </div>
               )}
@@ -173,7 +173,7 @@ export default function App() {
                   {routes.routes.closed_links && routes.routes.closed_links.length > 0 && (
                     <div className="mt-2 text-xs text-amber-600 font-mono">
                       Curated link(s) outside posted hours → surface fallback:{" "}
-                      {routes.routes.closed_links.map((l) => `${l.u}–${l.v} (${l.schedule})`).join(", ")}
+                      {routes.routes.closed_links.map((l) => `${l.u} → ${l.v} (${l.schedule})`).join(", ")}
                     </div>
                   )}
                   {routes.routes.hours_checked_at && (
@@ -213,7 +213,7 @@ export default function App() {
                   <span className="font-medium">
                     {SHELTER_LABELS[selectedSegment.shelter_class] ?? selectedSegment.shelter_class}
                   </span>
-                  {" — "}
+                  {" · "}
                   {selectedSegment.length_m.toFixed(0)} m · {selectedSegment.shelter_source} ·{" "}
                   {selectedSegment.shelter_confidence}
                 </span>
@@ -233,7 +233,7 @@ export default function App() {
           routeList.map((r) => (
             <SegmentList
               key={r.key}
-              title={`${r.name} route — segment breakdown`}
+              title={`${r.name} route · segment breakdown`}
               segments={r.route.segments}
             />
           ))}
