@@ -86,13 +86,13 @@ three route cards and the shelter-colored map.
 ## What makes it different
 
 Winter Route is the only walking router that treats cold exposure and
-shelter as first-class route costs for a healthcare journey — and it does
-so with deterministic, auditable algorithms instead of an AI black box.
+shelter as first-class route costs for a healthcare journey. It does
+so with deterministic, auditable algorithms.
 
 | Existing approach | What it does | What my project does differently |
 |---|---|---|
 | Google Maps / Apple Maps | Fastest or shortest walking route; no weather, shelter, or exposure modeling | Compares three objectives side by side (fastest, lower-exposure, balanced) using forecast weather and per-segment shelter data |
-| Heat-stress routers (CoolWalks, CoolPaths, CoolPath Tool) | Pedestrian routing that minimizes sun/heat exposure — the entire thermal-routing literature is heat-oriented | Optimizes for the opposite problem: cold severity, wind chill, and indoor shelter during winter journeys; cold-season routing is essentially unstudied |
+| Heat-stress routers (CoolWalks, CoolPaths, CoolPath Tool) | Pedestrian routing that minimizes sun/heat exposure. The entire thermal-routing literature is heat-oriented | Optimizes for the opposite problem: cold severity, wind chill, and indoor shelter during winter journeys; cold-season routing is essentially unstudied |
 | Clinical travel-assistance programs | Human coordination (volunteer drivers, paratransit) with eligibility gaps | Self-serve, instant route comparison any patient or caregiver can run; no eligibility gatekeeping, no appointments needed |
 | General transit planners (STM/Google Transit) | Schedule-based transit itineraries | Walking-first with optional indoor links (curated RÉSO overlay), exposure index, and honest unknown-data labeling |
 

@@ -13,6 +13,28 @@ whether a journey is medically safe.
 See `docs/MILESTONES.md` for what remains (demo polish: live weather
 end-to-end, fallback scenario, explanation text, submission materials).
 
+## Screenshots
+
+![Desktop: lower-exposure route selected, with the map, all three routes and the colored bars visible](screenshots/01-desktop-cover.jpg)
+
+*Desktop: lower-exposure route selected: map, all three routes, and the shelter-colored bars.*
+
+![Phone first screen: menus, map and three route cards together](screenshots/02-phone-first-screen.jpg)
+
+*Phone: menus, map, and the three route cards on one screen.*
+
+![Route comparison playback paused halfway, with the F, B and L walkers apart and different time-outside figures](screenshots/03-comparison-paused.jpg)
+
+*Playback comparison paused mid-route. Walkers apart, time-outside figures differ.*
+
+![Route comparison close-up: the three cards and the color legend](screenshots/04-route-comparison-closeup.jpg)
+
+*Route cards close-up with the shelter color legend.*
+
+![Walk step by step opened, showing plain-language steps and Checked or Estimated labels](screenshots/05-walk-step-by-step.jpg)
+
+*Step-by-step walk view with "Checked"/"Estimated" confidence labels.*
+
 ## Problem
 
 Getting to cancer treatment is itself a health barrier. Transportation
@@ -127,7 +149,7 @@ gcloud run deploy winter-route \
   --min-instances 1        # avoids cold starts on the 61k-edge graph load
 ```
 
-`--source .` builds the image with Cloud Build — no local Docker needed.
+`--source .` builds the image with Cloud Build. No local Docker needed.
 The service URL (e.g. `https://winter-route-xxx.run.app`) serves the
 frontend and API together.
 
