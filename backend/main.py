@@ -21,7 +21,7 @@ CEDARS_GLEN = (45.47424, -73.60107)    # Cedars Cancer Centre, MUHC Glen site (m
                                       # Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure
                                       # index 472/392/360 at -20.5 °C wind chill.
 
-app = FastAPI(title="WinterRoute")
+app = FastAPI(title="Winter Route")
 
 app.add_middleware(
     CORSMiddleware,

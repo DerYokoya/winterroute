@@ -1,8 +1,8 @@
-# WinterRoute
+# Winter Route
 
 > Weather-aware journey planning for oncology patients and caregivers in winter.
 
-WinterRoute compares walking routes to an oncology appointment using travel
+Winter Route compares walking routes to an oncology appointment using travel
 time, outdoor exposure, forecast weather, and shelter along the way. It makes
 winter travel trade-offs visible, but it does **not** predict symptoms or judge
 whether a journey is medically safe.
@@ -10,6 +10,26 @@ whether a journey is medically safe.
 **Status:** built and working: backend + frontend + demo data complete.
 See `docs/MILESTONES.md` for what remains (demo polish: live weather
 end-to-end, fallback scenario, explanation text, submission materials).
+
+## Problem
+
+Getting to cancer treatment is itself a health barrier. Transportation
+problems affect up to one-third of cancer patients and are linked to
+delayed or missed appointments and poorer outcomes (Pringle et al.,
+2024). In a rural Mountain West cohort, 53.6% of patients cancelled or
+rescheduled care because of transport, weather, or scheduling conflicts,
+with drives over 180 minutes "severely impacted by harsh winter weather"
+(Hammersla et al., 2025). Among 31,126 adults with cancer in the NIH All
+of Us cohort, reduced transit access was associated with worse quality
+of life, pain, and fatigue (Ivanson et al., 2026).
+
+Winter Route is for oncology patients and caregivers travelling to
+treatment during Montreal winters, especially people whose treatment
+causes cold sensitivity (e.g. chemotherapy-induced neuropathy). No
+existing routing tool combines cold exposure, shelter, and
+journey-window weather for a treatment trip; the thermal-routing
+literature is entirely heat-oriented (CoolWalks, CoolPaths, CoolPath
+Tool; Patel et al., 2026).
 
 ## Confirmed decisions
 

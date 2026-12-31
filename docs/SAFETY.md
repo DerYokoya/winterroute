@@ -1,6 +1,6 @@
 # Safety & Responsible-Use Boundaries
 
-WinterRoute is a journey-planning prototype. It is **not** a medical device
+Winter Route is a journey-planning prototype. It is **not** a medical device
 and **not** clinical decision support.
 
 ## Must not

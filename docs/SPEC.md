@@ -5,7 +5,7 @@ description; this file is the buildable version.
 
 ## What it does
 
-User enters an origin and a destination (oncology clinic). WinterRoute returns
+User enters an origin and a destination (oncology clinic). Winter Route returns
 2–3 walking route alternatives and compares them on:
 
 - Total journey time (minutes)

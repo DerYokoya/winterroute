@@ -85,7 +85,7 @@ three route cards and the shelter-colored map.
 
 ## What makes it different
 
-WinterRoute is the only walking router that treats cold exposure and
+Winter Route is the only walking router that treats cold exposure and
 shelter as first-class route costs for a healthcare journey — and it does
 so with deterministic, auditable algorithms instead of an AI black box.
 
