@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 import networkx as nx
 
 from . import core, graph, weather
@@ -77,3 +78,10 @@ def get_routes(origin_lat: float = VENDOME_WEST[0], origin_lon: float = VENDOME_
             "disclaimer": "Approximate estimate, not a medical risk assessment. "
                           "Follow your care team's guidance.",
             "attribution": "(c) OpenStreetMap contributors (ODbL); weather by Open-Meteo (CC BY 4.0)"}
+
+
+# Serve the built frontend from the same origin when present (single-service
+# deploy). Mounted last so /routes and /config keep priority.
+DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+if DIST.is_dir():
+    app.mount("/", StaticFiles(directory=DIST, html=True), name="static")

@@ -107,20 +107,37 @@ only appears over HTTPS or on localhost.
 
 ## Deploy
 
-The app is two processes: a static Vite build (`frontend/dist`) and a
-single FastAPI/uvicorn process serving `/routes` and `/config`. There is
-no database: the pedestrian graph is a static file loaded into memory at
-startup. Deployable as-is on any container host or VPS:
+The `Dockerfile` builds one container that serves both the static Vite
+build (`frontend/dist`, via FastAPI `StaticFiles`) and the API
+(`/routes`, `/config`) from a single origin. No `VITE_API_BASE` needed.
+There is no database: the pedestrian graph is a static file loaded into
+memory at startup.
+
+### Cloud Run (recommended)
 
 ```bash
-cd frontend && npm run build     # produces frontend/dist
-uvicorn backend.main:app --host 0.0.0.0 --port 8000
-# serve frontend/dist with any static file server (nginx, vite preview, etc.)
+gcloud auth login
+gcloud config set project PROJECT_ID
+gcloud run deploy winter-route \
+  --source . \
+  --region northamerica-northeast1 \
+  --allow-unauthenticated \
+  --min-instances 1        # avoids cold starts on the 61k-edge graph load
+```
+
+`--source .` builds the image with Cloud Build — no local Docker needed.
+The service URL (e.g. `https://winter-route-xxx.run.app`) serves the
+frontend and API together.
+
+### Any container host / VPS
+
+```bash
+docker build -t winter-route .
+docker run -p 8080:8000 winter-route   # PORT env var is honoured
 ```
 
 Operating costs are near zero: no AI/LLM inference, no paid APIs
-(Open-Meteo is free, no key), no database hosting. Set `VITE_API_BASE` to
-the deployed backend URL at build time and tighten CORS
+(Open-Meteo is free, no key), no database hosting. Tighten CORS
 (`allow_origins`) before any public deploy.
 
 ## Data
