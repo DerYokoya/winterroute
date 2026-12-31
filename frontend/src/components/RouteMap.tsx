@@ -2,7 +2,7 @@ import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildPlaybackRoute, samplePlayback } from "./routePlayback";
+import { buildPlaybackRoute, playbackTrail, samplePlayback } from "./routePlayback";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -60,6 +60,7 @@ const CASING_LAYER_ID = "winterroute-route-casing";
 const LINE_LAYER_ID = "winterroute-segment-lines";
 const ARROW_LAYER_ID = "winterroute-arrows";
 const PLAYBACK_GLOW_SOURCE = "winterroute-playback-glow";
+const PLAYBACK_TRAIL_SOURCE = "winterroute-playback-trails";
 
 // Reuse the vector tiles and labels from the basemap, with a navigation palette.
 const darkNavigationStyle: NonNullable<maplibregl.MapOptions["transformStyle"]> = (_, style) => {
@@ -149,6 +150,9 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
   const [progress, setProgress] = useState(0);
   const progressRef = useRef(0);
   const playbackMarkersRef = useRef<Record<string, maplibregl.Marker>>({});
+  const cameraRef = useRef<{
+    center: [number, number]; zoom: number; bearing: number; pitch: number;
+  } | null>(null);
   const originLon = origin?.lon;
   const originLat = origin?.lat;
   const playbackRoutes = useMemo(() => Object.keys(ROUTE_COLORS)
@@ -190,17 +194,55 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapReady) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (playbackState === "playing" && !cameraRef.current && playbackRoutes.length && !reducedMotion) {
+      const center = map.getCenter();
+      const original = {
+        center: [center.lng, center.lat] as [number, number],
+        zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch(),
+      };
+      cameraRef.current = original;
+      const midpoint = playbackRoutes.map((route) => samplePlayback(route, playbackMinutes / 2).position);
+      const centroid = midpoint.reduce<[number, number]>(
+        (sum, point) => [sum[0] + point[0] / midpoint.length, sum[1] + point[1] / midpoint.length], [0, 0],
+      );
+      map.easeTo({
+        center: [
+          center.lng + (centroid[0] - center.lng) * 0.2,
+          center.lat + (centroid[1] - center.lat) * 0.2,
+        ],
+        zoom: original.zoom + 0.15, duration: 900,
+      });
+    } else if ((playbackState === "finished" || playbackState === "idle") && cameraRef.current) {
+      map.easeTo({ ...cameraRef.current, duration: reducedMotion ? 0 : 900 });
+      cameraRef.current = null;
+    }
+  }, [playbackState, playbackRoutes, playbackMinutes, mapReady]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
     const markers = playbackMarkersRef.current;
     const glow = map.getSource(PLAYBACK_GLOW_SOURCE) as maplibregl.GeoJSONSource | undefined;
+    const trail = map.getSource(PLAYBACK_TRAIL_SOURCE) as maplibregl.GeoJSONSource | undefined;
     if (playbackState === "idle") {
       Object.values(markers).forEach((marker) => marker.remove());
       playbackMarkersRef.current = {};
       glow?.setData({ type: "FeatureCollection", features: [] });
+      trail?.setData({ type: "FeatureCollection", features: [] });
       return;
     }
     const glowFeatures: RouteFeature[] = [];
+    const trailFeatures: RouteFeature[] = [];
     playbackRoutes.forEach((route) => {
       const sample = samplePlayback(route, progress * playbackMinutes);
+      playbackTrail(route, progress * playbackMinutes).forEach((piece) => {
+        trailFeatures.push({
+          type: "Feature",
+          properties: { route: route.name, opacity: piece.opacity },
+          geometry: { type: "LineString", coordinates: piece.coords },
+        });
+      });
       if (!sample.arrived) {
         glowFeatures.push({
           type: "Feature",
@@ -212,17 +254,29 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
       if (!marker) {
         const el = document.createElement("div");
         el.className = "playback-marker";
+        el.innerHTML = '<span class="navigation-marker__pawn" aria-hidden="true"></span>';
         el.style.setProperty("--route-color", ROUTE_COLORS[route.name]);
         el.setAttribute("aria-label", `${ROUTE_LABELS[route.name]} traveler`);
-        const offset: [number, number] = [route.name === "fastest" ? -17 : route.name === "balanced" ? 0 : 17, 0];
-        marker = new maplibregl.Marker({ element: el, anchor: "center", offset })
+        marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
           .setLngLat(sample.position).addTo(map);
         markers[route.name] = marker;
       }
       marker.setLngLat(sample.position);
-      marker.getElement().dataset.shelter = sample.shelter;
+      const el = marker.getElement();
+      const arrived = el.dataset.arrived === "true";
+      if (arrived !== sample.arrived) {
+        el.innerHTML = sample.arrived
+          ? '<span class="playback-marker__check" aria-hidden="true">✓</span>'
+          : '<span class="navigation-marker__pawn" aria-hidden="true"></span>';
+      }
+      el.dataset.arrived = String(sample.arrived);
+      el.dataset.shelter = sample.shelter;
+      el.setAttribute("aria-label", `${ROUTE_LABELS[route.name]} traveler${sample.arrived ? ", arrived" : ""}`);
+      const side = route.name === "fastest" ? -1 : route.name === "balanced" ? 0 : 1;
+      marker.setOffset(sample.arrived ? [side * 32, side === 0 ? 18 : -8] : [side * 20, side * 3]);
     });
     glow?.setData({ type: "FeatureCollection", features: glowFeatures });
+    trail?.setData({ type: "FeatureCollection", features: trailFeatures });
   }, [progress, playbackState, playbackRoutes, playbackMinutes, mapReady]);
 
   useEffect(() => {
@@ -309,6 +363,21 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
             "balanced", ROUTE_COLORS.balanced, "lower_exposure", ROUTE_COLORS.lower_exposure, "#9ca3af"],
           "line-width": 6,
           "line-opacity": 0.98,
+        },
+      });
+      map.addSource(PLAYBACK_TRAIL_SOURCE, {
+        type: "geojson", data: { type: "FeatureCollection", features: [] },
+      });
+      map.addLayer({
+        id: "winterroute-playback-trail-layer",
+        type: "line",
+        source: PLAYBACK_TRAIL_SOURCE,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": ["match", ["get", "route"], "fastest", ROUTE_COLORS.fastest,
+            "balanced", ROUTE_COLORS.balanced, ROUTE_COLORS.lower_exposure],
+          "line-width": 9,
+          "line-opacity": ["get", "opacity"],
         },
       });
       if (!map.hasImage("route-chevron")) {
@@ -607,7 +676,10 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
                       <strong>{ROUTE_LABELS[route.name]}</strong>
                       <span>{sample.arrived ? `Arrived · ${route.minutes.toFixed(1)} min` :
                         `Walking · ${(progress * playbackMinutes).toFixed(1)} min`}</span>
-                      <span>Equivalent exposure ≈ {sample.exposedMinutes.toFixed(1)} min</span>
+                      <span>Equivalent exposure <strong key={sample.shelter}
+                        className={sample.shelter === "indoor" && !sample.arrived ? "playback-exposure--indoor" : undefined}>
+                        ≈ {sample.exposedMinutes.toFixed(1)} min
+                      </strong></span>
                       <span className={`playback-panel__shelter playback-panel__shelter--${sample.shelter}`}>
                         {sample.arrived ? "Destination reached" : shelterLabel[sample.shelter] ?? "Unclassified"}
                       </span>

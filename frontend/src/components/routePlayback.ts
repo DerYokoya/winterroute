@@ -87,3 +87,45 @@ export function samplePlayback(route: PlaybackRoute, minutes: number) {
     arrived: progress >= 1,
   };
 }
+
+function sliceStep(step: PlaybackStep, from: number, to: number): Coordinate[] {
+  const lengths = step.distances;
+  const total = lengths[lengths.length - 1];
+  const pointAt = (target: number): Coordinate => {
+    let i = 1;
+    while (i < lengths.length - 1 && lengths[i] < target) i++;
+    const span = lengths[i] - lengths[i - 1];
+    const fraction = span > 0 ? (target - lengths[i - 1]) / span : 0;
+    const a = step.coords[i - 1];
+    const b = step.coords[i];
+    return [a[0] + (b[0] - a[0]) * fraction, a[1] + (b[1] - a[1]) * fraction];
+  };
+  const start = from * total;
+  const end = to * total;
+  return [
+    pointAt(start),
+    ...step.coords.filter((_, i) => lengths[i] > start && lengths[i] < end),
+    pointAt(end),
+  ];
+}
+
+// Opacity bands work with ordinary GeoJSON lines and preserve separate route edges.
+export function playbackTrail(route: PlaybackRoute, minutes: number) {
+  const progress = Math.min(1, Math.max(0, minutes / route.minutes));
+  const pieces: { coords: Coordinate[]; opacity: number }[] = [];
+  if (!progress) return pieces;
+  for (const step of route.steps) {
+    if (step.end <= step.start) continue;
+    for (let band = 0; band < 5; band++) {
+      const start = Math.max(step.start, progress * band / 5);
+      const end = Math.min(step.end, progress * (band + 1) / 5);
+      if (end <= start) continue;
+      const span = step.end - step.start;
+      pieces.push({
+        coords: sliceStep(step, (start - step.start) / span, (end - step.start) / span),
+        opacity: 0.12 + band * 0.14,
+      });
+    }
+  }
+  return pieces;
+}

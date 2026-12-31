@@ -105,17 +105,38 @@ body {
 }
 
 .playback-marker {
-  width: 20px;
-  height: 20px;
-  border: 3px solid white;
-  border-radius: 50%;
-  background: var(--route-color);
-  box-shadow: 0 0 0 3px var(--route-color), 0 2px 8px #000a;
+  width: 30px;
+  height: 46px;
   z-index: 3;
 }
-.playback-marker[data-shelter="exposed"] { box-shadow: 0 0 0 3px var(--route-color), 0 0 18px 7px #ff383eaa; }
-.playback-marker[data-shelter="indoor"] { box-shadow: 0 0 0 3px var(--route-color), 0 0 18px 7px #38bdf8aa; }
-.playback-marker[data-shelter="partial"] { box-shadow: 0 0 0 3px var(--route-color), 0 0 16px 5px #fbbf24aa; }
+.playback-marker .navigation-marker__pawn {
+  background: radial-gradient(ellipse at 35% 25%, #fff9,
+    var(--route-color) 42%, color-mix(in srgb, var(--route-color), #000 45%) 90%);
+  border: 1px solid color-mix(in srgb, var(--route-color), white 35%);
+}
+.playback-marker .navigation-marker__pawn::before {
+  background: radial-gradient(circle at 32% 25%, #fffc,
+    var(--route-color) 40%, color-mix(in srgb, var(--route-color), #000 45%) 90%);
+}
+.playback-marker[data-shelter="exposed"] .navigation-marker__pawn { box-shadow: 0 0 18px 6px #ff383eaa; }
+.playback-marker[data-shelter="indoor"] .navigation-marker__pawn { box-shadow: 0 0 18px 6px #38bdf8aa; }
+.playback-marker[data-shelter="partial"] .navigation-marker__pawn { box-shadow: 0 0 16px 5px #fbbf24aa; }
+.playback-marker__check {
+  position: absolute;
+  bottom: 0;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--route-color);
+  color: white;
+  font: bold 17px system-ui;
+  opacity: 0.65;
+  box-shadow: 0 2px 5px #0008;
+}
 
 .playback-panel {
   margin-top: 12px;
@@ -165,3 +186,14 @@ body {
 .playback-panel__shelter--indoor { color: #075985; background: #e0f2fe; }
 .playback-panel__shelter--partial { color: #92400e; background: #fef3c7; }
 .playback-panel__note { margin-top: 9px; }
+.playback-exposure--indoor {
+  display: inline-block;
+  animation: indoor-exposure 700ms ease-out;
+}
+@keyframes indoor-exposure {
+  0%, 100% { color: #172033; transform: scale(1); }
+  40% { color: #0369a1; transform: scale(1.13); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playback-exposure--indoor { animation: none; color: #0369a1; }
+}
