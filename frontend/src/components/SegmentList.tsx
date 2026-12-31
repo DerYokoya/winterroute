@@ -54,7 +54,7 @@ export function SegmentList({ title, segments }: SegmentListProps) {
                 <td className="py-2">{confidenceBadge(seg.shelter_confidence)}</td>
               </tr>
             ))}
-            <tr className="py-2 font-semibold border-t border-gray-100 bg-gray-50">
+            <tr className="py-2 font-semibold border-t border-gray-100">
               <td>Total</td>
               <td className="text-right font-mono">{totalM.toFixed(0)} m</td>
               <td colSpan={3}></td>

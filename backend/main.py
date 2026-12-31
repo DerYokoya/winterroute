@@ -45,6 +45,17 @@ def load():
     return G, overrides
 
 
+@app.get("/config")
+def get_config():
+    return {
+        "use_reso_overlay": graph.USE_RESO_OVERLAY,
+        "walking_speed_m_s": core.SPEED_M_S,
+        "max_detour_ratio": core.MAX_DETOUR,
+        "shelter_multipliers": core.MULTIPLIER,
+        "default_hours_rule": core.DEFAULT_HOURS_RULE,
+    }
+
+
 @app.get("/routes")
 def get_routes(origin_lat: float = VENDOME_WEST[0], origin_lon: float = VENDOME_WEST[1],
                dest_lat: float = CEDARS_GLEN[0], dest_lon: float = CEDARS_GLEN[1],
