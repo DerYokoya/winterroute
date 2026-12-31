@@ -46,23 +46,40 @@ It's useful for:
 
 ## What it does
 
-**In one line:** [Describe your project in one compelling sentence.]
+Winter Route is a weather-aware walking router that shows oncology patients and caregivers exactly how much cold exposure each route to a winter appointment involves, comparing fastest, lowest-exposure, and balanced options with honest shelter data.
 
-[Live app](URL) · [2-minute demo](URL) · [Repository](URL)
+[Live app](URL) · [2-minute demo](URL) · [Repository](https://github.com/DerYokoya/winterroute)
 
 **Proposed solution.**
 
-1. **[Feature 1].** [What it does and why it matters.]
-2. **[Feature 2].** [What it does and why it matters.]
-3. **[Feature 3].** [What it does and why it matters.]
-4. **[Feature 4].** [Optional.]
-5. **[Feature 5].** [Optional.]
+1. **Three route objectives, side by side.** Every query returns fastest,
+   lower-exposure, and balanced walking routes so patients see the real
+   trade-off (e.g., +1 minute indoors vs. -112 exposure index) instead
+   of a single hidden "best" answer.
+
+2. **Exposure index with honest uncertainty.** A configurable metric
+   (`time × cold-severity × shelter`) estimates outdoor cold exposure per
+   route, labels itself an estimate rather than a medical risk score, and
+   reports unclassified shelter time separately instead of guessing.
+
+3. **Shelter-aware routing on real data.** Routes are computed on the
+   actual OSM pedestrian graph, enhanced with hand-curated sheltered
+   segments (building passages, the Vendôme–Glen tunnel) and a curated
+   RÉSO indoor overlay with verified/inferred/unknown badges on every
+   segment so users know what to trust.
+
+4. **Winter-aware details that matter.** Journey-window weather (not
+   "right now"), tunnel opening-hours gating with automatic surface-street
+   fallback, and per-segment breakdowns explaining *why* routes differ.
 
 **Intended impact.**
 
-[Describe the measurable or expected benefits for your target users. Distinguish projected impact from experimentally demonstrated results.]
+To help patients and caregivers choose routes that reduce cold exposure on trips to treatment, e.g., on the demo corridor the lower-exposure route cuts the exposure index ~24% (472 → 360) and adds 228 m of indoor travel versus 0 m on the fastest
+route.
 
-**Quick path to try it:** [Step 1] → [Step 2] → [Step 3] → [Result].
+**Quick path to try it:** Open [LINK] → click "Compare
+routes" (defaults to the Vendôme → Cedars Glen demo trip) → compare the
+three route cards and the shelter-colored map.
 
 ---
 
