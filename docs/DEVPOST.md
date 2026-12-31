@@ -48,7 +48,7 @@ It's useful for:
 
 Winter Route is a weather-aware walking router that shows oncology patients and caregivers exactly how much cold exposure each route to a winter appointment involves, comparing fastest, lowest-exposure, and balanced options with honest shelter data.
 
-[Live app](URL) · [2-minute demo](URL) · [Repository](https://github.com/DerYokoya/winterroute)
+[Live app](https://winter-route-262071069527.northamerica-northeast1.run.app) · [2-minute demo](URL) · [Repository](https://github.com/DerYokoya/winterroute)
 
 **Proposed solution.**
 
@@ -77,7 +77,7 @@ Winter Route is a weather-aware walking router that shows oncology patients and 
 To help patients and caregivers choose routes that reduce cold exposure on trips to treatment, e.g., on the demo corridor the lower-exposure route cuts the exposure index ~24% (472 → 360) and adds 228 m of indoor travel versus 0 m on the fastest
 route.
 
-**Quick path to try it:** Open [LINK] → click "Compare
+**Quick path to try it:** Open [the Website](https://winter-route-262071069527.northamerica-northeast1.run.app) → click "Compare
 routes" (defaults to the Vendôme → Cedars Glen demo trip) → compare the
 three route cards and the shelter-colored map.
 
@@ -89,7 +89,7 @@ Winter Route is the only walking router that treats cold exposure and
 shelter as first-class route costs for a healthcare journey — and it does
 so with deterministic, auditable algorithms instead of an AI black box.
 
-| Existing approach | What it does | What our project does differently |
+| Existing approach | What it does | What my project does differently |
 |---|---|---|
 | Google Maps / Apple Maps | Fastest or shortest walking route; no weather, shelter, or exposure modeling | Compares three objectives side by side (fastest, lower-exposure, balanced) using forecast weather and per-segment shelter data |
 | Heat-stress routers (CoolWalks, CoolPaths, CoolPath Tool) | Pedestrian routing that minimizes sun/heat exposure — the entire thermal-routing literature is heat-oriented | Optimizes for the opposite problem: cold severity, wind chill, and indoor shelter during winter journeys; cold-season routing is essentially unstudied |

@@ -2,6 +2,8 @@
 
 > Weather-aware journey planning for oncology patients and caregivers in winter.
 
+**Live demo:** https://winter-route-262071069527.northamerica-northeast1.run.app
+
 Winter Route compares walking routes to an oncology appointment using travel
 time, outdoor exposure, forecast weather, and shelter along the way. It makes
 winter travel trade-offs visible, but it does **not** predict symptoms or judge
