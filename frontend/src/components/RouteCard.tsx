@@ -38,12 +38,12 @@ export function RouteCard({ name, route }: RouteCardProps) {
         </div>
       </div>
       {route.explanation && (
-        <div className="mt-3 text-sm text-gray-700 bg-gray-50 rounded p-3 border border-gray-100">
+        <div className="mt-3 text-sm text-gray-700 rounded p-3">
           {route.explanation}
         </div>
       )}
       {route.unclassified_time_min > 0 && (
-        <div className="mt-3 flex items-center gap-2 text-xs text-amber-600 bg-amber-50 rounded px-2 py-1 border border-amber-100">
+        <div className="mt-3 flex items-center gap-2 text-xs text-amber-600 rounded px-2 py-1">
           <span role="img" aria-label="unclassified">⚠️</span>
           {route.unclassified_time_min.toFixed(1)} min of route unclassified · shelter unknown
         </div>

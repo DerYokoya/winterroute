@@ -1,7 +1,8 @@
 import * as maplibregl from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { buildPlaybackRoute, samplePlayback } from "./routePlayback";
 
 maplibregl.setWorkerUrl(workerUrl);
 
@@ -33,8 +34,8 @@ const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 
 const ROUTE_COLORS: Record<string, string> = {
   fastest: "#ff383e",
-  balanced: "#a78bfa",
-  lower_exposure: "#2dd4bf",
+  balanced: "#9d5d9a",
+  lower_exposure: "#3b82f6",
 };
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -58,6 +59,7 @@ const SOURCE_ID = "winterroute-segments";
 const CASING_LAYER_ID = "winterroute-route-casing";
 const LINE_LAYER_ID = "winterroute-segment-lines";
 const ARROW_LAYER_ID = "winterroute-arrows";
+const PLAYBACK_GLOW_SOURCE = "winterroute-playback-glow";
 
 // Reuse the vector tiles and labels from the basemap, with a navigation palette.
 const darkNavigationStyle: NonNullable<maplibregl.MapOptions["transformStyle"]> = (_, style) => {
@@ -143,6 +145,104 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
   const onSegmentClickRef = useRef(onSegmentClick);
   const [hiddenRoutes, setHiddenRoutes] = useState<Record<string, boolean>>({});
   const [mapReady, setMapReady] = useState(false);
+  const [playbackState, setPlaybackState] = useState<"idle" | "playing" | "paused" | "finished">("idle");
+  const [progress, setProgress] = useState(0);
+  const progressRef = useRef(0);
+  const playbackMarkersRef = useRef<Record<string, maplibregl.Marker>>({});
+  const originLon = origin?.lon;
+  const originLat = origin?.lat;
+  const playbackRoutes = useMemo(() => Object.keys(ROUTE_COLORS)
+    .filter((name) => !hiddenRoutes[name])
+    .map((name) => buildPlaybackRoute(name, routes[name],
+      originLon !== undefined && originLat !== undefined ? [originLon, originLat] : undefined))
+    .filter((route) => route !== null), [routes, hiddenRoutes, originLon, originLat]);
+  const playbackMinutes = Math.max(0, ...playbackRoutes.map((route) => route.minutes));
+
+  useEffect(() => {
+    // A changed route set invalidates the running animation and its clock.
+    progressRef.current = 0;
+    // oxlint-disable-next-line react/set-state-in-effect
+    setProgress(0);
+    setPlaybackState("idle");
+  }, [playbackRoutes]);
+
+  useEffect(() => {
+    if (playbackState !== "playing") return;
+    const initialProgress = progressRef.current;
+    let frame = 0;
+    let started: number | undefined;
+    let lastUpdate = 0;
+    const tick = (now: number) => {
+      if (started === undefined) started = now;
+      const next = Math.min(1, initialProgress + (now - started) / 12000);
+      if (now - lastUpdate >= 33 || next === 1) {
+        progressRef.current = next;
+        setProgress(next);
+        lastUpdate = now;
+      }
+      if (next < 1) frame = requestAnimationFrame(tick);
+      else setPlaybackState("finished");
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [playbackState]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const markers = playbackMarkersRef.current;
+    const glow = map.getSource(PLAYBACK_GLOW_SOURCE) as maplibregl.GeoJSONSource | undefined;
+    if (playbackState === "idle") {
+      Object.values(markers).forEach((marker) => marker.remove());
+      playbackMarkersRef.current = {};
+      glow?.setData({ type: "FeatureCollection", features: [] });
+      return;
+    }
+    const glowFeatures: RouteFeature[] = [];
+    playbackRoutes.forEach((route) => {
+      const sample = samplePlayback(route, progress * playbackMinutes);
+      if (!sample.arrived) {
+        glowFeatures.push({
+          type: "Feature",
+          properties: { shelter: sample.shelter },
+          geometry: { type: "LineString", coordinates: sample.coords },
+        });
+      }
+      let marker = markers[route.name];
+      if (!marker) {
+        const el = document.createElement("div");
+        el.className = "playback-marker";
+        el.style.setProperty("--route-color", ROUTE_COLORS[route.name]);
+        el.setAttribute("aria-label", `${ROUTE_LABELS[route.name]} traveler`);
+        const offset: [number, number] = [route.name === "fastest" ? -17 : route.name === "balanced" ? 0 : 17, 0];
+        marker = new maplibregl.Marker({ element: el, anchor: "center", offset })
+          .setLngLat(sample.position).addTo(map);
+        markers[route.name] = marker;
+      }
+      marker.setLngLat(sample.position);
+      marker.getElement().dataset.shelter = sample.shelter;
+    });
+    glow?.setData({ type: "FeatureCollection", features: glowFeatures });
+  }, [progress, playbackState, playbackRoutes, playbackMinutes, mapReady]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(playbackMarkersRef.current).forEach((marker) => marker.remove());
+      playbackMarkersRef.current = {};
+    };
+  }, [playbackRoutes]);
+
+  const togglePlayback = () => {
+    if (playbackState === "playing") {
+      setPlaybackState("paused");
+    } else {
+      if (playbackState === "finished") {
+        progressRef.current = 0;
+        setProgress(0);
+      }
+      setPlaybackState("playing");
+    }
+  };
   const markersRef = useRef<{
     origin?: maplibregl.Marker;
     destination?: maplibregl.Marker;
@@ -161,6 +261,22 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
 
     if (!map.getSource(SOURCE_ID)) {
       map.addSource(SOURCE_ID, { type: "geojson", data: geojson });
+      map.addSource(PLAYBACK_GLOW_SOURCE, {
+        type: "geojson", data: { type: "FeatureCollection", features: [] },
+      });
+      map.addLayer({
+        id: "winterroute-playback-glow-layer",
+        type: "line",
+        source: PLAYBACK_GLOW_SOURCE,
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": ["match", ["get", "shelter"], "exposed", "#ff383e",
+            "partial", "#fbbf24", "indoor", "#38bdf8", "#94a3b8"],
+          "line-width": 20,
+          "line-blur": 9,
+          "line-opacity": 0.8,
+        },
+      });
       // A soft casing keeps routes legible over the dark 3D buildings.
       map.addLayer({
         id: CASING_LAYER_ID,
@@ -436,8 +552,8 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
       </div>
       <div className="navigation-map">
         <div ref={containerRef} className="navigation-map__canvas" />
-        {primaryRoute && (
-          <div className="navigation-map__summary">
+        {primaryRoute && playbackState === "idle" && (
+          <div className="navigation-map__summary" style={{ background: ROUTE_COLORS[primaryRoute], borderColor: ROUTE_COLORS[primaryRoute] }}>
             <span className="navigation-map__direction" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M12 3 4 21l8-5 8 5z" fill="currentColor" /></svg>
             </span>
@@ -448,6 +564,62 @@ export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: 
           </div>
         )}
       </div>
+      {playbackRoutes.length > 0 && (
+        <section className="playback-panel" aria-label="Animated route comparison">
+          <div className="playback-panel__header">
+            <div>
+              <h3>Route comparison</h3>
+              <p>Watch travel time and exposed distance play out together.</p>
+            </div>
+            <div className="playback-panel__controls">
+              <button type="button" className="playback-panel__play" onClick={togglePlayback}>
+                {playbackState === "playing" ? "Pause" : playbackState === "paused" ? "Resume" :
+                  playbackState === "finished" ? "Replay" : "Play comparison"}
+              </button>
+              {playbackState !== "idle" && (
+                <button type="button" className="playback-panel__reset" onClick={() => {
+                  progressRef.current = 0;
+                  setProgress(0);
+                  setPlaybackState("idle");
+                }}>Reset</button>
+              )}
+            </div>
+          </div>
+          {playbackState !== "idle" && (
+            <>
+              <div className="playback-panel__clock">
+                <span>{playbackState === "finished" ? "Comparison complete" : "Simulated time"}</span>
+                <strong>{(progress * playbackMinutes).toFixed(1)} min</strong>
+              </div>
+              <div className="playback-panel__track" role="progressbar" aria-label="Comparison progress"
+                aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress * 100)}>
+                <div style={{ width: `${progress * 100}%` }} />
+              </div>
+              <div className="playback-panel__cards">
+                {playbackRoutes.map((route) => {
+                  const sample = samplePlayback(route, progress * playbackMinutes);
+                  const shelterLabel: Record<string, string> = {
+                    exposed: "Exposed", partial: "Partially sheltered", indoor: "Indoor", unknown: "Unclassified",
+                  };
+                  return (
+                    <div key={route.name} className="playback-panel__card"
+                      style={{ borderTopColor: ROUTE_COLORS[route.name] }}>
+                      <strong>{ROUTE_LABELS[route.name]}</strong>
+                      <span>{sample.arrived ? `Arrived · ${route.minutes.toFixed(1)} min` :
+                        `Walking · ${(progress * playbackMinutes).toFixed(1)} min`}</span>
+                      <span>Equivalent exposure ≈ {sample.exposedMinutes.toFixed(1)} min</span>
+                      <span className={`playback-panel__shelter playback-panel__shelter--${sample.shelter}`}>
+                        {sample.arrived ? "Destination reached" : shelterLabel[sample.shelter] ?? "Unclassified"}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="playback-panel__note">Equivalent exposure counts partial shelter at 50% and unclassified sections at 100%.</p>
+            </>
+          )}
+        </section>
+      )}
     </div>
   );
 }

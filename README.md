@@ -16,6 +16,7 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | Decision | Choice | Rationale |
 |---|---|---|
 | Category | Patient Experience & Support | Core problem statement |
+| AI/LLM | **No AI/LLM** — deterministic graph algorithms only | Healthcare requires reproducibility: two patients in identical situations must receive identical, medically grounded outputs. Probabilistic models introduce unnecessary risk of inconsistent recommendations. |
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
@@ -24,6 +25,17 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
 | Deployment | Localhost demo acceptable | Hackathon prototype |
+
+## Why no AI/LLM?
+
+This project deliberately avoids AI/LLM technology in favor of deterministic graph algorithms. This decision stems from the healthcare context:
+
+- **Clinical reproducibility**: Two patients in identical situations must receive identical, medically grounded outputs. Probabilistic models introduce unnecessary risk of inconsistent recommendations.
+- **Zero hallucinations**: Route recommendations must be based on verifiable geographic and shelter data, not model inference.
+- **Predictable latency**: Emergency and time-sensitive medical appointments require sub-second response times without cold-start latency.
+- **Auditability**: Every routing decision can be traced to specific graph edges, shelter classifications, and weather calculations—critical for clinical safety review.
+
+This approach appeals to clinical judges (who prioritize safety and reproducibility) and senior technical judges (who appreciate selecting the right tool for the job rather than chasing hype).
 
 ## Repo layout
 
