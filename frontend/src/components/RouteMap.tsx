@@ -1,7 +1,10 @@
 import * as maplibregl from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useRef, useState } from "react";
 import { SHELTER_COLORS } from "../api";
+
+maplibregl.setWorkerUrl(workerUrl);
 
 interface Segment {
   coords: [number, number][];
@@ -11,10 +14,18 @@ interface Segment {
   shelter_confidence: string;
 }
 
+interface LatLon {
+  lat: number;
+  lon: number;
+}
+
 interface RouteMapProps {
   // `routes` also carries non-route fields (hours_note, closed_links, ...);
   // only entries with a `segments` array are actual routes.
   routes: Record<string, unknown>;
+  origin?: LatLon | null;
+  destination?: LatLon | null;
+  pois?: Array<LatLon & { name?: string }>;
   onSegmentClick?: (segment: Segment) => void;
 }
 
@@ -56,7 +67,18 @@ function isRoute(value: unknown): value is { segments: Segment[] } {
   );
 }
 
-export function RouteMap({ routes, onSegmentClick }: RouteMapProps) {
+function badgeElement(label: string, background: string, size = 26): HTMLElement {
+  const el = document.createElement("div");
+  el.textContent = label;
+  el.style.cssText =
+    `width:${size}px;height:${size}px;border-radius:50%;background:${background};` +
+    `border:2px solid #fff;color:#fff;font:bold ${size * 0.5}px system-ui;` +
+    `display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.4);` +
+    `cursor:pointer;`;
+  return el;
+}
+
+export function RouteMap({ routes, origin, destination, pois, onSegmentClick }: RouteMapProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const popupRef = useRef<maplibregl.Popup | null>(null);
@@ -64,6 +86,13 @@ export function RouteMap({ routes, onSegmentClick }: RouteMapProps) {
   const geojsonRef = useRef<RouteFeatureCollection | null>(null);
   const onSegmentClickRef = useRef(onSegmentClick);
   const [hiddenRoutes, setHiddenRoutes] = useState<Record<string, boolean>>({});
+  const [mapReady, setMapReady] = useState(false);
+  const markersRef = useRef<{
+    origin?: maplibregl.Marker;
+    destination?: maplibregl.Marker;
+    pois: maplibregl.Marker[];
+  }>({ pois: [] });
+  const pointsRef = useRef<[number, number][]>([]);
 
   useEffect(() => {
     onSegmentClickRef.current = onSegmentClick;
@@ -149,7 +178,7 @@ export function RouteMap({ routes, onSegmentClick }: RouteMapProps) {
       (map.getSource(SOURCE_ID) as maplibregl.GeoJSONSource).setData(geojson);
     }
 
-    const coords: [number, number][] = [];
+    const coords: [number, number][] = [...pointsRef.current];
     geojson.features.forEach((f: RouteFeature) => {
       f.geometry.coordinates.forEach((c: [number, number]) => coords.push(c));
     });
@@ -175,13 +204,19 @@ export function RouteMap({ routes, onSegmentClick }: RouteMapProps) {
     });
     map.on("load", () => {
       styleLoadedRef.current = true;
+      setMapReady(true);
       renderData();
     });
     return () => {
       popupRef.current?.remove();
+      markersRef.current.origin?.remove();
+      markersRef.current.destination?.remove();
+      markersRef.current.pois.forEach((m) => m.remove());
+      markersRef.current = { pois: [] };
       map.remove();
       mapRef.current = null;
       styleLoadedRef.current = false;
+      setMapReady(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -209,6 +244,53 @@ export function RouteMap({ routes, onSegmentClick }: RouteMapProps) {
     renderData();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [routes, hiddenRoutes]);
+
+  // Origin / destination / POI markers follow the form coordinates.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    const markers = markersRef.current;
+
+    const upsert = (
+      key: "origin" | "destination",
+      ll: LatLon | null | undefined,
+      label: string,
+      color: string,
+    ) => {
+      if (!ll) {
+        markers[key]?.remove();
+        markers[key] = undefined;
+        return;
+      }
+      if (markers[key]) {
+        markers[key]!.setLngLat([ll.lon, ll.lat]);
+      } else {
+        markers[key] = new maplibregl.Marker({
+          element: badgeElement(label, color),
+        })
+          .setLngLat([ll.lon, ll.lat])
+          .addTo(map);
+      }
+    };
+    upsert("origin", origin, "A", "#16a34a");
+    upsert("destination", destination, "B", "#dc2626");
+    pointsRef.current = [origin, destination]
+      .filter((p): p is LatLon => !!p)
+      .map((p) => [p.lon, p.lat]);
+
+    markers.pois.forEach((m) => m.remove());
+    markers.pois = (pois ?? []).map(
+      (p) =>
+        new maplibregl.Marker({
+          element: badgeElement("✚", "#4b5563", 18),
+        })
+          .setLngLat([p.lon, p.lat])
+          .setPopup(
+            new maplibregl.Popup({ closeButton: true }).setText(p.name ?? "Clinic"),
+          )
+          .addTo(map),
+    );
+  }, [origin, destination, pois, mapReady]);
 
   return (
     <div>

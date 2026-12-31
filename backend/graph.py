@@ -83,9 +83,11 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
         span = core.distance_m(nu["y"], nu["x"], nv["y"], nv["x"])
         # An indoor path can be shorter than the surface route but never
         # shorter than the straight-line distance between its endpoints.
-        # Edges violating that are georeferencing errors and would act as
+        # Edges violating that (beyond a 10% tolerance for the approximated
+        # lengths/coords in the overlay) are georeferencing errors — e.g. the
+        # "verified" edges logging 69 m across a 130 m gap — and would act as
         # impossible shortcuts.
-        if length < 0.5 * span:
+        if length < 0.9 * span:
             continue
 
         attrs = {

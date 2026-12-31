@@ -19,7 +19,7 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: Guy-Concordia metro → Destination: Segal Cancer Centre (Jewish General Hospital) | Only clinic destination where the three routes meaningfully diverge *and* the lower-exposure route uses the RÉSO indoor overlay (~190 m indoors, +3 min); Place-du-Canada remains a downtown anchor; CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
+| Demo pair | Origin: Lionel-Groulx metro → Destination: Institut de cancérologie de Montréal (CUSM Guy St.) | Only clinic destination where routes diverge *and* the lower-exposure route uses ~1 km of verified indoor corridor (RÉSO overlay + MUHC Vendôme tunnel, which terminates at the clinic's graph node); Segal JGH and Cedars remain curated clinic POIs in `data/clinics.json` |
 | Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |

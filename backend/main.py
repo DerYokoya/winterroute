@@ -14,10 +14,10 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 # OSM walk-graph node within ~20 m. Chosen because it produces three meaningfully
 # different routes using real OSM shelter data (see explore results); treat coords
 # as approximate until site-checked.
-GUY_CONCORDIA = (45.4955, -73.5794)   # snaps to node 4024905289 (~13 m) — near Guy-Concordia metro
-SEGAL_JGH = (45.50491, -73.59964)     # Segal Cancer Centre, Jewish General Hospital —
-                                    # the clinic destination where routes diverge most
-                                    # (lower-exposure route uses ~190 m of RÉSO overlay)
+LIONEL_GROULX = (45.5035, -73.5785)   # near Lionel-Groulx metro
+ICM_CUSM_GUY = (45.47286, -73.60176)  # Institut de cancérologie de Montréal (CUSM Guy St.) —
+                                    # snapped to walk-graph node 10743156607, where the
+                                    # curated MUHC Vendôme tunnel corridor terminates
 
 app = FastAPI(title="WinterRoute")
 
@@ -44,8 +44,8 @@ def load():
 
 
 @app.get("/routes")
-def get_routes(origin_lat: float = GUY_CONCORDIA[0], origin_lon: float = GUY_CONCORDIA[1],
-               dest_lat: float = SEGAL_JGH[0], dest_lon: float = SEGAL_JGH[1],
+def get_routes(origin_lat: float = LIONEL_GROULX[0], origin_lon: float = LIONEL_GROULX[1],
+               dest_lat: float = ICM_CUSM_GUY[0], dest_lon: float = ICM_CUSM_GUY[1],
                hours_ahead: int = Query(0, ge=0, le=72)):
     G, overrides = load()
     wx = weather.forecast(origin_lat, origin_lon, hours_ahead)
