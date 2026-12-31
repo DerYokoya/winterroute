@@ -82,8 +82,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="border-b border-gray-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <h1 className="text-xl font-bold text-blue-600">Winter Route</h1>
+        <div className="max-w-7xl mx-auto px-4 py-4 text-center">
+          <img src="/header.png" alt="Winter Route" style={{ height: 192 }} className="w-auto mx-auto block" />
           <p className="text-sm text-gray-500">Weather-aware walking routes for oncology patients</p>
         </div>
       </header>
@@ -136,7 +136,7 @@ export default function App() {
             />
             <span className="text-xs text-gray-400">Affects tunnel-hours gating</span>
           </div>
-          <div className="flex w-full justify-end">
+          <div className="flex w-full justify-end md:col-span-4">
             <button
               type="submit"
               disabled={loading}
