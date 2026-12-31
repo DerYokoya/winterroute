@@ -18,6 +18,11 @@ def classify(u, v, data, overrides):
         value = overrides[(u, v)]
         cls, confidence = value[0], value[1]
         return cls, "curated", confidence
+    # Overlay edges carry their own shelter metadata (set by graph._merge_overlay).
+    if data.get("is_indoor") or data.get("shelter_class"):
+        return (data.get("shelter_class", "indoor"),
+                data.get("shelter_source", "curated"),
+                data.get("shelter_confidence", "inferred"))
     tunnel = str(data.get("tunnel", ""))
     if "building_passage" in tunnel:
         return "partial", "osm", "inferred"

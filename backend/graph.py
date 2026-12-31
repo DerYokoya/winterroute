@@ -49,30 +49,47 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
     portals = {p["portal_id"]: p for p in data.get("portals", [])}
 
     # Ensure every portal anchor OSM node exists in the graph, even if it is
-    # only an intermediate node of a way and not an edge endpoint.
+    # only an intermediate node of a way and not an edge endpoint. Nodes that
+    # already exist keep their real OSM coordinates — overwriting them with
+    # approximate portal coords would move street geometry (observed: up to
+    # ~180 m) and corrupt edge lengths.
     for p in portals.values():
-        if p.get("osm_node") is None:
-            # Portal has no OSM anchor (e.g. unmatched verified portal);
-            # skip — it can't be routed to.
+        nid = p.get("osm_node")
+        if not nid:
+            # Portal has no OSM anchor (unmatched verified portals are stored
+            # with osm_node 0/None); skip — it can't be routed to.
             continue
-        G.add_node(p["osm_node"], x=p["lon"], y=p["lat"])
+        if nid not in G:
+            G.add_node(nid, x=p["lon"], y=p["lat"])
 
     for edge in data.get("edges", []):
         fp = portals[edge["from_portal"]]
         tp = portals[edge["to_portal"]]
-        u, v = fp["osm_node"], tp["osm_node"]
+        u, v = fp.get("osm_node"), tp.get("osm_node")
 
-        # Skip edges whose portal anchors have no OSM node (e.g. unmatched
-        # verified portals) — they can't be connected to the walk graph.
-        if u is None or v is None:
+        # Skip edges whose portal anchors have no OSM node, and self-loops
+        # left over when several verified portals share one anchor node.
+        if not u or not v or u == v:
             continue
 
         # Ensure the anchor OSM nodes exist with snapped coordinates.
-        G.add_node(u, x=fp["lon"], y=fp["lat"])
-        G.add_node(v, x=tp["lon"], y=tp["lat"])
+        if u not in G:
+            G.add_node(u, x=fp["lon"], y=fp["lat"])
+        if v not in G:
+            G.add_node(v, x=tp["lon"], y=tp["lat"])
+
+        length = float(edge["length_m"])
+        nu, nv = G.nodes[u], G.nodes[v]
+        span = core.distance_m(nu["y"], nu["x"], nv["y"], nv["x"])
+        # An indoor path can be shorter than the surface route but never
+        # shorter than the straight-line distance between its endpoints.
+        # Edges violating that are georeferencing errors and would act as
+        # impossible shortcuts.
+        if length < 0.5 * span:
+            continue
 
         attrs = {
-            "length": float(edge["length_m"]),
+            "length": length,
             "overlay_id": edge["overlay_id"],
             "is_indoor": True,
             "shelter_class": edge.get("shelter_class", "indoor"),
@@ -84,10 +101,10 @@ def _merge_overlay(G: nx.MultiDiGraph) -> nx.MultiDiGraph:
         if edge.get("open_schedule"):
             attrs["open_schedule"] = edge["open_schedule"]
 
-        # Both walking directions.
-        if not G.has_edge(u, v):
-            G.add_edge(u, v, **attrs)
-        if not G.has_edge(v, u):
-            G.add_edge(v, u, **attrs)
+        # Both walking directions. Added as parallel edges even when a street
+        # edge already joins the same nodes — the indoor corridor is the whole
+        # point of the overlay and the router picks the cheaper/sheltered one.
+        G.add_edge(u, v, **attrs)
+        G.add_edge(v, u, **attrs)
 
     return G

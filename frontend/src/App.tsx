@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fetchRoutes } from "./api";
+import { fetchRoutes, SHELTER_LABELS } from "./api";
 import type { RoutesResponse } from "./api";
 import { RouteCard } from "./components/RouteCard";
 import { RouteMap } from "./components/RouteMap";
@@ -8,8 +8,8 @@ import { SegmentList } from "./components/SegmentList";
 const DEFAULTS = {
   origin_lat: 45.4955,
   origin_lon: -73.5794, // Guy-Concordia metro
-  dest_lat: 45.4967,
-  dest_lon: -73.5675, // Place-du-Canada (default demo destination per SPEC.md)
+  dest_lat: 45.50491,
+  dest_lon: -73.59964, // Segal Cancer Centre — Jewish General Hospital (default demo destination)
   hours_ahead: 0,
 } as const;
 
@@ -24,6 +24,12 @@ export default function App() {
   const [routes, setRoutes] = useState<RoutesResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedSegment, setSelectedSegment] = useState<{
+    shelter_class: string;
+    length_m: number;
+    shelter_source: string;
+    shelter_confidence: string;
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,6 +44,7 @@ export default function App() {
         hours_ahead: form.hours_ahead,
       });
       setRoutes(data);
+      setSelectedSegment(null);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load routes");
     } finally {
@@ -178,16 +185,30 @@ export default function App() {
             <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-4 space-y-4">
                 {routeList.map((r) => (
-                  <RouteCard
-                    key={r.key}
-                    name={r.key}
-                    route={r.route}
-                    highlighted={r.key === "lower_exposure"}
-                  />
+                  <RouteCard key={r.key} name={r.key} route={r.route} />
                 ))}
               </div>
               <div className="lg:col-span-8">
-                <RouteMap routes={routes.routes} />
+                <RouteMap routes={routes.routes} onSegmentClick={setSelectedSegment} />
+                {selectedSegment && (
+                  <div className="mt-2 flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm">
+                    <span>
+                      <span className="font-medium">
+                        {SHELTER_LABELS[selectedSegment.shelter_class] ?? selectedSegment.shelter_class}
+                      </span>
+                      {" — "}
+                      {selectedSegment.length_m.toFixed(0)} m · {selectedSegment.shelter_source} ·{" "}
+                      {selectedSegment.shelter_confidence}
+                    </span>
+                    <button
+                      onClick={() => setSelectedSegment(null)}
+                      className="text-gray-400 hover:text-gray-600"
+                      aria-label="Dismiss segment details"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                )}
               </div>
             </section>
 

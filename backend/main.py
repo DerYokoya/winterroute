@@ -15,7 +15,9 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 # different routes using real OSM shelter data (see explore results); treat coords
 # as approximate until site-checked.
 GUY_CONCORDIA = (45.4955, -73.5794)   # snaps to node 4024905289 (~13 m) — near Guy-Concordia metro
-PLACE_DU_CANADA = (45.4967, -73.5675) # snaps to node ~20 m — downtown anchor near Place Ville-Marie
+SEGAL_JGH = (45.50491, -73.59964)     # Segal Cancer Centre, Jewish General Hospital —
+                                    # the clinic destination where routes diverge most
+                                    # (lower-exposure route uses ~190 m of RÉSO overlay)
 
 app = FastAPI(title="WinterRoute")
 
@@ -43,7 +45,7 @@ def load():
 
 @app.get("/routes")
 def get_routes(origin_lat: float = GUY_CONCORDIA[0], origin_lon: float = GUY_CONCORDIA[1],
-               dest_lat: float = PLACE_DU_CANADA[0], dest_lon: float = PLACE_DU_CANADA[1],
+               dest_lat: float = SEGAL_JGH[0], dest_lon: float = SEGAL_JGH[1],
                hours_ahead: int = Query(0, ge=0, le=72)):
     G, overrides = load()
     wx = weather.forecast(origin_lat, origin_lon, hours_ahead)

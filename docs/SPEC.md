@@ -46,8 +46,10 @@ Journey = path through a pedestrian graph.
 ## Demo scenario (required for submission)
 
 - **Origin:** downtown Montreal near Guy-Concorde metro
-- **Destination:** Place-du-Canada (downtown anchor near Place Ville-Marie)
-  - Note: Institut de cancérologie du CUSM (Guy St.) remains a curated clinic POI
-    in `data/clinics.json` for alternative demo scenarios.
+- **Destination:** Segal Cancer Centre — Jewish General Hospital
+  (45.50491, -73.59964). Chosen over Place-du-Canada because it is a real
+  oncology destination where the routes diverge most: the lower-exposure
+  route uses ~190 m of the RÉSO indoor overlay (+3 min vs fastest).
+  Place-du-Canada and CUSM Guy St. remain curated POIs in `data/clinics.json`.
 - Show: fastest route, lower-exposure route, balanced route, map with
   shelter-colored segments, time/exposure breakdown, data limitations panel

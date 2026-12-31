@@ -19,7 +19,7 @@ end-to-end, fallback scenario, explanation text, submission materials).
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS** — pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: Guy-Concordia metro → Destination: Place-du-Canada | Chosen because all three routes diverge meaningfully using real OSM shelter data; CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
+| Demo pair | Origin: Guy-Concordia metro → Destination: Segal Cancer Centre (Jewish General Hospital) | Only clinic destination where the three routes meaningfully diverge *and* the lower-exposure route uses the RÉSO indoor overlay (~190 m indoors, +3 min); Place-du-Canada remains a downtown anchor; CUSM Guy St. remains a curated clinic POI in `data/clinics.json` |
 | Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph** — portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
@@ -49,6 +49,8 @@ See `docs/MILESTONES.md` for the detailed plan.
 
 ```bash
 pip install -r requirements.txt
+# Fresh clones only ship the zipped graph (*.graphml is gitignored) — unzip it first:
+python -m zipfile -e data/montreal_walk.graphml.zip data/
 python build_graph.py          # (optional) re-pull the OSM walk graph
 uvicorn backend.main:app --reload
 ```
@@ -70,7 +72,7 @@ The frontend calls `http://127.0.0.1:8000/routes` by default (set `VITE_API_BASE
 
 | File | Contents |
 |---|---|
-| `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges) |
+| `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges) — shipped zipped as `montreal_walk.graphml.zip`, unzip before first run |
 | `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.) |
 | `data/reso_overlay.json` | RÉSO indoor overlay — portal nodes + corridor edges (OSM-sourced, corridor A) |
 | `data/clinics.json` | Curated clinic POIs (ICM/CUSM Guy St. + 2 backups) |

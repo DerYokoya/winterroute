@@ -7,7 +7,6 @@ interface RouteCardProps {
     exposure_index: number;
     explanation?: string;
   };
-  highlighted?: boolean;
 }
 
 const BADGE: Record<string, string> = {
@@ -16,18 +15,13 @@ const BADGE: Record<string, string> = {
   lower_exposure: "Lower exposure",
 };
 
-export function RouteCard({ name, route, highlighted }: RouteCardProps) {
+export function RouteCard({ name, route }: RouteCardProps) {
   return (
-    <section
-      className={`rounded-xl border p-4 shadow-sm ${
-        highlighted ? "border-blue-500 bg-blue-50" : "border-gray-200 bg-white"
-      }`}
-    >
+    <section className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       <div className="flex items-center gap-2 mb-2">
-        <span className={`text-xs font-semibold uppercase tracking-wider ${highlighted ? "text-blue-600" : "text-gray-500"}`}>
+        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
           {BADGE[name]}
         </span>
-        {highlighted && <span className="ml-auto text-xs border border-blue-200 text-blue-600 px-2 py-0.5 rounded-full">Recommended for cold</span>}
       </div>
       <div className="grid grid-cols-3 gap-3 text-sm">
         <div>

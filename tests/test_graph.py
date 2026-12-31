@@ -29,8 +29,10 @@ def test_overlay_edges_portal_anchors_exist():
     # Every portal OSM node referenced by the overlay must exist in the graph.
     path = graph.DATA / "reso_overlay.json"
     data = json.loads(path.read_text())
-    portal_ids = {p["osm_node"] for p in data.get("portals", [])}
+    portal_ids = {p.get("osm_node") for p in data.get("portals", [])}
     for nid in portal_ids:
+        if not nid:
+            continue  # unmatched portals (osm_node 0/None) are not routed to
         assert nid in G.nodes, f"portal anchor {nid} missing from graph"
 
 
