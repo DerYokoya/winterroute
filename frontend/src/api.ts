@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE ?? "http://127.0.0.1:8000";
+// Same host as the page, so a phone on your Wi-Fi reaches the laptop and not itself.
+const API_BASE = import.meta.env.VITE_API_BASE ?? `http://${location.hostname}:8000`;
 
 export interface RouteParams {
   origin_lat: number;
@@ -73,22 +74,17 @@ export async function fetchRoutes(params: RouteParams): Promise<RoutesResponse> 
   return (await res.json()) as RoutesResponse;
 }
 
+// Colour means shelter everywhere in the app (map, route bars, step list).
 export const SHELTER_COLORS: Record<string, string> = {
-  exposed: "#ef4444",
-  partial: "#f59e0b",
-  indoor: "#0ea5e9",
-  unknown: "#9ca3af",
+  exposed: "#e4572e",
+  partial: "#f2b705",
+  indoor: "#1668a8",
+  unknown: "#8b98a5",
 };
 
 export const SHELTER_LABELS: Record<string, string> = {
-  exposed: "Exposed",
-  partial: "Partially sheltered",
-  indoor: "Indoor",
-  unknown: "Unclassified",
-};
-
-export const CONFIDENCE_LABELS: Record<string, string> = {
-  verified: "verified",
-  inferred: "inferred",
-  unknown: "unknown",
+  exposed: "Outdoors",
+  partial: "Partly sheltered",
+  indoor: "Indoors",
+  unknown: "Shelter unknown",
 };

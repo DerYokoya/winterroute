@@ -78,7 +78,11 @@ npm run dev                    # http://localhost:5173
 npm run build                  # production build
 ```
 
-The frontend calls `http://127.0.0.1:8000/routes` by default (set `VITE_API_BASE` to override).
+The frontend calls port 8000 on the same host as the page (set `VITE_API_BASE` to override).
+
+To try it on a phone on the same Wi-Fi, run `uvicorn backend.main:app --host 0.0.0.0` and
+`npm run dev -- --host`, then open the "Network" address that Vite prints. "My location"
+only appears over HTTPS or on localhost.
 
 ## Data
 

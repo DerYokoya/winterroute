@@ -1,250 +1,229 @@
-import { useState } from "react";
-import { fetchRoutes, SHELTER_LABELS } from "./api";
+import { useEffect, useRef, useState } from "react";
+import { fetchRoutes, SHELTER_COLORS, SHELTER_LABELS } from "./api";
 import type { RoutesResponse } from "./api";
-import { RouteCard } from "./components/RouteCard";
 import { RouteMap } from "./components/RouteMap";
-import { SegmentList } from "./components/SegmentList";
-import clinics from "./clinics.json";
+import { ShelterBar } from "./components/ShelterBar";
+import { toLegs } from "./components/legs";
+import { ROUTE_KEYS, ROUTE_LABELS, type RouteKey } from "./components/routes";
+import { DESTINATIONS, STARTS, type Place } from "./places";
 
-const DEFAULTS = {
-  origin_lat: 45.47377,
-  origin_lon: -73.60668, // ~200 m west of Vendôme station
-  dest_lat: 45.47424,
-  dest_lon: -73.60107, // Cedars Cancer Centre — MUHC Glen site (map pin; verify entrance)
-  hours_ahead: 0,
-} as const;
+const WHEN = [0, 1, 2, 3, 6, 12, 24, 48, 72];
+
+function whenLabel(hours: number) {
+  if (!hours) return "Now";
+  const date = new Date(Date.now() + hours * 3_600_000);
+  const time = date.toLocaleTimeString("en-CA", { hour: "numeric", minute: "2-digit" });
+  const day = date.toDateString() === new Date().toDateString()
+    ? "" : `${date.toLocaleDateString("en-CA", { weekday: "short" })} `;
+  return `${day}${time} (in ${hours} h)`;
+}
+
+function friendlyError(message: string) {
+  if (message.includes("outside the mapped area")) {
+    return "That spot is outside the area we have mapped. Choose a start closer to the hospital.";
+  }
+  if (message.includes("Failed to fetch") || message.includes("NetworkError")) {
+    return "We can’t reach the route service. Check your connection and try again.";
+  }
+  return "We couldn’t plan this walk. Try another start or destination.";
+}
 
 export default function App() {
-  const [form, setForm] = useState<{
-    origin_lat: number;
-    origin_lon: number;
-    dest_lat: number;
-    dest_lon: number;
-    hours_ahead: number;
-  }>({ ...DEFAULTS });
-  const [routes, setRoutes] = useState<RoutesResponse | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [start, setStart] = useState<Place>(STARTS[0]);
+  const [destination, setDestination] = useState<Place>(DESTINATIONS[0]);
+  const [hours, setHours] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [data, setData] = useState<RoutesResponse | null>(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedSegment, setSelectedSegment] = useState<{
-    shelter_class: string;
-    length_m: number;
-    shelter_source: string;
-    shelter_confidence: string;
-  } | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [selected, setSelected] = useState<RouteKey>("lower_exposure");
+  const request = useRef(0);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
-    try {
-      const data = await fetchRoutes({
-        origin_lat: form.origin_lat,
-        origin_lon: form.origin_lon,
-        dest_lat: form.dest_lat,
-        dest_lon: form.dest_lon,
-        hours_ahead: form.hours_ahead,
-      });
-      setRoutes(data);
-      setSelectedSegment(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load routes");
-    } finally {
+  useEffect(() => {
+    const id = ++request.current; // ignore answers to older choices
+    fetchRoutes({
+      origin_lat: start.lat, origin_lon: start.lon,
+      dest_lat: destination.lat, dest_lon: destination.lon,
+      hours_ahead: hours,
+    }).then((result) => {
+      if (id !== request.current) return;
+      setData(result);
       setLoading(false);
-    }
+    }).catch((err: unknown) => {
+      if (id !== request.current) return;
+      setData(null);
+      setError(friendlyError(err instanceof Error ? err.message : ""));
+      setLoading(false);
+    });
+  }, [start, destination, hours, attempt]);
+
+  const begin = () => {
+    setLoading(true);
+    setError(null);
   };
 
-  if (error) {
-    return (
-      <div className="max-w-2xl mx-auto p-6 text-center">
-        <h1 className="text-2xl font-semibold text-red-700 mb-3">Unable to load routes</h1>
-        <p className="text-gray-600 mb-4">{error}</p>
-        <button
-          onClick={() => {
-            setError(null);
-            setRoutes(null);
-          }}
-          className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 text-sm"
-        >
-          Try again
-        </button>
-      </div>
+  const chooseStart = (value: string) => {
+    if (value !== start.id) begin();
+    if (value !== "here") {
+      setStart(STARTS.find((p) => p.id === value) ?? start);
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        begin();
+        setStart({ id: "here", name: "My location", lat: coords.latitude, lon: coords.longitude });
+        setLocating(false);
+      },
+      () => {
+        setLoading(false);
+        setError("We couldn’t get your location. Allow location access, or choose a start from the list.");
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 10_000 },
     );
-  }
+  };
+  const canLocate = window.isSecureContext && "geolocation" in navigator;
 
-  const routeList = routes
-    ? [
-        { key: "fastest" as const, name: "Fastest", route: routes.routes.fastest },
-        { key: "balanced" as const, name: "Balanced", route: routes.routes.balanced },
-        { key: "lower_exposure" as const, name: "Lower exposure", route: routes.routes.lower_exposure },
-      ]
-    : [];
+  const routes = data?.routes;
+  const route = routes?.[selected];
+  const length = (key: RouteKey) => routes?.[key].segments.reduce((n, s) => n + s.length_m, 0) ?? 0;
+  const scale = Math.max(1, ...ROUTE_KEYS.map(length));
+  const path = (key: RouteKey) => routes?.[key].segments.map((s) => `${s.u}-${s.v}`).join();
+
+  const compare = (key: RouteKey) => {
+    if (!routes) return "";
+    if (key === "fastest") return "Shortest walk";
+    if (path(key) === path("fastest")) return "Same path as Fastest";
+    const extra = routes[key].total_time_min - routes.fastest.total_time_min;
+    const saved = routes.fastest.equivalent_exposed_min - routes[key].equivalent_exposed_min;
+    const time = extra >= 0.05 ? `${extra.toFixed(1)} min longer` : "No longer";
+    return saved >= 0.05 ? `${time}, ${saved.toFixed(1)} min less outside` : `${time}, no less time outside`;
+  };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-200 bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-4 text-center">
-          <img src="/header.png" alt="Winter Route" style={{ height: 192 }} className="w-auto mx-auto block" />
-          <p className="text-sm text-gray-500">Weather-aware walking routes for oncology patients</p>
-        </div>
+    <div className="app">
+      <header className="masthead">
+        <h1><img src="/logo.webp" alt="Winter Route" /></h1>
+        <p>Walking routes to cancer care, compared by time out in the cold</p>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-4 gap-4 items-end bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Origin lat</label>
-            <input
-              type="number" step="any" required
-              value={form.origin_lat}
-              onChange={(e) => setForm({ ...form, origin_lat: Number(e.target.value) })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Origin lon</label>
-            <input
-              type="number" step="any" required
-              value={form.origin_lon}
-              onChange={(e) => setForm({ ...form, origin_lon: Number(e.target.value) })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Destination lat</label>
-            <input
-              type="number" step="any" required
-              value={form.dest_lat}
-              onChange={(e) => setForm({ ...form, dest_lat: Number(e.target.value) })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Destination lon</label>
-            <input
-              type="number" step="any" required
-              value={form.dest_lon}
-              onChange={(e) => setForm({ ...form, dest_lon: Number(e.target.value) })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-            />
-          </div>
-          <div className="flex flex-col gap-1">
-            <label className="text-xs font-semibold text-gray-500 uppercase">Hours ahead</label>
-            <input
-              type="number" min="0" max="72" step="1" required
-              value={form.hours_ahead}
-              onChange={(e) => setForm({ ...form, hours_ahead: Number(e.target.value) })}
-              className="border border-gray-300 rounded px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-            />
-            <span className="text-xs text-gray-400">Affects tunnel-hours gating</span>
-          </div>
-          <div className="flex w-full justify-end md:col-span-4">
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-5 py-2.5 bg-blue-600 text-white rounded font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition"
-            >
-              {loading ? "Computing routes…" : "Compare routes"}
-            </button>
-          </div>
-        </form>
-
-        {routes && (
-          <>
-            <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
-                <h3 className="text-xs font-semibold text-gray-500 uppercase mb-2">Weather at departure</h3>
-                <div className="text-lg font-semibold">{routes.weather.apparent_c.toFixed(1)} °C</div>
-                <div className="text-sm text-gray-600">
-                  {routes.weather.temperature_c.toFixed(1)} °C · {routes.weather.wind_kmh.toFixed(0)} km/h wind
-                </div>
-                <div className="text-xs text-gray-400 mt-2">{routes.weather.source}</div>
-              </div>
-              {routes.weather.sample && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                  <h3 className="text-xs font-semibold text-amber-800 uppercase mb-1">Weather fallback</h3>
-                  <p className="text-sm text-amber-700">
-                    Live forecast unavailable · showing sample weather. Figures are illustrative only.
-                  </p>
-                </div>
-              )}
-              {routes.routes.hours_note && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
-                  <h3 className="text-xs font-semibold text-amber-800 uppercase mb-1">Timing note</h3>
-                  <p className="text-sm text-amber-700">{routes.routes.hours_note}</p>
-                  {routes.routes.closed_links && routes.routes.closed_links.length > 0 && (
-                    <div className="mt-2 text-xs text-amber-600 font-mono">
-                      Curated link(s) outside posted hours → surface fallback:{" "}
-                      {routes.routes.closed_links.map((l) => `${l.u} → ${l.v} (${l.schedule})`).join(", ")}
-                    </div>
-                  )}
-                  {routes.routes.hours_checked_at && (
-                    <div className="mt-1 text-xs text-gray-400">Checked at {routes.routes.hours_checked_at}</div>
-                  )}
-                </div>
-              )}
-            </section>
-          </>
-        )}
-
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-4 space-y-4">
-            {routes ? (
-              routeList.map((r) => (
-                <RouteCard key={r.key} name={r.key} route={r.route} />
-              ))
-            ) : (
-              <div className="rounded-xl border border-dashed border-gray-300 bg-white p-4 text-sm text-gray-500">
-                Set an origin and destination above, then choose{" "}
-                <span className="font-medium">Compare routes</span> to see the
-                fastest, balanced, and lower-exposure options here.
-              </div>
-            )}
-          </div>
-          <div className="lg:col-span-8">
-            <RouteMap
-              routes={routes?.routes ?? {}}
-              origin={{ lat: form.origin_lat, lon: form.origin_lon }}
-              destination={{ lat: form.dest_lat, lon: form.dest_lon }}
-              pois={clinics}
-              onSegmentClick={setSelectedSegment}
-            />
-            {selectedSegment && (
-              <div className="mt-2 flex items-center justify-between rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm">
-                <span>
-                  <span className="font-medium">
-                    {SHELTER_LABELS[selectedSegment.shelter_class] ?? selectedSegment.shelter_class}
-                  </span>
-                  {" · "}
-                  {selectedSegment.length_m.toFixed(0)} m · {selectedSegment.shelter_source} ·{" "}
-                  {selectedSegment.shelter_confidence}
-                </span>
-                <button
-                  onClick={() => setSelectedSegment(null)}
-                  className="text-gray-400 hover:text-gray-600"
-                  aria-label="Dismiss segment details"
-                >
-                  ✕
-                </button>
-              </div>
-            )}
-          </div>
+      <main className="layout">
+        <section className="trip" aria-label="Your trip">
+          <label>
+            <span>From</span>
+            <select value={start.id} onChange={(e) => chooseStart(e.target.value)} disabled={locating}>
+              {STARTS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              {canLocate && <option value="here">{locating ? "Finding you…" : "My location"}</option>}
+            </select>
+          </label>
+          <label>
+            <span>To</span>
+            <select value={destination.id}
+              onChange={(e) => {
+                begin();
+                setDestination(DESTINATIONS.find((p) => p.id === e.target.value) ?? destination);
+              }}>
+              {DESTINATIONS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>Leaving</span>
+            <select value={hours} onChange={(e) => { begin(); setHours(Number(e.target.value)); }}>
+              {WHEN.map((h) => <option key={h} value={h}>{whenLabel(h)}</option>)}
+            </select>
+          </label>
         </section>
 
-        {routes &&
-          routeList.map((r) => (
-            <SegmentList
-              key={r.key}
-              title={`${r.name} route · segment breakdown`}
-              segments={r.route.segments}
-            />
-          ))}
-      </main>
-
-      <footer className="border-t border-gray-200 bg-white pt-6 pb-10">
-        <div className="max-w-7xl mx-auto px-4 text-xs text-gray-500">
-          <p>{routes ? routes.disclaimer : "Enter origin/destination and compare walking routes."}</p>
-          <p className="mt-2">{routes ? routes.attribution : ""}</p>
+        <div className="mapcol">
+          <RouteMap routes={routes} selected={selected} start={start} destination={destination} />
         </div>
-      </footer>
+
+        <div className="results" aria-busy={loading}>
+          <p className="sr-only" role="status">{loading ? "Finding routes" : data ? "Routes ready" : ""}</p>
+          {error && (
+            <div className="notice notice--error" role="alert">
+              <p>{error}</p>
+              <button type="button" className="button" onClick={() => { begin(); setAttempt((n) => n + 1); }}>Try again</button>
+            </div>
+          )}
+          {loading && !data && <p className="loading">Finding routes…</p>}
+
+          {data && routes && (
+            <div className={loading ? "stale" : undefined}>
+              <section className="weather" aria-label="Weather when you leave">
+                <p className="weather__feels"><strong>{Math.round(data.weather.apparent_c)}°</strong> feels like</p>
+                <p className="weather__detail">
+                  {Math.round(data.weather.temperature_c)} °C air<br />
+                  {Math.round(data.weather.wind_kmh)} km/h wind
+                </p>
+              </section>
+              {data.weather.sample && (
+                <p className="notice">Sample weather. The live forecast is unavailable, so don’t plan around these temperatures.</p>
+              )}
+              {!!routes.closed_links?.length && (
+                <p className="notice">An indoor link is closed at this hour. These routes go around it.</p>
+              )}
+
+              {routes.fastest.total_time_min > 30 && (
+                <p className="notice notice--long">This is a {Math.round(routes.fastest.total_time_min)}-minute walk. Consider the bus, metro or a ride.</p>
+              )}
+
+              <fieldset className="choices">
+                <legend>Choose a route</legend>
+                {ROUTE_KEYS.map((key) => (
+                  <label key={key} className="choice" data-walk={`${routes[key].total_time_min.toFixed(1)} min walk`}>
+                    <input type="radio" name="route" className="sr-only" checked={selected === key}
+                      onChange={() => setSelected(key)} />
+                    <span className="choice__head">
+                      <span className="choice__name">{ROUTE_LABELS[key]}</span>
+                      <span className="choice__time">{routes[key].total_time_min.toFixed(1)} min walk</span>
+                    </span>
+                    <span className="choice__cold">
+                      <strong>{routes[key].equivalent_exposed_min.toFixed(1)}</strong> min outside*
+                    </span>
+                    <ShelterBar segments={routes[key].segments} scale={scale} />
+                    <span className="choice__compare">{compare(key)}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <p className="picked">{ROUTE_LABELS[selected]}: {compare(selected).toLowerCase().replace("fastest", "Fastest")}.</p>
+
+              <ul className="legend">
+                {Object.entries(SHELTER_LABELS).map(([key, label]) => (
+                  <li key={key}><i className={`bar__leg--${key}`} style={{ backgroundColor: SHELTER_COLORS[key] }} />{label}</li>
+                ))}
+              </ul>
+              <p className="fine">*Estimate. Partly sheltered time counts half; unknown shelter counts as outside.</p>
+
+              {route && (
+                <details className="steps">
+                  <summary>Walk step by step</summary>
+                  <ol>
+                    {toLegs(route.segments).map((leg, i) => (
+                      <li key={i} style={{ borderColor: SHELTER_COLORS[leg.shelter] }}>
+                        <span>{SHELTER_LABELS[leg.shelter]}</span>
+                        <span>{Math.round(leg.length)} m</span>
+                        <small>{leg.verified ? "Checked" : "Estimated from map data"}</small>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="fine">
+                    {Math.round(length(selected))} m in total. Cold-exposure index: {route.exposure_index}.
+                    {route.unclassified_time_min > 0 && ` Shelter unknown for ${route.unclassified_time_min.toFixed(1)} min.`}
+                  </p>
+                </details>
+              )}
+            </div>
+          )}
+
+          <footer className="fine">
+            <p>{data?.disclaimer ?? "Approximate estimate, not a medical risk assessment. Follow your care team's guidance."}</p>
+            <p>{data?.attribution ?? "© OpenStreetMap contributors (ODbL); weather by Open-Meteo (CC BY 4.0)"}</p>
+          </footer>
+        </div>
+      </main>
     </div>
   );
 }
