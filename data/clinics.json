@@ -16,8 +16,8 @@
   {
     "id": "cedars-muhc-glen",
     "name": "Cedars Cancer Centre (MUHC Glen site)",
-    "lat": 45.48089,
-    "lon": -73.61460,
+    "lat": 45.47424,
+    "lon": -73.60107,
     "note": "Backup option. Coordinate snapped to nearest OSM walk-graph node (10797488085); approximate, verify the clinic entrance."
   }
 ]
