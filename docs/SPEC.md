@@ -49,7 +49,7 @@ Journey = path through a pedestrian graph.
 - **Destination:** Cedars Cancer Centre (MUHC Glen site; 45.47424, -73.60107;
   map pin, verify the real entrance). Short hop where all three routes genuinely
   differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index
-  472/392/360 at −20.5 °C wind chill. ICM CUSM Guy St. and Segal JGH remain
-  curated POIs in `data/clinics.json`.
+  472/392/360 at −20.5 °C wind chill. Destination POIs are curated in
+  `frontend/src/places.ts`.
 - Show: fastest route, lower-exposure route, balanced route, map with
   shelter-colored segments, time/exposure breakdown, data limitations panel

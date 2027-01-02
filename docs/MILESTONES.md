@@ -40,7 +40,7 @@ Pick ONE for M2 (highest demo value for effort):
 ## M2: Demo corridor data
 
 - [x] Pick exact origin point near Guy-Concorde (snaps to OSM node 4024905289; documented in backend/main.py)
-- [x] Clinic POIs JSON (ICM/CUSM Guy St. + 2 backups): `data/clinics.json`, coordinates marked approximate
+- [x] Destination POIs: `frontend/src/places.ts`, coordinates marked approximate
 - [x] Generate candidate surface routes; identify sheltered segments (see `explore_demo.py`)
 - [x] Curate `shelter_overrides.json` with sources: added `verified_date`, tightened source text; confidence kept `inferred` (not site-checked for access/hours)
 - [x] Pick overlay corridor A and digitize `data/reso_overlay.json` portal nodes + corridor edges: illustrative/inferred, hours unknown, flagged as requiring RÉSO verification
@@ -58,9 +58,9 @@ Pick ONE for M2 (highest demo value for effort):
 
 - [x] Live weather end-to-end on demo day (Open-Meteo): verified live API returns forecast, sample fallback verified on API failure
 - [x] Fallback: labelled sample-weather scenario if API fails on stage: `weather.py` returns `SAMPLE` data with `sample: true`; frontend shows amber banner
-- [x] Explanation text: "why routes differ" per route: `core._explanation` generates per-route explanation; displayed in `RouteCard`
-- [ ] README with run instructions; Devpost abstract (≤300 words)
-- [ ] 3-min demo video script
+- [x] Explanation text: "why routes differ" per route: `core._explanation` generates per-route explanation in the `/routes` API response
+- [x] README with run instructions; Devpost abstract (≤300 words)
+- [x] Demo video (linked from Devpost materials)
 
 ## Explicitly deferred (mark as future work in submission)
 

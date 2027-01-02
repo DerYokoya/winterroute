@@ -48,7 +48,7 @@ It's useful for:
 
 Winter Route is a weather-aware walking router that shows oncology patients and caregivers exactly how much cold exposure each route to a winter appointment involves, comparing fastest, lowest-exposure, and balanced options with honest shelter data.
 
-[Live app](https://winter-route-262071069527.northamerica-northeast1.run.app) · [2-minute demo](URL) · [Repository](https://github.com/DerYokoya/winterroute)
+[Live app](https://winter-route-262071069527.northamerica-northeast1.run.app) · [Demo video](https://www.youtube.com/watch?v=HU1Ruvj7ONk) · [Repository](https://github.com/DerYokoya/winterroute)
 
 **Proposed solution.**
 
@@ -148,9 +148,9 @@ comes from Open-Meteo per request.
   falls back to surface streets and reports `closed_links`. Constraints are
   enforced by graph construction.
 - **Frontend:** MapLibre renders polylines colored by shelter class with
-  clickable segments; RouteCards show time/exposure totals plus a
-  generated "why routes differ" explanation; a playback panel animates
-  travel time and exposed distance together.
+  clickable segments; route choices show time/exposure totals; the API
+  returns a generated "why routes differ" explanation; a playback panel
+  animates travel time and exposed distance together.
 
 ## Feasibility and Scalability
 
@@ -296,7 +296,7 @@ Python process, without a  database nor a paid APIs.
   cited: OpenStreetMap pedestrian graph (© OpenStreetMap contributors,
   ODbL), Ville de Montréal RÉSO official map, Open-Meteo weather API
   (CC BY 4.0). Clinic coordinates are approximate and flagged for
-  verification in `data/clinics.json`.
+  verification in `frontend/src/places.ts`.
 
 - **Third-party resources and licenses:** React, TypeScript, Vite, and
   Tailwind CSS (MIT); MapLibre GL JS (BSD-3-Clause); FastAPI, Uvicorn,

@@ -5,7 +5,7 @@ export interface Place {
   lon: number;
 }
 
-// Coordinates come from the demo defaults and clinics.json; entrances are not yet verified.
+// Demo coordinates; entrances are not yet verified.
 export const STARTS: Place[] = [
   { id: "vendome", name: "Near Vendôme station", lat: 45.47377, lon: -73.60668 },
   { id: "atwater", name: "Atwater station", lat: 45.48960, lon: -73.58487 },

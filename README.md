@@ -2,16 +2,16 @@
 
 > Weather-aware journey planning for oncology patients and caregivers in winter.
 
-**Live demo:** https://winter-route-262071069527.northamerica-northeast1.run.app
+**Live demo:** https://winter-route-262071069527.northamerica-northeast1.run.app  
+**Demo video:** https://www.youtube.com/watch?v=HU1Ruvj7ONk
 
 Winter Route compares walking routes to an oncology appointment using travel
 time, outdoor exposure, forecast weather, and shelter along the way. It makes
 winter travel trade-offs visible, but it does **not** predict symptoms or judge
 whether a journey is medically safe.
 
-**Status:** built and working: backend + frontend + demo data complete.
-See `docs/MILESTONES.md` for what remains (demo polish: live weather
-end-to-end, fallback scenario, explanation text, submission materials).
+**Status:** complete: backend + frontend + demo data are built and deployed.
+Submission materials are in `docs/DEVPOST.md`.
 
 ## Screenshots
 
@@ -64,11 +64,11 @@ Tool; Patel et al., 2026).
 | Transit | **Out of scope** (listed as future work) | GTFS complexity vs. 1-week deadline |
 | Database | **No Postgres/PostGIS**: pre-built graph file loaded in memory | Judges see the app, not the DB; saves setup time |
 | Weather | **Live forecast** via Open-Meteo (free, no key); provider-abstracted so ECCC can be swapped in | Live data looks stronger in demo |
-| Demo pair | Origin: ~200 m west of Vendôme station → Destination: Cedars Cancer Centre (MUHC Glen site) | Short hop where all three routes genuinely differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index 472/392/360 at −20.5 °C wind chill (indoor 0/113/228 m). ICM CUSM Guy St. and Segal JGH remain curated clinic POIs in `data/clinics.json` |
+| Demo pair | Origin: ~200 m west of Vendôme station → Destination: Cedars Cancer Centre (MUHC Glen site) | Short hop where all three routes genuinely differ via the curated Vendôme–Glen tunnel: 9.3/9.4/10.3 min, exposure index 472/392/360 at −20.5 °C wind chill (indoor 0/113/228 m). Destination POIs are curated in `frontend/src/places.ts` |
 | Shelter data | OSM baseline + hand-curated verified edges for the demo corridor | Spike showed OSM shelter coverage is ~0.5% |
 | RÉSO / indoor links | **Curated overlay graph**: portal nodes + corridor edges with hours/confidence metadata, versioned and separable from OSM; scoped to 1–2 corridors | Full indoor CAD routing is out of scope; see SHELTER.md |
 | RÉSO overlay default | **On** (`USE_RESO_OVERLAY=true`) | Curated corridor edges available for routing; kill-switch to `false` if a bad data edit breaks the demo |
-| Deployment | Localhost demo acceptable | Hackathon prototype |
+| Deployment | Cloud Run single-container deploy | Live demo linked above |
 
 ## Why no AI/LLM?
 
@@ -97,7 +97,7 @@ winterroute/
 - [x] 1. Backend skeleton: load graph → shelter classification → exposure index → routes API
 - [x] 2. Frontend: map + route comparison UI
 - [x] 3. Live weather wiring + demo script
-- [ ] 4. Polish: live weather end-to-end, fallback scenario, explanation text, README/submission
+- [x] 4. Polish: live weather end-to-end, fallback scenario, explanation text, README/submission
 
 See `docs/MILESTONES.md` for the detailed plan.
 
@@ -171,7 +171,6 @@ Operating costs are near zero: no AI/LLM inference, no paid APIs
 | `data/montreal_walk.graphml` | OSM pedestrian graph (19,862 nodes, 61,112 edges), shipped zipped as `montreal_walk.graphml.zip`; unzip before first run |
 | `data/shelter_overrides.json` | Hand-curated shelter edges (MUHC Vendôme tunnel, etc.); tunnel links carry `hours_rule: "schedule"` (~05:30–01:30 daily) so routes fall back to surface streets outside metro hours |
 | `data/reso_overlay.json` | RÉSO indoor overlay: portal nodes + corridor edges (OSM-sourced, corridor A) |
-| `data/clinics.json` | Curated clinic POIs (ICM/CUSM Guy St. + 2 backups) |
 
 The RÉSO overlay is merged at graph-build time behind the `USE_RESO_OVERLAY`
 kill-switch in `backend/graph.py` (on by default). Set it to `False` to fall
@@ -185,7 +184,7 @@ back to the pure OSM walk graph.
 - `docs/METRIC.md`: exposure index formula and honesty requirements
 - `docs/SAFETY.md`: safety & responsible-use boundaries
 - `docs/DATA.md`: data sources & findings
-- `docs/MILESTONES.md`: build plan and remaining work
+- `docs/MILESTONES.md`: build plan and deferred future work
 
 ## Data provenance
 
